@@ -1,0 +1,410 @@
+[
+ {
+  "id": "I01",
+  "topik": "Fondasi",
+  "level": 1,
+  "q": "Pendekatan yang memasukkan kontrol keamanan ke setiap tahap siklus pengiriman perangkat lunak disebut ____.",
+  "a": "DevSecOps",
+  "e": "Keamanan hadir sebagai kriteria di tiap tahap, bukan tahap tambahan di ujung."
+ },
+ {
+  "id": "I02",
+  "topik": "Fondasi",
+  "level": 1,
+  "q": "Memindahkan pemeriksaan ke tahap awal siklus disebut shift-____.",
+  "a": "left",
+  "e": "Cacat yang ditemukan awal lebih murah dikoreksi. Lawannya shift-right."
+ },
+ {
+  "id": "I03",
+  "topik": "Fondasi",
+  "level": 2,
+  "q": "Empat kelompok praktik NIST SSDF adalah PO, PS, PW, dan ____.",
+  "a": "RV (Respond to Vulnerabilities)",
+  "e": "RV mencakup triage, remediasi, rotasi, dan pembelajaran dari kerentanan."
+ },
+ {
+  "id": "I04",
+  "topik": "Docker",
+  "level": 1,
+  "q": "Mekanisme kernel yang memisahkan pandangan proses terhadap resource (PID, mount, network) disebut ____.",
+  "a": "namespace",
+  "e": "cgroup membatasi jatah resource, namespace memisahkan pandangan."
+ },
+ {
+  "id": "I05",
+  "topik": "Docker",
+  "level": 1,
+  "q": "Mekanisme kernel yang membatasi CPU, memori, dan jumlah proses container disebut ____.",
+  "a": "cgroup",
+  "e": "Dipakai lewat opsi --memory, --cpus, dan --pids-limit."
+ },
+ {
+  "id": "I06",
+  "topik": "Docker",
+  "level": 2,
+  "q": "Hash kriptografis yang mengidentifikasi isi persis sebuah image disebut ____.",
+  "a": "digest",
+  "e": "Berbeda dari tag yang dapat berpindah isi."
+ },
+ {
+  "id": "I07",
+  "topik": "Network dan Compose",
+  "level": 1,
+  "q": "Perintah yang menghapus container dan network Compose beserta volume adalah docker compose ____.",
+  "a": "down -v",
+  "e": "Tanpa -v, volume tetap ada."
+ },
+ {
+  "id": "I08",
+  "topik": "Network dan Compose",
+  "level": 2,
+  "q": "Kondisi depends_on yang menunggu healthcheck dependency lulus adalah service_____.",
+  "a": "healthy",
+  "e": "depends_on biasa hanya mengatur urutan pembuatan."
+ },
+ {
+  "id": "I09",
+  "topik": "Network dan Compose",
+  "level": 2,
+  "q": "Jenis mount yang menyimpan data di memori host dan hilang saat container berhenti adalah ____.",
+  "a": "tmpfs",
+  "e": "Cocok untuk data sementara."
+ },
+ {
+  "id": "I10",
+  "topik": "Web dan TLS",
+  "level": 1,
+  "q": "Pola server yang menerima request client lalu meneruskannya ke backend internal disebut reverse ____.",
+  "a": "proxy",
+  "e": "Ia memusatkan TLS, routing, dan kebijakan di pintu depan."
+ },
+ {
+  "id": "I11",
+  "topik": "Web dan TLS",
+  "level": 2,
+  "q": "Pada ____ termination, koneksi diakhiri di proxy dan backend menerima HTTP biasa.",
+  "a": "TLS",
+  "e": "End-to-end TLS menjaga enkripsi sampai backend."
+ },
+ {
+  "id": "I12",
+  "topik": "Web dan TLS",
+  "level": 3,
+  "q": "Header yang membawa alamat client asli melewati proxy adalah X-Forwarded-____.",
+  "a": "For",
+  "e": "Hanya dapat dipercaya bila backend menerima trafik dari proxy sah saja."
+ },
+ {
+  "id": "I13",
+  "topik": "Database",
+  "level": 1,
+  "q": "Singkatan empat properti transaksi: atomicity, consistency, isolation, durability adalah ____.",
+  "a": "ACID",
+  "e": "Atomicity berarti semua perubahan berhasil atau semuanya dibatalkan."
+ },
+ {
+  "id": "I14",
+  "topik": "Database",
+  "level": 2,
+  "q": "Target kehilangan data maksimum yang dapat diterima disebut Recovery ____ Objective.",
+  "a": "Point (RPO)",
+  "e": "RTO adalah target waktu pemulihan."
+ },
+ {
+  "id": "I15",
+  "topik": "Database",
+  "level": 2,
+  "q": "Alat backup logis PostgreSQL adalah pg_____.",
+  "a": "dump",
+  "e": "pg_restore memulihkan hasil dump."
+ },
+ {
+  "id": "I16",
+  "topik": "Logging",
+  "level": 1,
+  "q": "Format log dengan field konsisten yang mudah diparse mesin disebut ____ logging.",
+  "a": "structured",
+  "e": "JSON umum dipakai, tetapi nama field dan satuan harus seragam."
+ },
+ {
+  "id": "I17",
+  "topik": "Logging",
+  "level": 2,
+  "q": "Kondisi ketika output lebih lambat daripada input sehingga data menumpuk disebut ____.",
+  "a": "backpressure",
+  "e": "Direncanakan lewat buffer, retry, timeout, dan perilaku drop."
+ },
+ {
+  "id": "I18",
+  "topik": "Logging",
+  "level": 2,
+  "q": "Pengenal yang menelusuri satu transaksi lintas komponen disebut ____ ID.",
+  "a": "correlation",
+  "e": "Dibawa oleh proxy, API, dan komponen lain yang dilalui request."
+ },
+ {
+  "id": "I19",
+  "topik": "Monitoring",
+  "level": 1,
+  "q": "Tipe metrik yang hanya bertambah dan dibaca sebagai laju adalah ____.",
+  "a": "counter",
+  "e": "Gauge naik dan turun."
+ },
+ {
+  "id": "I20",
+  "topik": "Monitoring",
+  "level": 2,
+  "q": "Empat golden signals adalah latency, traffic, errors, dan ____.",
+  "a": "saturation",
+  "e": "Saturasi menunjukkan seberapa penuh resource."
+ },
+ {
+  "id": "I21",
+  "topik": "Monitoring",
+  "level": 2,
+  "q": "Bahasa query Prometheus disebut ____.",
+  "a": "PromQL",
+  "e": "Misalnya rate(node_cpu_seconds_total[5m])."
+ },
+ {
+  "id": "I22",
+  "topik": "Docker Security",
+  "level": 1,
+  "q": "Opsi yang membuat root filesystem container tidak dapat ditulis adalah --____-only.",
+  "a": "read",
+  "e": "Dipasangkan dengan tmpfs untuk jalur tulis yang diperlukan."
+ },
+ {
+  "id": "I23",
+  "topik": "Docker Security",
+  "level": 2,
+  "q": "Alat pemindai CVE dan misconfiguration yang dipakai pada lab adalah ____.",
+  "a": "Trivy",
+  "e": "Dapat menggagalkan pipeline lewat exit code."
+ },
+ {
+  "id": "I24",
+  "topik": "Docker Security",
+  "level": 3,
+  "q": "Akses ke ____ Docker dari dalam container setara akses administratif ke host.",
+  "a": "socket",
+  "e": "Jangan di-mount ke runner atau aplikasi."
+ },
+ {
+  "id": "I25",
+  "topik": "IAM",
+  "level": 1,
+  "q": "Keycloak mengelola pengguna di dalam sebuah ____.",
+  "a": "realm",
+  "e": "Realm memisahkan user, client, dan role."
+ },
+ {
+  "id": "I26",
+  "topik": "IAM",
+  "level": 2,
+  "q": "Endpoint yang menyediakan kunci publik untuk memverifikasi signature JWT disebut ____.",
+  "a": "JWKS",
+  "e": "Kunci dapat dirotasi, jadi aplikasi mengambilnya dinamis."
+ },
+ {
+  "id": "I27",
+  "topik": "IAM",
+  "level": 2,
+  "q": "Alur OAuth yang direkomendasikan untuk aplikasi interaktif, dengan PKCE, adalah Authorization ____.",
+  "a": "Code",
+  "e": "Aplikasi menukar code dengan token tanpa melihat password."
+ },
+ {
+  "id": "I28",
+  "topik": "CI/CD",
+  "level": 1,
+  "q": "Praktik menggabungkan perubahan sering dan memverifikasinya otomatis disebut Continuous ____.",
+  "a": "Integration",
+  "e": "Delivery dan deployment memperluasnya."
+ },
+ {
+  "id": "I29",
+  "topik": "CI/CD",
+  "level": 2,
+  "q": "Sebelum rilis, image kandidat dipromosikan berdasarkan ____ yang sama tanpa rebuild.",
+  "a": "digest",
+  "e": "Rebuild dapat menghasilkan bit berbeda."
+ },
+ {
+  "id": "I30",
+  "topik": "CI/CD",
+  "level": 3,
+  "q": "Perlindungan yang mewajibkan review dan status check sebelum merge disebut ____ branch.",
+  "a": "protected",
+  "e": "Berlaku untuk branch yang memuat pipeline dan manifest kritis."
+ },
+ {
+  "id": "I31",
+  "topik": "Threat Modeling",
+  "level": 1,
+  "q": "Kerangka enam kategori ancaman yang dimulai dengan Spoofing adalah ____.",
+  "a": "STRIDE",
+  "e": "Setiap huruf melanggar sifat keamanan tertentu."
+ },
+ {
+  "id": "I32",
+  "topik": "Threat Modeling",
+  "level": 2,
+  "q": "Garis tempat tingkat kepercayaan berubah pada diagram aliran data disebut trust ____.",
+  "a": "boundary",
+  "e": "Tidak selalu sama dengan batas jaringan."
+ },
+ {
+  "id": "I33",
+  "topik": "Threat Modeling",
+  "level": 3,
+  "q": "Risiko yang tersisa setelah kontrol diterapkan disebut ____ risk.",
+  "a": "residual",
+  "e": "Inherent risk adalah risiko sebelum kontrol."
+ },
+ {
+  "id": "I34",
+  "topik": "Secure Coding",
+  "level": 1,
+  "q": "Klasifikasi umum kelemahan perangkat lunak yang dipakai bersama alat SAST disebut ____.",
+  "a": "CWE",
+  "e": "Contoh: CWE-89 untuk SQL injection."
+ },
+ {
+  "id": "I35",
+  "topik": "Secure Coding",
+  "level": 2,
+  "q": "Operasi sensitif tempat data tidak tepercaya berakhir dalam analisis taint disebut ____.",
+  "a": "sink",
+  "e": "Asalnya disebut source."
+ },
+ {
+  "id": "I36",
+  "topik": "Secure Coding",
+  "level": 2,
+  "q": "Alat pemindai secret pada repository dan riwayat Git yang dipakai pada lab adalah ____.",
+  "a": "Gitleaks",
+  "e": "Secret yang terpapar tetap harus dirotasi."
+ },
+ {
+  "id": "I37",
+  "topik": "SCA dan SBOM",
+  "level": 1,
+  "q": "Dua format standar SBOM yang dibahas adalah CycloneDX dan ____.",
+  "a": "SPDX",
+  "e": "Keduanya terbuka tetapi modelnya berbeda."
+ },
+ {
+  "id": "I38",
+  "topik": "SCA dan SBOM",
+  "level": 2,
+  "q": "Sintaks standar untuk identitas paket, mis. pkg:pypi/flask@3.0.0, disebut Package ____.",
+  "a": "URL (purl)",
+  "e": "Mengurangi ambiguitas nama antar-ecosystem."
+ },
+ {
+  "id": "I39",
+  "topik": "SCA dan SBOM",
+  "level": 3,
+  "q": "Pernyataan status kerentanan pada produk tertentu, mis. not_affected, disebut ____.",
+  "a": "VEX",
+  "e": "not_affected perlu didukung evidence."
+ },
+ {
+  "id": "I40",
+  "topik": "Secure Build",
+  "level": 1,
+  "q": "Alat Sigstore untuk menandatangani image adalah ____.",
+  "a": "Cosign",
+  "e": "Mendukung key pair dan alur keyless."
+ },
+ {
+  "id": "I41",
+  "topik": "Secure Build",
+  "level": 2,
+  "q": "Informasi terverifikasi tentang bagaimana artefak dibangun disebut ____.",
+  "a": "provenance",
+  "e": "Mencakup subjek, bahan, builder, dan proses."
+ },
+ {
+  "id": "I42",
+  "topik": "Secure Build",
+  "level": 3,
+  "q": "Kerangka tingkat jaminan rantai pasok perangkat lunak disebut ____.",
+  "a": "SLSA",
+  "e": "Provenance adalah salah satu inti pada build track."
+ },
+ {
+  "id": "I43",
+  "topik": "DAST dan API",
+  "level": 1,
+  "q": "Pengujian dinamis pada aplikasi yang sedang berjalan disebut ____.",
+  "a": "DAST",
+  "e": "SAST menganalisis source tanpa menjalankan aplikasi."
+ },
+ {
+  "id": "I44",
+  "topik": "DAST dan API",
+  "level": 2,
+  "q": "Kelemahan otorisasi tingkat objek pada API disebut ____.",
+  "a": "BOLA",
+  "e": "Penyerang mengganti ID untuk mengakses objek orang lain."
+ },
+ {
+  "id": "I45",
+  "topik": "DAST dan API",
+  "level": 3,
+  "q": "Deskripsi machine-readable endpoint API yang dipakai ZAP API Scan adalah ____.",
+  "a": "OpenAPI",
+  "e": "Meningkatkan cakupan tetapi dapat meninggalkan blind spot."
+ },
+ {
+  "id": "I46",
+  "topik": "Policy dan Runtime",
+  "level": 1,
+  "q": "Bahasa kebijakan deklaratif pada OPA disebut ____.",
+  "a": "Rego",
+  "e": "Conftest menjalankan Rego terhadap berkas konfigurasi."
+ },
+ {
+  "id": "I47",
+  "topik": "Policy dan Runtime",
+  "level": 2,
+  "q": "Mesin deteksi runtime berbasis rule system call yang dipakai pada lab adalah ____.",
+  "a": "Falco",
+  "e": "Rule punya condition, output, dan priority."
+ },
+ {
+  "id": "I48",
+  "topik": "Policy dan Runtime",
+  "level": 3,
+  "q": "Pencatatan siapa menangani evidence dan kapan disebut chain of ____.",
+  "a": "custody",
+  "e": "Menjaga evidence dapat dipertanggungjawabkan."
+ },
+ {
+  "id": "I49",
+  "topik": "Studi Kasus",
+  "level": 1,
+  "q": "Pada platform terpadu, komponen yang menjadi pintu masuk HTTP/HTTPS adalah ____.",
+  "a": "Nginx reverse proxy",
+  "e": "Ia meneruskan ke aplikasi internal."
+ },
+ {
+  "id": "I50",
+  "topik": "Studi Kasus",
+  "level": 2,
+  "q": "Gate end-to-end wajib menyatakan kondisi lulus dan gagal serta ____ yang menyertainya.",
+  "a": "evidence",
+  "e": "Tanpa bukti, hasil gate tidak dapat diaudit."
+ },
+ {
+  "id": "I51",
+  "topik": "Studi Kasus",
+  "level": 3,
+  "q": "Risiko yang masih tersisa setelah semua gate lulus harus dinyatakan terbuka sebagai ____ risk.",
+  "a": "residual",
+  "e": "Daftar alat panjang tidak menghilangkan risiko residual."
+ }
+]
