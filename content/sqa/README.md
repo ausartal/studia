@@ -1,33 +1,22 @@
-# Konten SQA (belum ada)
+# Konten SQA
 
-Folder ini sengaja kosong. Studia menampilkan kartu "Segera hadir" untuk SQA sampai konten di sini lengkap.
+Mata kuliah Software Quality Assurance, dengan fokus empat dimensi pengujian: Automation, Code Transparency, Change-Related, dan Testers. Sumber: catatan "SQA UAS" dan slide Agile SQA bagian 5. Isinya ringkasan dengan kata sendiri.
 
-Singkatan SQA diasumsikan **Software Quality Assurance**. Bila yang dimaksud mata kuliah lain, ubah nama mata kuliah di registry dan di dokumen konsep.
+## Isi folder
 
-## Yang dibutuhkan agar mata kuliah bisa dibuka
+| Berkas | Isi |
+|---|---|
+| `materi/01..06_*.md` | Enam bab: peta model, empat dimensi, strategi ujian |
+| `pg.json` | 200 pilihan ganda, bidang `level` 1 mudah, 2 menengah, 3 susah |
+| `esai.json` | 50 soal esai: test case, klasifikasi, analisis, non-teknis |
+| `isian.json` | 57 soal isian singkat (juga menjadi kartu kilat) |
+| `kamus.json` | 43 istilah (juga menjadi kartu kilat dan kuis tebak) |
+| `rencana.json` | Rencana belajar tujuh hari |
 
-Minimal (status `ready`):
-
-- `materi/NN_Judul.md`: satu berkas per bab, mulai dengan heading `#`.
-- `pg.json`: soal pilihan ganda.
-
-Disarankan:
-
-- `isian.json`, `kamus.json` (istilah SQA: verification vs validation, test case, test plan, defect, severity vs priority, SDLC/STLC, black/white-box, unit/integration/system/acceptance, regression, boundary value, equivalence partitioning, metrik kualitas, standar seperti ISO 25010 dan ISO 9126, CMMI, review/inspection/walkthrough).
-- `kasus/` untuk studi kasus dengan kunci.
-- Bila ada latihan khusus (misalnya merancang test case dari spesifikasi), tambahkan jenis fitur baru, bukan memaksakan `coding` atau `refactor`.
+Tidak ada `ujian.json`: simulasi ujian saat ini hanya mendukung isian, coding, refactor, dan diagram. Latihan ujian untuk SQA memakai mode Ujian pada halaman pilihan ganda dan halaman esai.
 
 ## Bentuk berkas
 
-Sama seperti `content/clean-code/`. Lihat `docs/03_PETA_RUTE_DAN_KONTEN.md` bagian 2 untuk bentuk tiap berkas. Contoh `pg.json`:
-
-```json
-[
-  { "id": "S001", "topik": "Dasar", "q": "Pertanyaan ...?",
-    "opts": ["A", "B", "C", "D"], "ans": 2, "e": "Penjelasan singkat mengapa C benar." }
-]
-```
-
-## Cara mengisi
-
-Kirim slide, modul, atau catatan kuliah SQA. Susun ringkas dengan kata sendiri, jangan menyalin slide mentah ke situs publik. Setelah berkas lengkap, ubah `status` SQA menjadi `ready` di `src/content/subjects.ts`.
+- `pg.json`: `{ id, topik, level, q, opts[4], ans, e }`. Posisi jawaban benar sudah diseimbangkan dan panjang opsi tidak membocorkan jawaban.
+- `esai.json`: `{ id, topik, jenis, level, waktu, soal, kunci, rubrik: [{ teks, poin }] }`. Kunci hanya contoh jawaban. Rubrik dipakai untuk menilai diri.
+- `kamus.json`: bidang `ciri` menjadi sisi depan kartu, jadi harus menjelaskan istilah tanpa menyebut namanya. Label bagian kamus untuk SQA diatur lewat `kamusLabels` di `src/content/subjects.ts`.
