@@ -9,7 +9,9 @@ export function Footer() {
           className="flex items-center gap-2 hover:text-ink"
           aria-label="SCRIPTA Team, buka scripta.web.id"
         >
-          <img src="/scripta.png" alt="" width={28} height={28} className="size-7 object-contain" />
+          <span className="grid size-9 place-items-center rounded-lg border-2 border-ink bg-white shadow-[2px_2px_0_var(--color-ink)]">
+            <img src="/scripta.png" alt="" width={28} height={28} className="size-6 object-contain" />
+          </span>
           <span>Dibuat oleh <strong className="font-semibold text-ink">SCRIPTA Team</strong></span>
         </a>
         <span aria-hidden="true">·</span>
