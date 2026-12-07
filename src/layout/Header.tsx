@@ -9,7 +9,7 @@ import { useProgressFile } from "../progress/hooks.ts";
 
 const NAV = [
   { to: "/", label: "Perpustakaan", end: true },
-  { to: "/progres", label: "Progres", end: false },
+  { to: "/progres", label: "Rapor", end: false },
 ] as const;
 
 export function Header() {
@@ -25,8 +25,8 @@ export function Header() {
   return (
     <header>
       <div className="border-b-2 border-ink bg-sheet">
-        <div className="wrap grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3 py-3 md:grid-cols-[1fr_auto_1fr]">
-          <Link to="/" className="group col-start-1 row-start-1 flex items-center gap-3 justify-self-start" aria-label="Studia, ke beranda">
+        <div className="wrap flex flex-wrap items-center gap-x-3 gap-y-3 py-3">
+          <Link to="/" className="group mr-auto flex items-center gap-3" aria-label="Studia, ke beranda">
             <img src="/studia-light.png" alt="" width={44} height={44} className="size-11 transition-transform group-hover:-rotate-6" />
             <span className="leading-none">
               <span className="block font-display text-[26px] font-extrabold tracking-tight">Studia</span>
@@ -34,14 +34,14 @@ export function Header() {
             </span>
           </Link>
 
-          <nav aria-label="Utama" className="col-span-2 row-start-2 flex items-stretch gap-1 rounded-lg border-2 border-ink bg-paper p-1 md:col-span-1 md:col-start-2 md:row-start-1">
+          <nav aria-label="Utama" className="order-last flex w-full items-stretch gap-1 rounded-lg border-2 border-ink bg-paper p-1 md:order-none md:w-auto">
             {NAV.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 end={item.end}
                 className={({ isActive }) =>
-                  `flex flex-1 items-center justify-center rounded-md px-4 py-1.5 text-[13px] font-bold transition-colors sm:flex-none ${
+                  `flex flex-1 items-center justify-center rounded-md px-4 py-1.5 text-[13px] font-bold transition-colors md:flex-none ${
                     isActive ? "bg-teal-deep text-white" : "hover:bg-teal-soft"
                   }`
                 }
@@ -51,19 +51,18 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="col-start-2 row-start-1 flex items-center gap-3 justify-self-end md:col-start-3">
-            <div className="hidden items-center gap-3 rounded-lg border-2 border-ink bg-paper p-1 pl-3 md:flex" role="group" aria-label={`Progres ${label}: ${percent} persen`}>
-              <div>
-                <p className="font-mono text-[10.5px] uppercase leading-none tracking-widest text-muted">Progres</p>
-                <p className="mt-1 max-w-[9rem] truncate text-[12.5px] font-bold leading-none">{label}</p>
-              </div>
-              <div className="h-2.5 w-20 overflow-hidden rounded-full border-2 border-ink bg-white">
-                <div className="h-full bg-tang" style={{ width: `${percent}%` }} />
-              </div>
-              <span className="w-9 text-right font-mono text-[13px] font-bold">{percent}%</span>
+          <div className="hidden items-center gap-3 rounded-lg border-2 border-ink bg-paper px-3 py-1.5 md:flex" role="group" aria-label={`Progres ${label}: ${percent} persen`}>
+            <div>
+              <p className="font-mono text-[10.5px] uppercase leading-none tracking-widest text-muted">Progres</p>
+              <p className="mt-1 max-w-[9rem] truncate text-[12.5px] font-bold leading-none">{label}</p>
             </div>
-            <button type="button" className="btn btn-primary" onClick={() => setDataOpen(true)}>Data</button>
+            <div className="h-2.5 w-20 overflow-hidden rounded-full border-2 border-ink bg-white">
+              <div className="h-full bg-tang" style={{ width: `${percent}%` }} />
+            </div>
+            <span className="min-w-[2.75rem] text-right font-mono text-[13px] font-bold">{percent}%</span>
           </div>
+
+          <button type="button" className="btn btn-primary" onClick={() => setDataOpen(true)}>Data</button>
         </div>
       </div>
       <div className="binding" aria-hidden="true" />
