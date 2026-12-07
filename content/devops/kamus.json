@@ -1,0 +1,723 @@
+[
+ {
+  "nama": "DevOps",
+  "kategori": "Dasar",
+  "ciri": "Pendekatan yang menyatukan pengembangan dan operasi lewat budaya, proses, dan otomasi agar perubahan kecil bisa dikirim sering dan andal.",
+  "teknik": [
+   "Pipeline CI/CD",
+   "Infrastructure as Code",
+   "Monitoring dan umpan balik"
+  ],
+  "prinsip": "Sistem sosio-teknis: manusia, proses, dan alat dibentuk bersama, bukan sekadar pipeline.",
+  "pembeda": "Bukan nama tim atau satu alat. Berbeda dari Agile yang berhenti di rilis ke antrean operasi.",
+  "snippet": "Siklus: plan, code, build, test, release, deploy, operate, monitor, lalu kembali ke plan."
+ },
+ {
+  "nama": "DevSecOps",
+  "kategori": "Dasar",
+  "ciri": "DevOps yang memasukkan keputusan dan kontrol keamanan ke setiap tahap, dengan bukti yang bisa diaudit.",
+  "teknik": [
+   "Threat modeling di plan",
+   "SAST dan SCA di build",
+   "Deteksi runtime di operate"
+  ],
+  "prinsip": "Keamanan adalah kriteria di setiap tahap, bukan tahap kesembilan di ujung.",
+  "pembeda": "Bukan DevOps ditambah scanner dan bukan tim keamanan baru di antara dev dan ops.",
+  "snippet": "Pipeline yang menolak merge saat secret ditemukan adalah kontrol DevSecOps."
+ },
+ {
+  "nama": "Shift-left",
+  "kategori": "Dasar",
+  "ciri": "Memindahkan pemeriksaan ke tahap awal siklus agar cacat dan risiko murah dikoreksi.",
+  "teknik": [
+   "Threat modeling",
+   "Secure coding",
+   "SAST dan secret scan di pull request"
+  ],
+  "prinsip": "Makin awal ditemukan, makin murah diperbaiki.",
+  "pembeda": "Lawannya shift-right, yaitu pemeriksaan saat sistem berjalan.",
+  "snippet": "Menjalankan Semgrep pada setiap pull request."
+ },
+ {
+  "nama": "Shift-right",
+  "kategori": "Dasar",
+  "ciri": "Memeriksa dan mengamati keamanan saat sistem sudah berjalan di lingkungan nyata.",
+  "teknik": [
+   "DAST",
+   "Policy-as-code saat deploy",
+   "Runtime security dan respons insiden"
+  ],
+  "prinsip": "Tidak semua risiko terlihat sebelum rilis, jadi pengamatan berlanjut ke produksi.",
+  "pembeda": "Melengkapi shift-left, bukan menggantikannya.",
+  "snippet": "Falco memberi alert saat shell dibuka di container produksi."
+ },
+ {
+  "nama": "NIST SSDF",
+  "kategori": "Dasar",
+  "ciri": "Kerangka praktik pengembangan aman dengan empat kelompok: PO, PS, PW, RV.",
+  "teknik": [
+   "PO Prepare the Organization",
+   "PS Protect the Software",
+   "PW Produce Well-Secured Software",
+   "RV Respond to Vulnerabilities"
+  ],
+  "prinsip": "Menyusun praktik keamanan sebagai bagian dari SDLC apa pun.",
+  "pembeda": "Kerangka acuan, bukan alat. SLSA khusus membahas rantai pasok build.",
+  "snippet": "Threat model masuk PO, SAST dan SCA masuk PW, rotasi secret masuk RV."
+ },
+ {
+  "nama": "Security gate",
+  "kategori": "Dasar",
+  "ciri": "Keputusan kebijakan yang mengubah hasil uji menjadi tindakan: lulus, gagal, perlu persetujuan, atau diterima sementara.",
+  "teknik": [
+   "Gate cepat: lint, SAST, secret scan",
+   "Gate berat: SCA, scan image, DAST",
+   "Exception berbatas waktu"
+  ],
+  "prinsip": "Gate punya ambang, pemilik, bukti, dan jalur pengecualian.",
+  "pembeda": "Berbeda dari sekadar langkah scan yang hanya mencatat tanpa pernah menghentikan promosi.",
+  "snippet": "Image dengan CVE critical yang punya perbaikan tidak boleh dipromosikan."
+ },
+ {
+  "nama": "Container",
+  "kategori": "Docker",
+  "ciri": "Proses di host yang diberi pandangan resource sendiri lewat namespace dan dibatasi lewat cgroup, tanpa kernel sendiri.",
+  "teknik": [
+   "Namespace",
+   "cgroup",
+   "Capabilities, seccomp, AppArmor"
+  ],
+  "prinsip": "Isolasi proses berbasis kernel yang dibagi dengan host.",
+  "pembeda": "Bukan mesin virtual: tidak ada kernel terpisah, isolasinya lebih tipis.",
+  "snippet": "docker run -d --name web nginx"
+ },
+ {
+  "nama": "Namespace",
+  "kategori": "Docker",
+  "ciri": "Mekanisme kernel yang membuat sekelompok proses melihat instance resource yang berbeda.",
+  "teknik": [
+   "PID",
+   "Mount",
+   "Network",
+   "IPC",
+   "UTS",
+   "User"
+  ],
+  "prinsip": "Memisahkan pandangan, bukan jatah resource.",
+  "pembeda": "Beda dengan cgroup yang membatasi jumlah resource.",
+  "snippet": "Di container, proses utama terlihat sebagai PID 1."
+ },
+ {
+  "nama": "cgroup",
+  "kategori": "Docker",
+  "ciri": "Fasilitas kernel yang mengorganisasi proses secara hierarkis untuk mengukur dan membatasi CPU, memori, I/O, dan jumlah proses.",
+  "teknik": [
+   "--memory",
+   "--cpus",
+   "--pids-limit"
+  ],
+  "prinsip": "Tanpa limit, satu workload bisa menghabiskan resource host.",
+  "pembeda": "Beda dengan namespace yang hanya memisahkan pandangan.",
+  "snippet": "docker run --memory 256m --cpus 0.5 app"
+ },
+ {
+  "nama": "Image",
+  "kategori": "Docker",
+  "ciri": "Template read-only berisi filesystem dan metadata untuk membuat container, tersusun dari layer.",
+  "teknik": [
+   "Layer",
+   "Tag",
+   "Digest"
+  ],
+  "prinsip": "Layer berbagi lewat copy-on-write; container menambah writable layer sementara.",
+  "pembeda": "Image tidak berjalan; container adalah instance yang berjalan dari image.",
+  "snippet": "docker build -t app:1.0 ."
+ },
+ {
+  "nama": "Dockerfile",
+  "kategori": "Docker",
+  "ciri": "Berkas deklaratif berisi langkah membangun image, tiap instruksi membentuk layer.",
+  "teknik": [
+   "Multi-stage build",
+   "USER non-root",
+   "Urutan instruksi untuk cache"
+  ],
+  "prinsip": "Salin manifest dan pasang dependensi sebelum menyalin source yang sering berubah.",
+  "pembeda": "Dockerfile adalah resep build; Compose menjalankan banyak container.",
+  "snippet": "FROM alpine:3.20, COPY ., USER 10001"
+ },
+ {
+  "nama": "Digest",
+  "kategori": "Docker",
+  "ciri": "Hash kriptografis konten image yang mengidentifikasi isi persisnya.",
+  "teknik": [
+   "sha256:...",
+   "Pin base image",
+   "Promosi berdasarkan digest"
+  ],
+  "prinsip": "Berubah satu byte, berubah pula digest.",
+  "pembeda": "Tag bisa berpindah isi, digest tidak.",
+  "snippet": "docker pull nginx@sha256:..."
+ },
+ {
+  "nama": "Docker socket",
+  "kategori": "Docker",
+  "ciri": "Berkas yang membuka API daemon Docker; akses ke sana setara akses administratif host.",
+  "teknik": [
+   "Jangan di-mount ke container",
+   "Rootless mode",
+   "Socket proxy terbatas"
+  ],
+  "prinsip": "Siapa pun yang memegang socket bisa membuat container privileged.",
+  "pembeda": "Bukan sekadar fasilitas CLI; ia pintu kendali penuh daemon.",
+  "snippet": "Mount /var/run/docker.sock ke runner memperluas blast radius."
+ },
+ {
+  "nama": "User-defined bridge",
+  "kategori": "Network",
+  "ciri": "Network bridge buatan pengguna dengan DNS otomatis berdasarkan nama container atau service.",
+  "teknik": [
+   "docker network create",
+   "Segmentasi frontend dan backend",
+   "Alias service"
+  ],
+  "prinsip": "Identitas logis lewat nama, bukan alamat IP yang berubah.",
+  "pembeda": "Default bridge tanpa DNS nama; host driver tanpa isolasi port.",
+  "snippet": "Aplikasi memakai db:5432, bukan 172.18.0.3."
+ },
+ {
+  "nama": "Port publishing",
+  "kategori": "Network",
+  "ciri": "Meneruskan port host ke port container lewat aturan NAT.",
+  "teknik": [
+   "-p 8080:80",
+   "Ikat ke 127.0.0.1",
+   "Tanpa publish untuk database"
+  ],
+  "prinsip": "Komunikasi antar-service memakai port container, bukan port host.",
+  "pembeda": "Berbeda dari EXPOSE yang hanya dokumentasi.",
+  "snippet": "docker run -p 127.0.0.1:8080:80 nginx"
+ },
+ {
+  "nama": "Volume",
+  "kategori": "Data",
+  "ciri": "Penyimpanan persisten yang dikelola Docker di luar writable layer container.",
+  "teknik": [
+   "Named volume",
+   "Backup dan restore",
+   "Volume driver"
+  ],
+  "prinsip": "Data bertahan walau container diganti.",
+  "pembeda": "Bind mount memetakan path host; tmpfs hanya di memori.",
+  "snippet": "docker volume create dbdata"
+ },
+ {
+  "nama": "Bind mount",
+  "kategori": "Data",
+  "ciri": "Pemetaan path tertentu di host ke dalam container.",
+  "teknik": [
+   "Source code saat development",
+   "Mode read-only",
+   "Konfigurasi"
+  ],
+  "prinsip": "Membuka akses ke filesystem host, jadi risikonya lebih besar.",
+  "pembeda": "Beda dari volume yang dikelola Docker dan lebih portabel.",
+  "snippet": "-v ./nginx.conf:/etc/nginx/nginx.conf:ro"
+ },
+ {
+  "nama": "tmpfs",
+  "kategori": "Data",
+  "ciri": "Mount yang menyimpan data di memori host dan hilang saat container berhenti.",
+  "teknik": [
+   "Cache sementara",
+   "Writable path pada root read-only",
+   "Secret lab sementara"
+  ],
+  "prinsip": "Data sementara tidak perlu menyentuh disk.",
+  "pembeda": "Tidak persisten, berbeda dari volume dan bind mount.",
+  "snippet": "docker run --read-only --tmpfs /tmp app"
+ },
+ {
+  "nama": "Docker Compose",
+  "kategori": "Docker",
+  "ciri": "Berkas YAML yang mendefinisikan aplikasi multi-container: services, networks, volumes, configs, secrets.",
+  "teknik": [
+   "up, ps, logs",
+   "down dan down -v",
+   "healthcheck dan depends_on"
+  ],
+  "prinsip": "Model deklaratif untuk satu host, cocok development dan lab.",
+  "pembeda": "Bukan orkestrator multi-host seperti Swarm atau Kubernetes.",
+  "snippet": "docker compose up -d"
+ },
+ {
+  "nama": "Healthcheck",
+  "kategori": "Docker",
+  "ciri": "Pemeriksaan berkala yang menentukan apakah service sehat atau siap menerima trafik.",
+  "teknik": [
+   "service_healthy",
+   "Liveness",
+   "Readiness"
+  ],
+  "prinsip": "Status running tidak membuktikan aplikasi siap.",
+  "pembeda": "Liveness: perlu restart? Readiness: siap terima trafik?",
+  "snippet": "depends_on: db: condition: service_healthy"
+ },
+ {
+  "nama": "Reverse proxy",
+  "kategori": "Web",
+  "ciri": "Server di depan backend yang menerima request client lalu meneruskannya ke service internal.",
+  "teknik": [
+   "Terminasi TLS",
+   "Routing host atau path",
+   "Header keamanan"
+  ],
+  "prinsip": "Memusatkan kebijakan di pintu depan, tetapi tidak menggantikan kontrol aplikasi.",
+  "pembeda": "Forward proxy melayani client keluar; reverse proxy melayani server di belakangnya.",
+  "snippet": "Nginx meneruskan /api ke service flask."
+ },
+ {
+  "nama": "TLS termination",
+  "kategori": "Web",
+  "ciri": "Mengakhiri koneksi TLS di proxy sehingga backend menerima HTTP biasa.",
+  "teknik": [
+   "Sertifikat terpusat",
+   "Re-encrypt ke backend",
+   "End-to-end TLS"
+  ],
+  "prinsip": "Menyederhanakan sertifikat, tetapi hop ke backend tidak terenkripsi.",
+  "pembeda": "End-to-end TLS menjaga enkripsi sampai backend.",
+  "snippet": "Browser ke Nginx HTTPS, Nginx ke Flask HTTP."
+ },
+ {
+  "nama": "ACID",
+  "kategori": "Data",
+  "ciri": "Empat properti transaksi: atomicity, consistency, isolation, durability.",
+  "teknik": [
+   "Atomicity",
+   "Consistency",
+   "Isolation",
+   "Durability"
+  ],
+  "prinsip": "Transaksi berhasil seluruhnya atau tidak sama sekali dan commit bertahan.",
+  "pembeda": "Level isolasi menukar konsistensi dengan konkurensi.",
+  "snippet": "BEGIN; UPDATE ...; COMMIT;"
+ },
+ {
+  "nama": "RPO dan RTO",
+  "kategori": "Data",
+  "ciri": "Dua target pemulihan: kehilangan data maksimum dan waktu pemulihan maksimum yang dapat diterima.",
+  "teknik": [
+   "RPO: batas kehilangan data",
+   "RTO: batas waktu pulih",
+   "Restore exercise"
+  ],
+  "prinsip": "Tentukan target dulu, baru rancang backup.",
+  "pembeda": "RPO tentang data, RTO tentang waktu.",
+  "snippet": "Backup tiap jam berarti RPO sekitar satu jam."
+ },
+ {
+  "nama": "Structured logging",
+  "kategori": "Observability",
+  "ciri": "Pencatatan log dengan field konsisten yang mudah diparse mesin.",
+  "teknik": [
+   "JSON",
+   "Correlation ID",
+   "Timestamp UTC"
+  ],
+  "prinsip": "Field dan satuan harus seragam; JSON valid belum berarti konsisten.",
+  "pembeda": "Plain text sulit di-query dibanding log terstruktur.",
+  "snippet": "{\"level\":\"ERROR\",\"service\":\"api\",\"request_id\":\"a1\"}"
+ },
+ {
+  "nama": "Fluent Bit",
+  "kategori": "Observability",
+  "ciri": "Agen ringan pengumpul dan penerus telemetri dengan pipeline input, parser, filter, buffer, output.",
+  "teknik": [
+   "Docker fluentd logging driver",
+   "Output ke PostgreSQL",
+   "Buffer disk"
+  ],
+  "prinsip": "Log dipindahkan keluar dari container yang ephemeral.",
+  "pembeda": "Collector, bukan tempat penyimpanan akhir.",
+  "snippet": "Input forward, output pgsql, parser JSON."
+ },
+ {
+  "nama": "Backpressure",
+  "kategori": "Observability",
+  "ciri": "Kondisi ketika output lebih lambat daripada input sehingga data menumpuk.",
+  "teknik": [
+   "Buffer memori",
+   "Buffer disk",
+   "Retry dan drop terbatas"
+  ],
+  "prinsip": "Dokumentasikan kapasitas buffer, retry, timeout, dan perilaku drop.",
+  "pembeda": "Buffer memori cepat tetapi hilang saat berhenti; disk lebih tahan.",
+  "snippet": "Fluent Bit menahan record saat PostgreSQL lambat."
+ },
+ {
+  "nama": "Prometheus",
+  "kategori": "Observability",
+  "ciri": "Sistem monitoring yang men-scrape metrik dari endpoint /metrics dan menyimpannya sebagai time-series berlabel.",
+  "teknik": [
+   "Model pull",
+   "PromQL",
+   "Alerting rule"
+  ],
+  "prinsip": "Target up=1 hanya berarti endpoint terjangkau, bukan fungsi bisnis sehat.",
+  "pembeda": "Grafana hanya memvisualisasikan; Prometheus yang menyimpan.",
+  "snippet": "rate(node_cpu_seconds_total[5m])"
+ },
+ {
+  "nama": "Counter dan gauge",
+  "kategori": "Observability",
+  "ciri": "Dua tipe metrik dasar: nilai yang hanya naik dan nilai yang naik turun.",
+  "teknik": [
+   "Counter: total request",
+   "Gauge: memori terpakai",
+   "Histogram untuk quantile"
+  ],
+  "prinsip": "Counter dibaca sebagai rate, bukan nilai absolut.",
+  "pembeda": "Gauge dibaca sebagai nilai saat ini.",
+  "snippet": "rate(http_requests_total[1m])"
+ },
+ {
+  "nama": "Golden signals",
+  "kategori": "Observability",
+  "ciri": "Empat sinyal utama layanan: latency, traffic, errors, saturation.",
+  "teknik": [
+   "SLI",
+   "SLO",
+   "Alert berbasis gejala"
+  ],
+  "prinsip": "Ukur dari sudut pandang layanan, bukan sekadar resource.",
+  "pembeda": "SLI adalah ukuran, SLO adalah target atas ukuran itu.",
+  "snippet": "Persentase request sukses di bawah 300 ms."
+ },
+ {
+  "nama": "Least privilege",
+  "kategori": "Keamanan container",
+  "ciri": "Prinsip memberi identitas atau proses hak minimum untuk tugas dan durasi minimum.",
+  "teknik": [
+   "USER non-root",
+   "cap-drop ALL",
+   "Token berumur pendek"
+  ],
+  "prinsip": "Memperkecil blast radius saat kredensial atau proses dikompromi.",
+  "pembeda": "Beda dari defense in depth yang berarti banyak lapis kontrol.",
+  "snippet": "Role aplikasi hanya SELECT dan INSERT pada tabel tertentu."
+ },
+ {
+  "nama": "Defense in depth",
+  "kategori": "Keamanan container",
+  "ciri": "Strategi berlapis di mana kontrol pada build, registry, deploy, dan runtime saling menutup celah.",
+  "teknik": [
+   "Image kecil dan bersih",
+   "Hardening runtime",
+   "Policy dan deteksi"
+  ],
+  "prinsip": "Kegagalan satu kontrol tidak langsung berarti kompromi.",
+  "pembeda": "Satu kontrol kuat tidak menggantikan lapisan lain.",
+  "snippet": "Image non-root tetap butuh kebijakan network."
+ },
+ {
+  "nama": "Hardening runtime",
+  "kategori": "Keamanan container",
+  "ciri": "Pengurangan hak dan permukaan serangan container saat dijalankan.",
+  "teknik": [
+   "no-new-privileges",
+   "read-only root filesystem",
+   "seccomp dan AppArmor"
+  ],
+  "prinsip": "Batasi apa yang bisa dilakukan proses meski aplikasi dieksploitasi.",
+  "pembeda": "Hardening image berbeda dari hardening runtime.",
+  "snippet": "docker run --read-only --cap-drop ALL --security-opt no-new-privileges app"
+ },
+ {
+  "nama": "Trivy",
+  "kategori": "Keamanan container",
+  "ciri": "Pemindai untuk CVE, misconfiguration, secret, dan lisensi pada image dan filesystem.",
+  "teknik": [
+   "Scan image",
+   "Exit code untuk gate",
+   "Severity HIGH dan CRITICAL"
+  ],
+  "prinsip": "Hasil scan adalah titik awal triage, bukan keputusan akhir.",
+  "pembeda": "Scanner, bukan generator SBOM (walau bisa membuatnya).",
+  "snippet": "trivy image --severity HIGH,CRITICAL --exit-code 1 app:1.0"
+ },
+ {
+  "nama": "Secret management",
+  "kategori": "Keamanan container",
+  "ciri": "Pengelolaan siklus hidup kredensial: terbit, simpan, pakai, rotasi, cabut.",
+  "teknik": [
+   "Compose secrets",
+   "Secret manager",
+   "Rotasi"
+  ],
+  "prinsip": "Secret tidak ada di repository, Dockerfile, layer image, atau log.",
+  "pembeda": "Environment variable mudah tetapi terlihat lewat inspect.",
+  "snippet": "Secret dipasang sebagai berkas di /run/secrets."
+ },
+ {
+  "nama": "Private registry",
+  "kategori": "Keamanan container",
+  "ciri": "Penyimpanan image internal yang diakses dengan autentikasi dan otorisasi.",
+  "teknik": [
+   "TLS",
+   "Scope push dan pull",
+   "Retensi dan audit"
+  ],
+  "prinsip": "Privat tidak otomatis tepercaya; tetap butuh provenance dan kebijakan.",
+  "pembeda": "Registry biasa menyimpan; registry dengan gate memaksa scan dan signature.",
+  "snippet": "docker push registry.lab:5000/app:1.0"
+ },
+ {
+  "nama": "OAuth 2.0 dan OIDC",
+  "kategori": "Identitas",
+  "ciri": "OAuth mendelegasikan otorisasi; OpenID Connect menambahkan lapisan identitas di atasnya.",
+  "teknik": [
+   "Authorization Code + PKCE",
+   "Client Credentials",
+   "Access, ID, refresh token"
+  ],
+  "prinsip": "Aplikasi menerima code lalu menukarnya dengan token, tidak pernah melihat password.",
+  "pembeda": "ID token untuk client, access token untuk API.",
+  "snippet": "Redirect ke Keycloak lalu kembali membawa code."
+ },
+ {
+  "nama": "JWT",
+  "kategori": "Identitas",
+  "ciri": "Token bertanda tangan berisi claim seperti subject, issuer, audience, dan kedaluwarsa.",
+  "teknik": [
+   "Verifikasi signature via JWKS",
+   "Periksa iss, aud, exp",
+   "Batasi algoritme"
+  ],
+  "prinsip": "Hanya mendekode payload tanpa verifikasi signature adalah kesalahan kritis.",
+  "pembeda": "Signature valid belum berarti peran mencukupi.",
+  "snippet": "Cek iss, aud, exp, dan realm_access.roles."
+ },
+ {
+  "nama": "RBAC",
+  "kategori": "Identitas",
+  "ciri": "Kontrol akses berbasis peran yang dilekatkan pada pengguna.",
+  "teknik": [
+   "Realm role",
+   "Client role",
+   "Group"
+  ],
+  "prinsip": "Hak diberikan lewat peran, penegakan tetap di resource server.",
+  "pembeda": "ABAC memakai atribut dan lebih fleksibel namun butuh tata kelola atribut.",
+  "snippet": "Hanya role dosen yang boleh PUT /nilai."
+ },
+ {
+  "nama": "CI/CD",
+  "kategori": "CI/CD",
+  "ciri": "Praktik integrasi berkelanjutan dan pengiriman atau deployment berkelanjutan.",
+  "teknik": [
+   "Continuous Integration",
+   "Continuous Delivery",
+   "Continuous Deployment"
+  ],
+  "prinsip": "Perpendek jarak antara cacat dan umpan balik.",
+  "pembeda": "Delivery berhenti sebelum produksi dengan persetujuan; deployment otomatis sampai produksi.",
+  "snippet": "Push ke Gitea memicu pipeline Drone."
+ },
+ {
+  "nama": "Pipeline-as-code",
+  "kategori": "CI/CD",
+  "ciri": "Definisi build dan deploy disimpan di repositori sebagai kode.",
+  "teknik": [
+   "Review dan versi",
+   "Protected branch",
+   "File pipeline sebagai kode kritis"
+  ],
+  "prinsip": "Yang bisa mengubah pipeline bisa mencoba mengambil secret atau mengganti tujuan deploy.",
+  "pembeda": "Beda dari konfigurasi manual di UI server CI.",
+  "snippet": "Berkas .drone.yml di akar repositori."
+ },
+ {
+  "nama": "Promosi artefak",
+  "kategori": "CI/CD",
+  "ciri": "Memindahkan status kepercayaan artefak yang lulus gate tanpa membangun ulang.",
+  "teknik": [
+   "Namespace kandidat dan rilis",
+   "Promosi berdasarkan digest",
+   "Rollback"
+  ],
+  "prinsip": "Build sekali, promosikan digest yang sama.",
+  "pembeda": "Promosi bukan rebuild: rebuild bisa menghasilkan bit berbeda.",
+  "snippet": "Pindahkan app@sha256:... dari kandidat ke rilis."
+ },
+ {
+  "nama": "Threat modeling",
+  "kategori": "Secure SDLC",
+  "ciri": "Proses terstruktur memahami sistem, membayangkan ancaman, dan memeriksa kecukupan kontrol.",
+  "teknik": [
+   "Scope dan asumsi",
+   "DFD dan trust boundary",
+   "STRIDE"
+  ],
+  "prinsip": "Model kerja yang diperbarui, bukan ramalan lengkap.",
+  "pembeda": "Penilaian risiko mengukur likelihood dan impact; threat modeling menemukan ancamannya.",
+  "snippet": "Portal nilai: dosen input nilai, mahasiswa melihat nilai."
+ },
+ {
+  "nama": "STRIDE",
+  "kategori": "Secure SDLC",
+  "ciri": "Enam kategori ancaman: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege.",
+  "teknik": [
+   "Spoofing: menyamar",
+   "Tampering: mengubah data",
+   "Elevation of privilege: menaikkan hak"
+  ],
+  "prinsip": "Pemicu berpikir, bukan daftar yang selalu lengkap.",
+  "pembeda": "Setiap huruf melanggar sifat keamanan tertentu.",
+  "snippet": "Token palsu adalah Spoofing; mengubah nilai tanpa izin adalah Tampering."
+ },
+ {
+  "nama": "SAST",
+  "kategori": "Secure SDLC",
+  "ciri": "Analisis statis atas source tanpa menjalankan aplikasi.",
+  "teknik": [
+   "Pola dan AST",
+   "Taint analysis",
+   "Rule Semgrep"
+  ],
+  "prinsip": "Umpan balik cepat dekat baris kode, tetapi tidak melihat konfigurasi runtime.",
+  "pembeda": "DAST menguji aplikasi berjalan.",
+  "snippet": "semgrep --config rules/ src/"
+ },
+ {
+  "nama": "Secret scanning",
+  "kategori": "Secure SDLC",
+  "ciri": "Pencarian pola kredensial di berkas dan riwayat version control.",
+  "teknik": [
+   "Gitleaks",
+   "Regex dan entropi",
+   "Pre-commit dan CI"
+  ],
+  "prinsip": "Secret yang pernah terpapar harus dirotasi, bukan hanya dihapus.",
+  "pembeda": "Berbeda dari SAST umum karena objeknya kredensial.",
+  "snippet": "gitleaks detect --source ."
+ },
+ {
+  "nama": "SCA dan SBOM",
+  "kategori": "Supply chain",
+  "ciri": "SCA menemukan komponen dan kerentanannya; SBOM adalah daftar komponen sebagai artefak.",
+  "teknik": [
+   "CycloneDX",
+   "SPDX",
+   "Package URL"
+  ],
+  "prinsip": "SCA adalah aktivitas, SBOM adalah hasilnya.",
+  "pembeda": "SBOM bukan scanner; scanner memakai SBOM atau memindai langsung.",
+  "snippet": "pkg:pypi/flask@3.0.0"
+ },
+ {
+  "nama": "VEX",
+  "kategori": "Supply chain",
+  "ciri": "Pernyataan status suatu kerentanan pada produk tertentu.",
+  "teknik": [
+   "affected",
+   "not_affected",
+   "fixed",
+   "under_investigation"
+  ],
+  "prinsip": "not_affected harus disertai bukti.",
+  "pembeda": "Berbeda dari hasil scan: VEX adalah keputusan setelah triage.",
+  "snippet": "CVE ada di library tetapi fungsi rentan tidak dipanggil."
+ },
+ {
+  "nama": "SLSA dan provenance",
+  "kategori": "Supply chain",
+  "ciri": "SLSA adalah tingkat jaminan rantai pasok; provenance adalah catatan terverifikasi tentang bagaimana artefak dibuat.",
+  "teknik": [
+   "Subjek, bahan, builder, proses",
+   "Attestation in-toto",
+   "Buildx --provenance"
+  ],
+  "prinsip": "Konsumen bisa memeriksa builder dan source yang diharapkan.",
+  "pembeda": "Provenance menjelaskan asal, bukan keamanan isi.",
+  "snippet": "Image dibangun oleh runner tertentu dari commit tertentu."
+ },
+ {
+  "nama": "Cosign",
+  "kategori": "Supply chain",
+  "ciri": "Alat Sigstore untuk menandatangani dan memverifikasi image dan artefak OCI.",
+  "teknik": [
+   "Key pair",
+   "Keyless dengan OIDC",
+   "Verifikasi identitas dan issuer"
+  ],
+  "prinsip": "Signature valid belum membuktikan penanda tangan berhak atau artefak aman.",
+  "pembeda": "Signature menyatakan persetujuan; SBOM dan provenance adalah atestasi isi dan asal.",
+  "snippet": "cosign sign --key cosign.key app@sha256:..."
+ },
+ {
+  "nama": "DAST",
+  "kategori": "Pengujian keamanan",
+  "ciri": "Pengujian dinamis atas aplikasi berjalan dari sisi yang dapat dijangkau penguji.",
+  "teknik": [
+   "ZAP Baseline (pasif)",
+   "ZAP API Scan",
+   "Scan terautentikasi"
+  ],
+  "prinsip": "Melihat hasil gabungan kode, proxy, konfigurasi, dan runtime.",
+  "pembeda": "SAST menganalisis source tanpa menjalankan; zero alert bukan bukti aman.",
+  "snippet": "docker run zaproxy zap-baseline.py -t http://app:5000"
+ },
+ {
+  "nama": "BOLA dan BFLA",
+  "kategori": "Pengujian keamanan",
+  "ciri": "Dua kelemahan otorisasi API: tingkat objek dan tingkat fungsi.",
+  "teknik": [
+   "BOLA: ganti ID objek",
+   "BFLA: panggil fungsi admin",
+   "Test positif dan negatif"
+  ],
+  "prinsip": "Periksa hak per objek dan per fungsi di server.",
+  "pembeda": "BOLA tentang objek milik orang lain; BFLA tentang fungsi di luar peran.",
+  "snippet": "GET /items/42 milik pengguna lain berhasil dibaca."
+ },
+ {
+  "nama": "Policy-as-code",
+  "kategori": "Policy dan respons",
+  "ciri": "Aturan organisasi dinyatakan sebagai kode yang diversi, direview, dan diuji.",
+  "teknik": [
+   "OPA dan Rego",
+   "Conftest",
+   "Intentional negative test"
+  ],
+  "prinsip": "Policy lulus tidak membuktikan seluruh keamanan; ia hanya memeriksa yang dimodelkan.",
+  "pembeda": "Beda dari dokumen kebijakan yang tidak bisa dieksekusi.",
+  "snippet": "deny jika container berjalan sebagai root."
+ },
+ {
+  "nama": "Falco",
+  "kategori": "Policy dan respons",
+  "ciri": "Mesin deteksi runtime yang mengevaluasi event system call terhadap rule.",
+  "teknik": [
+   "Condition, output, priority",
+   "Exception dan tag",
+   "Kontrol negatif"
+  ],
+  "prinsip": "Satu alert bukan bukti kompromi tanpa validasi.",
+  "pembeda": "Mendeteksi saat berjalan; policy-as-code mencegah sebelum deploy.",
+  "snippet": "Rule: shell dibuka di dalam container."
+ },
+ {
+  "nama": "Insiden dan evidence",
+  "kategori": "Policy dan respons",
+  "ciri": "Insiden adalah kejadian nyata atau potensial yang membahayakan CIA dan butuh respons terkoordinasi.",
+  "teknik": [
+   "Triage",
+   "Containment, eradication, recovery",
+   "Chain of custody"
+  ],
+  "prinsip": "Amankan evidence yang paling mudah hilang lebih dulu.",
+  "pembeda": "Event, alert, finding, dan insiden adalah tingkatan berbeda.",
+  "snippet": "Putus network container dicurigai, jangan langsung dihapus."
+ }
+]

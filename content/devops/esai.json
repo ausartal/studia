@@ -1,0 +1,439 @@
+[
+ {
+  "id": "E01",
+  "topik": "Fondasi",
+  "jenis": "Konsep",
+  "level": 1,
+  "waktu": 8,
+  "soal": "Jelaskan mengapa DevSecOps tidak dapat direduksi menjadi penambahan scanner pada pipeline. Berikan dua alasan.",
+  "kunci": "DevSecOps adalah perubahan cara keputusan keamanan dibuat dan dibuktikan.\n\n1. **Kepemilikan dan budaya.** Scanner tanpa pemilik temuan menghasilkan daftar yang tak ditindaklanjuti. Keputusan keamanan harus dekat dengan pihak yang punya konteks teknis.\n2. **Evidence dan kebijakan.** Yang dibutuhkan adalah gate dengan ambang, pengecualian berbatas waktu, dan bukti yang dapat diaudit, bukan sekadar laporan.\n\nTambahan: kontrol harus hadir di semua tahap (threat model, kode, build, deploy, runtime), bukan satu langkah di tengah.",
+  "rubrik": [
+   {
+    "teks": "Menyebut bahwa DevSecOps mencakup budaya, proses, dan kepemilikan, bukan hanya alat",
+    "poin": 3
+   },
+   {
+    "teks": "Menjelaskan perlunya gate, kebijakan, dan evidence yang dapat diaudit",
+    "poin": 3
+   },
+   {
+    "teks": "Menyebut kontrol di semua tahap siklus",
+    "poin": 2
+   }
+  ]
+ },
+ {
+  "id": "E02",
+  "topik": "Docker",
+  "jenis": "Perbandingan",
+  "level": 1,
+  "waktu": 10,
+  "soal": "Bandingkan container dengan virtual machine dari sisi isolasi, ukuran, dan waktu start. Kapan VM lebih tepat dipilih?",
+  "kunci": "| Aspek | VM | Container |\n|---|---|---|\n| Kernel | Sendiri per VM | Dibagi dengan host |\n| Isolasi | Kuat, batas hypervisor | Lebih tipis |\n| Ukuran | Besar | Kecil |\n| Start | Lambat | Cepat |\n\nVM lebih tepat bila butuh isolasi kuat antar-tenant, OS atau kernel berbeda, atau beban yang tidak tepercaya.",
+  "rubrik": [
+   {
+    "teks": "Menyebut kernel dibagi pada container dan terpisah pada VM",
+    "poin": 3
+   },
+   {
+    "teks": "Membandingkan ukuran dan waktu start dengan benar",
+    "poin": 2
+   },
+   {
+    "teks": "Menyebut kasus yang cocok untuk VM (isolasi kuat atau kernel berbeda)",
+    "poin": 3
+   }
+  ]
+ },
+ {
+  "id": "E03",
+  "topik": "Network dan Compose",
+  "jenis": "Analisis",
+  "level": 2,
+  "waktu": 12,
+  "soal": "Sebuah stack Compose berisi Nginx, aplikasi Flask, dan PostgreSQL. Rancang pembagian network dan port yang dipublikasikan, lalu jelaskan alasan keamanannya.",
+  "kunci": "Dua network: **frontend** (Nginx dan Flask) dan **backend** (Flask dan PostgreSQL).\n\n- Hanya Nginx yang mempublikasikan port (mis. 443) ke host.\n- Flask tidak mempublikasikan port; Nginx menjangkaunya lewat nama service.\n- PostgreSQL hanya di network backend dan tidak mempublikasikan port.\n\nAlasan: memperkecil attack surface, memperjelas dependensi komunikasi, dan mencegah akses langsung ke database dari luar.",
+  "rubrik": [
+   {
+    "teks": "Memisahkan network frontend dan backend",
+    "poin": 3
+   },
+   {
+    "teks": "Hanya reverse proxy yang mempublikasikan port",
+    "poin": 3
+   },
+   {
+    "teks": "Database tidak dipublikasikan dan hanya terjangkau dari aplikasi",
+    "poin": 2
+   },
+   {
+    "teks": "Menjelaskan alasan attack surface",
+    "poin": 2
+   }
+  ]
+ },
+ {
+  "id": "E04",
+  "topik": "Web dan TLS",
+  "jenis": "Konsep",
+  "level": 2,
+  "waktu": 10,
+  "soal": "Jelaskan perbedaan TLS termination dan end-to-end TLS, beserta kelebihan dan risiko masing-masing.",
+  "kunci": "**TLS termination**: TLS diakhiri di reverse proxy. Kelebihan: sertifikat terpusat, konfigurasi sederhana. Risiko: hop proxy ke backend tidak terenkripsi, sehingga jaringan internal harus tepercaya.\n\n**End-to-end TLS**: koneksi ke backend tetap terenkripsi. Kelebihan: kerahasiaan sampai backend. Risiko: sertifikat dan rotasi lebih banyak, biaya operasi naik.",
+  "rubrik": [
+   {
+    "teks": "Menjelaskan termination dengan benar",
+    "poin": 3
+   },
+   {
+    "teks": "Menjelaskan end-to-end TLS dengan benar",
+    "poin": 3
+   },
+   {
+    "teks": "Menyebut kelebihan dan risiko keduanya",
+    "poin": 2
+   }
+  ]
+ },
+ {
+  "id": "E05",
+  "topik": "Database",
+  "jenis": "Analisis",
+  "level": 2,
+  "waktu": 12,
+  "soal": "Tim menjalankan PostgreSQL di Docker dengan volume. Mereka merasa data aman karena volume. Mengapa anggapan itu keliru, dan apa yang harus ditambahkan?",
+  "kunci": "Volume hanya memisahkan data dari umur container. Data tetap dapat hilang karena kerusakan, penghapusan (mis. compose down -v), atau korupsi.\n\nYang harus ditambahkan:\n- Backup berkala (mis. pg_dump) dengan enkripsi dan salinan di lokasi lain.\n- Target **RPO** dan **RTO**.\n- **Restore exercise** untuk membuktikan backup dapat dipulihkan dan mengukur waktunya.",
+  "rubrik": [
+   {
+    "teks": "Menyebut volume bukan backup dan risikonya",
+    "poin": 3
+   },
+   {
+    "teks": "Menyebut backup, RPO, dan RTO",
+    "poin": 3
+   },
+   {
+    "teks": "Menyebut restore yang diuji",
+    "poin": 2
+   }
+  ]
+ },
+ {
+  "id": "E06",
+  "topik": "Logging",
+  "jenis": "Perancangan",
+  "level": 2,
+  "waktu": 12,
+  "soal": "Rancang skema field minimal untuk structured logging pada API, dan jelaskan peran correlation ID.",
+  "kunci": "Field minimal: timestamp (UTC), severity, service, environment, event type, request ID atau correlation ID, principal, status, duration, outcome.\n\nCorrelation ID dibangkitkan di pintu masuk (proxy) dan dibawa ke API, database, dan proses asinkron sehingga satu transaksi dapat ditelusuri lintas komponen. Hindari mencatat secret dan data pribadi berlebihan.",
+  "rubrik": [
+   {
+    "teks": "Memuat field inti (waktu UTC, severity, service, outcome)",
+    "poin": 3
+   },
+   {
+    "teks": "Menjelaskan correlation ID dan cara dibawa lintas komponen",
+    "poin": 3
+   },
+   {
+    "teks": "Menyebut larangan mencatat secret",
+    "poin": 2
+   }
+  ]
+ },
+ {
+  "id": "E07",
+  "topik": "Monitoring",
+  "jenis": "Analisis",
+  "level": 2,
+  "waktu": 10,
+  "soal": "Mengapa counter dianalisis dengan rate() dan bukan nilai absolut? Jelaskan juga mengapa up=1 tidak cukup menyatakan layanan sehat.",
+  "kunci": "Counter hanya naik dan reset ke nol saat proses restart, sehingga nilai absolut menyesatkan. rate() menghitung laju per waktu dan menangani reset.\n\nup=1 hanya berarti endpoint metrik berhasil di-scrape. Aplikasi bisa menjawab /metrics tetapi gagal memenuhi fungsi bisnis, jadi dibutuhkan metrik layanan (latensi, error rate) dan SLO.",
+  "rubrik": [
+   {
+    "teks": "Menjelaskan counter reset saat restart dan fungsi rate",
+    "poin": 4
+   },
+   {
+    "teks": "Menjelaskan up hanya menunjukkan scrape berhasil",
+    "poin": 3
+   }
+  ]
+ },
+ {
+  "id": "E08",
+  "topik": "Docker Security",
+  "jenis": "Perancangan",
+  "level": 3,
+  "waktu": 15,
+  "soal": "Susun daftar hardening runtime untuk sebuah container aplikasi web, lengkap dengan alasan tiap kontrol.",
+  "kunci": "- **USER non-root**: kurangi dampak eksploitasi.\n- **--cap-drop ALL** lalu tambah seperlunya: kurangi kemampuan root.\n- **no-new-privileges**: cegah eskalasi lewat setuid.\n- **--read-only + tmpfs**: kurangi persistensi penyerang.\n- **seccomp/AppArmor**: batasi system call dan akses.\n- **--memory, --cpus, --pids-limit**: cegah resource abuse.\n- **Tanpa --privileged dan tanpa Docker socket**.\n- **Secret lewat secrets**, bukan ENV atau layer image.",
+  "rubrik": [
+   {
+    "teks": "Menyebut non-root dan capability drop",
+    "poin": 3
+   },
+   {
+    "teks": "Menyebut read-only, no-new-privileges, dan seccomp atau AppArmor",
+    "poin": 3
+   },
+   {
+    "teks": "Menyebut limit resource dan larangan privileged atau socket",
+    "poin": 3
+   },
+   {
+    "teks": "Memberi alasan untuk tiap kontrol",
+    "poin": 3
+   }
+  ]
+ },
+ {
+  "id": "E09",
+  "topik": "IAM",
+  "jenis": "Alur",
+  "level": 2,
+  "waktu": 12,
+  "soal": "Jelaskan langkah Authorization Code Flow antara pengguna, aplikasi, dan Keycloak, serta mengapa lebih aman daripada meminta password langsung.",
+  "kunci": "1. Pengguna membuka aplikasi, aplikasi mengalihkan ke Keycloak.\n2. Pengguna login di Keycloak.\n3. Keycloak mengembalikan **authorization code** ke aplikasi.\n4. Aplikasi menukar code dengan token ke Keycloak.\n5. Aplikasi memakai token untuk mengakses API.\n\nLebih aman karena aplikasi tidak pernah melihat password, kredensial hanya di identity provider, dan token berumur terbatas.",
+  "rubrik": [
+   {
+    "teks": "Urutan alur dengan benar",
+    "poin": 4
+   },
+   {
+    "teks": "Menyebut aplikasi tidak melihat password",
+    "poin": 3
+   },
+   {
+    "teks": "Menyebut token berumur terbatas atau kredensial terpusat",
+    "poin": 2
+   }
+  ]
+ },
+ {
+  "id": "E10",
+  "topik": "CI/CD",
+  "jenis": "Analisis",
+  "level": 3,
+  "waktu": 15,
+  "soal": "Mengapa pipeline merupakan target serangan bernilai tinggi? Jelaskan tiga ancaman dan satu kontrol untuk masing-masing.",
+  "kunci": "Pipeline memegang hak tinggi: membaca source, mengambil secret, membangun image, menulis ke registry.\n\n| Ancaman | Kontrol |\n|---|---|\n| Runner dikompromi, artefak diubah tanpa mengubah source | Runner ephemeral, tanpa Docker socket, hak minimum |\n| Secret bocor lewat log | Secret dimask dan dipasang runtime, rotasi |\n| Tag registry diganti | Promosi berdasarkan digest, namespace kandidat dan rilis terpisah |\n\nFile pipeline sendiri dilindungi protected branch dan review.",
+  "rubrik": [
+   {
+    "teks": "Menjelaskan pipeline memegang hak tinggi",
+    "poin": 3
+   },
+   {
+    "teks": "Tiga ancaman yang relevan",
+    "poin": 3
+   },
+   {
+    "teks": "Kontrol yang sesuai untuk tiap ancaman",
+    "poin": 4
+   }
+  ]
+ },
+ {
+  "id": "E11",
+  "topik": "Threat Modeling",
+  "jenis": "Praktik",
+  "level": 2,
+  "waktu": 15,
+  "soal": "Pada portal nilai (dosen input nilai, mahasiswa melihat nilai), berikan satu contoh ancaman untuk masing-masing huruf STRIDE.",
+  "kunci": "| STRIDE | Contoh |\n|---|---|\n| Spoofing | Penyerang memakai token palsu atau curian sebagai dosen |\n| Tampering | Mengubah nilai tanpa hak lewat API |\n| Repudiation | Dosen menyangkal telah mengubah nilai karena log tidak ada |\n| Information disclosure | Mahasiswa membaca nilai pengguna lain |\n| Denial of service | Membanjiri API sehingga layanan tak tersedia |\n| Elevation of privilege | Mahasiswa memanggil endpoint khusus dosen |",
+  "rubrik": [
+   {
+    "teks": "Contoh S, T, dan R yang tepat",
+    "poin": 3
+   },
+   {
+    "teks": "Contoh I, D, dan E yang tepat",
+    "poin": 3
+   },
+   {
+    "teks": "Kontekstual pada portal nilai",
+    "poin": 2
+   }
+  ]
+ },
+ {
+  "id": "E12",
+  "topik": "Threat Modeling",
+  "jenis": "Requirement",
+  "level": 3,
+  "waktu": 12,
+  "soal": "Ubah pernyataan 'token harus aman' menjadi security requirement dan acceptance criterion yang dapat diuji.",
+  "kunci": "**Requirement**: API menolak token yang tidak valid atau kedaluwarsa dengan HTTP 401 dan tidak menyimpan token pada log.\n\n**Acceptance criteria**:\n- Token dengan signature salah ditolak 401.\n- Token kedaluwarsa (exp lampau) ditolak 401.\n- Token dengan audience salah ditolak.\n- Pencarian pada log setelah uji tidak menemukan nilai token.\n\nRequirement punya subjek, kondisi, perilaku, dan bukti.",
+  "rubrik": [
+   {
+    "teks": "Requirement spesifik dan terukur",
+    "poin": 4
+   },
+   {
+    "teks": "Acceptance criteria dapat diuji",
+    "poin": 3
+   },
+   {
+    "teks": "Menyebut bukti (mis. pemeriksaan log)",
+    "poin": 2
+   }
+  ]
+ },
+ {
+  "id": "E13",
+  "topik": "Secure Coding",
+  "jenis": "Analisis",
+  "level": 2,
+  "waktu": 12,
+  "soal": "Jelaskan perbedaan input validation dan output encoding, serta mengapa query terparameterisasi lebih kuat daripada menghapus tanda kutip dari input.",
+  "kunci": "**Input validation** memastikan data berbentuk, bertipe, dan berkisar sesuai aturan sebelum diproses (utamakan allowlist). **Output encoding** mengubah data agar aman pada konteks tujuan (HTML, atribut, JavaScript, URL). Validasi bukan pengganti encoding.\n\nQuery terparameterisasi memisahkan **kode SQL dari data**, sehingga data tak pernah ditafsirkan sebagai perintah. Menghapus tanda kutip rapuh: mudah terlewat varian karakter dan konteks lain.",
+  "rubrik": [
+   {
+    "teks": "Membedakan validasi input dan encoding output",
+    "poin": 4
+   },
+   {
+    "teks": "Menyebut allowlist",
+    "poin": 1
+   },
+   {
+    "teks": "Menjelaskan parameterisasi memisahkan kode dan data",
+    "poin": 3
+   }
+  ]
+ },
+ {
+  "id": "E14",
+  "topik": "SCA dan SBOM",
+  "jenis": "Konsep",
+  "level": 2,
+  "waktu": 10,
+  "soal": "Bedakan SCA, SBOM, dan VEX. Mengapa SBOM yang valid secara JSON belum tentu berkualitas?",
+  "kunci": "**SCA** adalah aktivitas menemukan komponen dan kerentanannya. **SBOM** adalah artefak daftar komponen. **VEX** adalah pernyataan apakah kerentanan benar berdampak pada produk.\n\nJSON valid hanya menjamin format. Kualitas dinilai dari completeness, correctness, timeliness, consistency, dan traceability ke artefak (digest).",
+  "rubrik": [
+   {
+    "teks": "Membedakan ketiganya dengan benar",
+    "poin": 4
+   },
+   {
+    "teks": "Menyebut kriteria kualitas SBOM",
+    "poin": 3
+   }
+  ]
+ },
+ {
+  "id": "E15",
+  "topik": "Secure Build",
+  "jenis": "Analisis",
+  "level": 3,
+  "waktu": 15,
+  "soal": "Mengapa signature yang valid belum membuktikan bahwa artefak aman? Sebutkan apa yang masih perlu diperiksa.",
+  "kunci": "Signature hanya membuktikan bahwa **pemegang kunci atau identitas tertentu menyetujui digest tersebut**. Ia tidak menyatakan kebersihan isi, dan tidak membuktikan penanda tangan memang berhak.\n\nYang perlu diperiksa:\n- identitas dan issuer penanda tangan sesuai kebijakan;\n- subject pada attestation sama dengan digest artefak;\n- hasil scan dan SBOM pada digest yang sama;\n- provenance menunjukkan builder dan source yang diharapkan.",
+  "rubrik": [
+   {
+    "teks": "Menjelaskan signature = persetujuan, bukan jaminan keamanan",
+    "poin": 4
+   },
+   {
+    "teks": "Menyebut verifikasi identitas dan digest",
+    "poin": 3
+   },
+   {
+    "teks": "Menyebut scan, SBOM, atau provenance",
+    "poin": 3
+   }
+  ]
+ },
+ {
+  "id": "E16",
+  "topik": "DAST dan API",
+  "jenis": "Analisis",
+  "level": 2,
+  "waktu": 12,
+  "soal": "Bedakan BOLA dan BFLA, lalu rancang satu test positif dan satu test negatif untuk BOLA.",
+  "kunci": "**BOLA**: mengakses objek milik orang lain dengan mengganti ID. **BFLA**: memanggil fungsi di luar peran (mis. fungsi admin).\n\nTest untuk BOLA pada GET /items/{id}:\n- **Positif**: pemilik meminta item miliknya, hasil 200 dengan data.\n- **Negatif**: pengguna B meminta item pengguna A, hasil 403 atau 404 dan tanpa data item A.",
+  "rubrik": [
+   {
+    "teks": "Membedakan BOLA dan BFLA",
+    "poin": 4
+   },
+   {
+    "teks": "Test positif yang tepat",
+    "poin": 2
+   },
+   {
+    "teks": "Test negatif yang tepat",
+    "poin": 3
+   }
+  ]
+ },
+ {
+  "id": "E17",
+  "topik": "Policy dan Runtime",
+  "jenis": "Konsep",
+  "level": 3,
+  "waktu": 12,
+  "soal": "Mengapa intentional negative test wajib pada policy gate? Berikan contoh pada policy 'container tidak boleh berjalan sebagai root'.",
+  "kunci": "Gate yang selalu hijau tidak membuktikan ia bekerja; mungkin ia tidak mengevaluasi apa-apa. Negative test sengaja memberi input yang melanggar dan memastikan gate **menolak**.\n\nContoh: berikan konfigurasi dengan USER root atau tanpa USER. Policy harus mengembalikan deny. Berikan konfigurasi dengan USER non-root; policy harus lolos (kontrol positif).",
+  "rubrik": [
+   {
+    "teks": "Menjelaskan risiko gate yang selalu hijau",
+    "poin": 4
+   },
+   {
+    "teks": "Contoh negatif dan positif yang tepat",
+    "poin": 4
+   }
+  ]
+ },
+ {
+  "id": "E18",
+  "topik": "Policy dan Runtime",
+  "jenis": "Insiden",
+  "level": 3,
+  "waktu": 15,
+  "soal": "Falco memberi alert shell interaktif di container produksi. Jelaskan langkah triage dan containment, serta mengapa tidak langsung menghapus container.",
+  "kunci": "1. **Validasi alert**: periksa rule, proses, container, waktu, perintah; bandingkan dengan aktivitas sah.\n2. **Preservasi evidence** volatil: log, daftar proses, koneksi, digest image.\n3. **Containment**: putus network container (bukan hapus), batasi kredensial yang mungkin terpapar.\n4. Eradication, recovery dari image bersih, lalu regression control.\n\nContainer tidak langsung dihapus karena evidence volatil akan hilang. Hindari docker exec yang mengubah keadaan.",
+  "rubrik": [
+   {
+    "teks": "Validasi alert sebelum menyimpulkan kompromi",
+    "poin": 3
+   },
+   {
+    "teks": "Preservasi evidence",
+    "poin": 3
+   },
+   {
+    "teks": "Containment yang benar (putus network)",
+    "poin": 3
+   },
+   {
+    "teks": "Alasan tidak langsung menghapus",
+    "poin": 3
+   }
+  ]
+ },
+ {
+  "id": "E19",
+  "topik": "Studi Kasus",
+  "jenis": "Analisis",
+  "level": 3,
+  "waktu": 15,
+  "soal": "Bagaimana membuktikan bahwa artefak yang diuji sama dengan artefak yang dideploy? Sebutkan bukti pada setiap tahap.",
+  "kunci": "Gunakan **digest yang sama** sepanjang pipeline.\n\n- Build: catat digest image, hasilkan SBOM dan provenance terikat digest.\n- Scan: laporan memuat digest tersebut.\n- Signature dan attestation menargetkan digest.\n- Promosi: pindahkan digest yang sama, tanpa rebuild.\n- Deploy: manifest merujuk digest; runtime inventory menunjukkan digest yang berjalan.",
+  "rubrik": [
+   {
+    "teks": "Menyebut digest sebagai jangkar",
+    "poin": 4
+   },
+   {
+    "teks": "Menyebut bukti pada build, scan, dan signature",
+    "poin": 3
+   },
+   {
+    "teks": "Menyebut promosi tanpa rebuild dan verifikasi di deploy",
+    "poin": 3
+   }
+  ]
+ }
+]

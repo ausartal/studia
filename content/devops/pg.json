@@ -1,0 +1,1262 @@
+[
+ {
+  "id": "D001",
+  "topik": "Fondasi",
+  "level": 1,
+  "q": "DevOps paling tepat dipahami sebagai ...",
+  "opts": [
+   "kumpulan alat CI/CD yang dipasang pada server",
+   "nama tim yang berada di antara developer dan operator",
+   "sistem sosio-teknis yang mencakup manusia, proses, arsitektur, dan alat",
+   "metode yang menggantikan Agile sepenuhnya"
+  ],
+  "ans": 2,
+  "e": "DevOps dibentuk oleh interaksi manusia, proses, dan alat. Pipeline hanya salah satu bagiannya."
+ },
+ {
+  "id": "D002",
+  "topik": "Fondasi",
+  "level": 1,
+  "q": "Siklus DevOps digambarkan berbentuk tak berujung karena ...",
+  "opts": [
+   "setiap proyek selalu gagal lalu diulang dari awal",
+   "tahap monitor selalu dikerjakan sebelum tahap code",
+   "tim tidak pernah merilis ke produksi",
+   "produksi menjadi sumber umpan balik untuk perencanaan berikutnya"
+  ],
+  "ans": 3,
+  "e": "Setelah operate dan monitor, temuan kembali masuk ke plan."
+ },
+ {
+  "id": "D003",
+  "topik": "Fondasi",
+  "level": 1,
+  "q": "Apa arti shift-left?",
+  "opts": [
+   "menunda pengujian sampai setelah rilis",
+   "memindahkan pemeriksaan keamanan ke tahap awal siklus",
+   "memindahkan server ke sisi kiri jaringan",
+   "mengurangi jumlah pengujian otomatis"
+  ],
+  "ans": 1,
+  "e": "Cacat yang ditemukan lebih awal lebih murah dikoreksi."
+ },
+ {
+  "id": "D004",
+  "topik": "Fondasi",
+  "level": 1,
+  "q": "Pemeriksaan yang dilakukan saat sistem sudah berjalan, seperti DAST dan deteksi runtime, disebut ...",
+  "opts": [
+   "shift-right",
+   "shift-left",
+   "shift-down",
+   "freeze-left"
+  ],
+  "ans": 0,
+  "e": "Shift-right melengkapi shift-left, bukan menggantikannya."
+ },
+ {
+  "id": "D005",
+  "topik": "Fondasi",
+  "level": 2,
+  "q": "Mengapa audit keamanan manual di akhir proyek tidak cocok untuk pipeline yang merilis puluhan perubahan per hari?",
+  "opts": [
+   "audit tidak dapat mengimbangi laju rilis sehingga kontrol harus otomatis di tiap tahap",
+   "karena auditor tidak boleh mengakses pipeline",
+   "karena keamanan hanya dibutuhkan pada tahap deploy",
+   "karena rilis sering tidak memiliki kode"
+  ],
+  "ans": 0,
+  "e": "DevSecOps membawa kontrol ke dalam lifecycle yang sama dengan delivery."
+ },
+ {
+  "id": "D006",
+  "topik": "Fondasi",
+  "level": 2,
+  "q": "Kelompok NIST SSDF yang mencakup proteksi source, secret, registry, signature, dan provenance adalah ...",
+  "opts": [
+   "PO (Prepare the Organization)",
+   "PW (Produce Well-Secured Software)",
+   "RV (Respond to Vulnerabilities)",
+   "PS (Protect the Software)"
+  ],
+  "ans": 3,
+  "e": "PS melindungi perangkat lunak dan jalur pembuatnya."
+ },
+ {
+  "id": "D007",
+  "topik": "Fondasi",
+  "level": 2,
+  "q": "Yang membedakan DevSecOps dari DevOps pada sisi artefak adalah ...",
+  "opts": [
+   "artefak tidak lagi berupa image",
+   "artefak dibuat tanpa pipeline",
+   "artefak disertai SBOM, signature, provenance, dan hasil verifikasi",
+   "artefak hanya disimpan di laptop developer"
+  ],
+  "ans": 2,
+  "e": "Pada DevSecOps artefak membawa bukti, bukan hanya binary atau image."
+ },
+ {
+  "id": "D008",
+  "topik": "Fondasi",
+  "level": 2,
+  "q": "Waiver dalam konteks security gate yang sehat memiliki ciri ...",
+  "opts": [
+   "permanen agar pipeline tidak terganggu",
+   "terdokumentasi, berbatas waktu, dan punya pemilik risiko",
+   "cukup disetujui lisan oleh developer",
+   "tidak perlu alasan tertulis"
+  ],
+  "ans": 1,
+  "e": "Pengecualian tanpa batas waktu dan pemilik berubah menjadi bypass."
+ },
+ {
+  "id": "D009",
+  "topik": "Fondasi",
+  "level": 3,
+  "q": "Tim memiliki scanner modern tetapi temuan tidak punya pemilik, pipeline sering dilewati, dan insiden tidak menghasilkan perbaikan. Kesimpulan paling tepat?",
+  "opts": [
+   "kematangan DevSecOps masih rendah meski alatnya lengkap",
+   "kematangan tinggi karena alatnya modern",
+   "kematangan tidak dapat dinilai",
+   "kematangan ditentukan oleh jumlah scanner"
+  ],
+  "ans": 0,
+  "e": "Kematangan menilai teknologi, proses, manusia, dan budaya sekaligus."
+ },
+ {
+  "id": "D010",
+  "topik": "Fondasi",
+  "level": 3,
+  "q": "Klaim 'kontrol sudah berjalan' baru dapat dianggap terverifikasi bila ...",
+  "opts": [
+   "kontrol tercantum di dokumen kebijakan",
+   "ada evidence yang menunjukkan kontrol bekerja pada konfigurasi nyata",
+   "alatnya sudah terpasang di pipeline",
+   "tim keamanan menyatakannya secara lisan"
+  ],
+  "ans": 1,
+  "e": "Evidence membedakan klaim dari kontrol yang benar-benar terbukti."
+ },
+ {
+  "id": "D011",
+  "topik": "Docker",
+  "level": 1,
+  "q": "Container pada Linux pada dasarnya adalah ...",
+  "opts": [
+   "mesin virtual dengan kernel sendiri",
+   "emulator hardware lengkap",
+   "proses biasa di host dengan pandangan resource yang dipisahkan",
+   "sistem operasi tamu penuh"
+  ],
+  "ans": 2,
+  "e": "Container berbagi kernel dengan host."
+ },
+ {
+  "id": "D012",
+  "topik": "Docker",
+  "level": 1,
+  "q": "Mekanisme kernel yang membatasi jatah CPU, memori, dan jumlah proses container adalah ...",
+  "opts": [
+   "namespace",
+   "seccomp",
+   "OCI",
+   "cgroup"
+  ],
+  "ans": 3,
+  "e": "cgroup mengukur dan membatasi resource; namespace memisahkan pandangan."
+ },
+ {
+  "id": "D013",
+  "topik": "Docker",
+  "level": 1,
+  "q": "Image Docker bersifat ...",
+  "opts": [
+   "selalu dapat ditulis langsung",
+   "satu berkas tanpa layer",
+   "hanya hidup selama container berjalan",
+   "read-only dan tersusun dari layer"
+  ],
+  "ans": 3,
+  "e": "Container menambahkan writable layer di atas image."
+ },
+ {
+  "id": "D014",
+  "topik": "Docker",
+  "level": 1,
+  "q": "Data yang ditulis ke writable layer container akan ...",
+  "opts": [
+   "otomatis dipindah ke volume",
+   "disalin ke registry",
+   "hilang ketika container dihapus",
+   "disimpan permanen di image"
+  ],
+  "ans": 2,
+  "e": "Untuk data persisten gunakan volume."
+ },
+ {
+  "id": "D015",
+  "topik": "Docker",
+  "level": 2,
+  "q": "Urutan komponen yang benar saat docker run membuat proses container adalah ...",
+  "opts": [
+   "CLI ke daemon, lalu containerd, lalu runc",
+   "runc ke CLI, lalu daemon, lalu containerd",
+   "registry ke CLI, lalu runc",
+   "containerd ke CLI, lalu registry"
+  ],
+  "ans": 0,
+  "e": "Daemon mendelegasikan lifecycle ke containerd; runc membuat proses sesuai OCI."
+ },
+ {
+  "id": "D016",
+  "topik": "Docker",
+  "level": 2,
+  "q": "Mengapa tag latest tidak dianjurkan untuk deployment yang harus reproducible?",
+  "opts": [
+   "karena latest selalu berukuran besar",
+   "isinya dapat berubah sehingga hasil deploy tidak konsisten",
+   "karena latest tidak didukung registry",
+   "karena latest tidak memiliki layer"
+  ],
+  "ans": 1,
+  "e": "Tag adalah penunjuk yang bisa berpindah; gunakan versi tertentu atau digest."
+ },
+ {
+  "id": "D017",
+  "topik": "Docker",
+  "level": 2,
+  "q": "Multi-stage build bermanfaat karena ...",
+  "opts": [
+   "membuat build berjalan tanpa Dockerfile",
+   "menghapus kebutuhan registry",
+   "alat build dipisah dari image runtime sehingga lebih kecil dan minim attack surface",
+   "menjalankan beberapa container sekaligus"
+  ],
+  "ans": 2,
+  "e": "Compiler dan alat build tidak ikut ke image akhir."
+ },
+ {
+  "id": "D018",
+  "topik": "Docker",
+  "level": 2,
+  "q": "Memasukkan user ke group docker secara praktik berarti ...",
+  "opts": [
+   "user hanya dapat melihat log",
+   "user otomatis dibatasi cgroup",
+   "user hanya dapat menarik image",
+   "user tersebut berpotensi setara administrator host"
+  ],
+  "ans": 3,
+  "e": "Ia bisa menjalankan container yang memasang filesystem host."
+ },
+ {
+  "id": "D019",
+  "topik": "Docker",
+  "level": 3,
+  "q": "Pernyataan yang paling tepat tentang isolasi container dibanding VM adalah ...",
+  "opts": [
+   "container lebih terisolasi karena tanpa hypervisor",
+   "container berbagi kernel host sehingga batas isolasinya lebih tipis dari VM",
+   "container dan VM memiliki batas isolasi yang sama",
+   "container tidak memakai namespace"
+  ],
+  "ans": 1,
+  "e": "Karena kernel bersama, konfigurasi keamanan container tetap harus diperhatikan."
+ },
+ {
+  "id": "D020",
+  "topik": "Docker",
+  "level": 3,
+  "q": "Instruksi mana yang paling baik untuk memanfaatkan cache build pada aplikasi dengan dependensi?",
+  "opts": [
+   "salin manifest dependensi dan pasang dependensi dulu, baru salin source",
+   "salin seluruh source dulu, lalu pasang dependensi",
+   "pasang dependensi pada tiap instruksi RUN terpisah",
+   "pindahkan semua instruksi ke ENTRYPOINT"
+  ],
+  "ans": 0,
+  "e": "Layer dependensi hanya dibangun ulang bila manifest berubah."
+ },
+ {
+  "id": "D021",
+  "topik": "Network dan Compose",
+  "level": 1,
+  "q": "Keunggulan user-defined bridge dibanding default bridge adalah ...",
+  "opts": [
+   "tidak memerlukan network namespace",
+   "otomatis mengenkripsi seluruh trafik",
+   "adanya DNS otomatis berdasarkan nama container atau service",
+   "membuka semua port ke internet"
+  ],
+  "ans": 2,
+  "e": "Nama service lebih stabil daripada alamat IP."
+ },
+ {
+  "id": "D022",
+  "topik": "Network dan Compose",
+  "level": 1,
+  "q": "Pada -p 8080:80, angka 8080 adalah port ...",
+  "opts": [
+   "container",
+   "host",
+   "registry",
+   "firewall"
+  ],
+  "ans": 1,
+  "e": "Port host diteruskan ke port 80 container."
+ },
+ {
+  "id": "D023",
+  "topik": "Network dan Compose",
+  "level": 1,
+  "q": "Jenis mount yang dikelola Docker dan direkomendasikan untuk data database adalah ...",
+  "opts": [
+   "named volume",
+   "bind mount",
+   "tmpfs",
+   "writable layer"
+  ],
+  "ans": 0,
+  "e": "Volume lebih mudah di-backup dan dipindahkan."
+ },
+ {
+  "id": "D024",
+  "topik": "Network dan Compose",
+  "level": 1,
+  "q": "Perintah yang menghapus container dan network Compose tetapi mempertahankan volume adalah ...",
+  "opts": [
+   "docker compose down -v",
+   "docker compose kill",
+   "docker compose rm -v",
+   "docker compose down"
+  ],
+  "ans": 3,
+  "e": "Opsi -v menghapus volume ikut serta."
+ },
+ {
+  "id": "D025",
+  "topik": "Network dan Compose",
+  "level": 2,
+  "q": "Mengapa database sebaiknya tidak ikut network frontend dan tidak mempublikasikan port?",
+  "opts": [
+   "karena database tidak bisa memakai network",
+   "karena port database selalu dilarang Docker",
+   "karena frontend tidak butuh database",
+   "untuk memperkecil jalur serangan dan memperjelas dependensi komunikasi"
+  ],
+  "ans": 3,
+  "e": "Network adalah batas arsitektur."
+ },
+ {
+  "id": "D026",
+  "topik": "Network dan Compose",
+  "level": 2,
+  "q": "depends_on tanpa healthcheck hanya menjamin ...",
+  "opts": [
+   "database sudah menerima koneksi",
+   "urutan pembuatan service, bukan kesiapannya",
+   "migrasi sudah selesai",
+   "service sudah sehat"
+  ],
+  "ans": 1,
+  "e": "Gunakan condition service_healthy agar menunggu kesiapan."
+ },
+ {
+  "id": "D027",
+  "topik": "Network dan Compose",
+  "level": 2,
+  "q": "Risiko utama bind mount dibanding volume adalah ...",
+  "opts": [
+   "membuka akses ke path filesystem host",
+   "data selalu hilang saat restart",
+   "tidak dapat dibaca container",
+   "hanya dapat dipakai satu container"
+  ],
+  "ans": 0,
+  "e": "Bind mount memetakan path host langsung."
+ },
+ {
+  "id": "D028",
+  "topik": "Network dan Compose",
+  "level": 2,
+  "q": "Tempat yang tepat untuk menyimpan password database pada Compose adalah ...",
+  "opts": [
+   "Dockerfile",
+   "berkas README",
+   "secrets yang dipasang sebagai berkas di /run/secrets",
+   "label container"
+  ],
+  "ans": 2,
+  "e": "Secrets hanya diberikan pada service yang membutuhkan."
+ },
+ {
+  "id": "D029",
+  "topik": "Network dan Compose",
+  "level": 3,
+  "q": "Perbedaan liveness dan readiness yang benar adalah ...",
+  "opts": [
+   "liveness menanyakan perlu restart atau tidak, readiness menanyakan siap menerima trafik atau tidak",
+   "liveness untuk database, readiness untuk web",
+   "keduanya identik",
+   "readiness dicek hanya sekali saat build"
+  ],
+  "ans": 0,
+  "e": "Proses hidup belum tentu siap melayani request."
+ },
+ {
+  "id": "D030",
+  "topik": "Network dan Compose",
+  "level": 3,
+  "q": "Cara paling tepat menguji kontrol keamanan pada stack Compose adalah ...",
+  "opts": [
+   "membaca potongan YAML saja",
+   "melihat nama berkas",
+   "memeriksa ukuran image",
+   "memeriksa konfigurasi yang sudah di-resolve (docker compose config)"
+  ],
+  "ans": 3,
+  "e": "Interpolasi, override, dan default hanya terlihat pada model hasil resolve."
+ },
+ {
+  "id": "D031",
+  "topik": "Web dan TLS",
+  "level": 1,
+  "q": "Fungsi utama reverse proxy adalah ...",
+  "opts": [
+   "menyimpan database aplikasi",
+   "menerima request client lalu meneruskannya ke service internal",
+   "membangun image Docker",
+   "menggantikan autentikasi aplikasi"
+  ],
+  "ans": 1,
+  "e": "Proxy memusatkan kebijakan di pintu depan."
+ },
+ {
+  "id": "D032",
+  "topik": "Web dan TLS",
+  "level": 1,
+  "q": "Sertifikat TLS self-signed cocok untuk ...",
+  "opts": [
+   "situs produksi publik",
+   "menggantikan CA tepercaya",
+   "mempelajari mekanisme di laboratorium",
+   "mengenkripsi tanpa kunci privat"
+  ],
+  "ans": 2,
+  "e": "Browser tidak mempercayainya secara otomatis."
+ },
+ {
+  "id": "D033",
+  "topik": "Web dan TLS",
+  "level": 1,
+  "q": "TLS melindungi data saat ...",
+  "opts": [
+   "tersimpan di disk",
+   "dalam perjalanan (transit)",
+   "dibackup",
+   "dihapus"
+  ],
+  "ans": 1,
+  "e": "Enkripsi di disk adalah topik berbeda."
+ },
+ {
+  "id": "D034",
+  "topik": "Web dan TLS",
+  "level": 2,
+  "q": "Header X-Forwarded-For hanya dapat dipercaya bila ...",
+  "opts": [
+   "backend memastikan request berasal dari proxy yang sah",
+   "header selalu dikirim browser",
+   "backend dapat diakses langsung dari luar",
+   "header ditulis huruf kapital"
+  ],
+  "ans": 0,
+  "e": "Penyerang bisa memalsukan header bila backend terbuka."
+ },
+ {
+  "id": "D035",
+  "topik": "Web dan TLS",
+  "level": 2,
+  "q": "Perbedaan TLS termination dan end-to-end TLS adalah ...",
+  "opts": [
+   "end-to-end TLS tidak memakai sertifikat",
+   "termination hanya dipakai di Apache",
+   "pada termination, koneksi proxy ke backend tidak terenkripsi",
+   "keduanya mengenkripsi disk"
+  ],
+  "ans": 2,
+  "e": "End-to-end TLS menjaga enkripsi sampai backend."
+ },
+ {
+  "id": "D036",
+  "topik": "Web dan TLS",
+  "level": 2,
+  "q": "Timeout proxy yang terlalu panjang berisiko ...",
+  "opts": [
+   "menolak semua request valid",
+   "mematikan TLS",
+   "menghapus access log",
+   "menahan worker dan memperbesar kemungkinan kehabisan resource"
+  ],
+  "ans": 3,
+  "e": "Timeout terlalu pendek justru menolak request yang valid."
+ },
+ {
+  "id": "D037",
+  "topik": "Web dan TLS",
+  "level": 2,
+  "q": "Cara terbaik mengisolasi backend agar tidak diakses langsung dari host adalah ...",
+  "opts": [
+   "menyembunyikan nama container",
+   "mengganti nama service",
+   "menutup port 22",
+   "tidak mempublikasikan portnya dan menempatkannya di network internal"
+  ],
+  "ans": 3,
+  "e": "Hanya proxy yang perlu terhubung ke backend."
+ },
+ {
+  "id": "D038",
+  "topik": "Web dan TLS",
+  "level": 3,
+  "q": "Konsekuensi menyimpan private key TLS pada bind mount adalah ...",
+  "opts": [
+   "kunci otomatis terenkripsi",
+   "izin berkas host menentukan siapa yang dapat membacanya, sehingga permukaan risiko membesar",
+   "kunci hanya terbaca oleh container",
+   "kunci tidak perlu dirotasi"
+  ],
+  "ans": 1,
+  "e": "Kontrol izin dan lokasi penyimpanan harus ditetapkan."
+ },
+ {
+  "id": "D039",
+  "topik": "Web dan TLS",
+  "level": 3,
+  "q": "Status container running belum membuktikan ...",
+  "opts": [
+   "aplikasi di dalamnya siap menerima trafik",
+   "container memiliki proses",
+   "image berhasil di-pull",
+   "network dibuat"
+  ],
+  "ans": 0,
+  "e": "Gunakan healthcheck untuk readiness."
+ },
+ {
+  "id": "D040",
+  "topik": "Web dan TLS",
+  "level": 3,
+  "q": "Mengapa konfigurasi reverse proxy diperlakukan sebagai kode?",
+  "opts": [
+   "agar tidak perlu diuji",
+   "agar tidak memakai Git",
+   "agar perubahan route, header, dan sertifikat dapat direview, diuji, dan di-rollback",
+   "agar hanya satu orang yang tahu"
+  ],
+  "ans": 2,
+  "e": "Perubahan web layer memengaruhi banyak tim."
+ },
+ {
+  "id": "D041",
+  "topik": "Database",
+  "level": 1,
+  "q": "Mengapa data database di container perlu volume?",
+  "opts": [
+   "agar container berjalan lebih cepat",
+   "agar tidak perlu memakai SQL",
+   "agar image lebih kecil",
+   "agar data tidak hilang ketika container diganti"
+  ],
+  "ans": 3,
+  "e": "Writable layer hilang bersama container."
+ },
+ {
+  "id": "D042",
+  "topik": "Database",
+  "level": 1,
+  "q": "Backup logis PostgreSQL dibuat dengan ...",
+  "opts": [
+   "pg_dump",
+   "docker prune",
+   "pg_ctl restart",
+   "vacuumdb --stop"
+  ],
+  "ans": 0,
+  "e": "pg_restore memulihkan hasil dump."
+ },
+ {
+  "id": "D043",
+  "topik": "Database",
+  "level": 1,
+  "q": "Huruf A pada ACID berarti ...",
+  "opts": [
+   "availability",
+   "atomicity: perubahan berhasil seluruhnya atau dibatalkan seluruhnya",
+   "authentication",
+   "authorization"
+  ],
+  "ans": 1,
+  "e": "Atomicity menjaga transaksi sebagai satu unit."
+ },
+ {
+  "id": "D044",
+  "topik": "Database",
+  "level": 1,
+  "q": "Berkas SQL di docker-entrypoint-initdb.d dijalankan ...",
+  "opts": [
+   "setiap container restart",
+   "setiap query masuk",
+   "hanya saat direktori data masih kosong",
+   "setiap hari pukul nol"
+  ],
+  "ans": 2,
+  "e": "Mengubah skrip tidak berpengaruh bila volume lama dipakai."
+ },
+ {
+  "id": "D045",
+  "topik": "Database",
+  "level": 2,
+  "q": "Apa dampak docker compose down -v pada database di volume?",
+  "opts": [
+   "data otomatis dibackup",
+   "hanya log yang terhapus",
+   "tidak ada dampak",
+   "volume ikut terhapus sehingga data hilang"
+  ],
+  "ans": 3,
+  "e": "Opsi -v menghapus named volume."
+ },
+ {
+  "id": "D046",
+  "topik": "Database",
+  "level": 2,
+  "q": "Prinsip least privilege pada database berarti ...",
+  "opts": [
+   "semua aplikasi memakai superuser",
+   "akun aplikasi hanya diberi hak yang diperlukan, bukan akun administrasi",
+   "password dibuat sama di semua environment",
+   "hak diberikan lalu tidak pernah ditinjau"
+  ],
+  "ans": 1,
+  "e": "Pisahkan role migrasi, runtime, backup, dan observability."
+ },
+ {
+  "id": "D047",
+  "topik": "Database",
+  "level": 2,
+  "q": "RPO adalah ...",
+  "opts": [
+   "kehilangan data maksimum yang dapat diterima",
+   "waktu pemulihan maksimum",
+   "jumlah koneksi maksimum",
+   "ukuran backup maksimum"
+  ],
+  "ans": 0,
+  "e": "RTO adalah waktu pemulihan maksimum."
+ },
+ {
+  "id": "D048",
+  "topik": "Database",
+  "level": 2,
+  "q": "Mengapa constraint database bukan sekadar dokumentasi?",
+  "opts": [
+   "ia mempercepat semua query",
+   "ia mengenkripsi data",
+   "ia menolak state tidak valid walau aplikasi memiliki bug",
+   "ia menggantikan backup"
+  ],
+  "ans": 2,
+  "e": "Constraint adalah kontrol yang berlaku untuk semua jalur tulis."
+ },
+ {
+  "id": "D049",
+  "topik": "Database",
+  "level": 3,
+  "q": "Bukti bahwa backup benar-benar dapat dipakai adalah ...",
+  "opts": [
+   "restore berhasil diuji dan waktunya diukur",
+   "berkas dump berukuran besar",
+   "backup dibuat tiap malam",
+   "backup disimpan di server yang sama"
+  ],
+  "ans": 0,
+  "e": "Backup yang tidak pernah diuji belum terbukti."
+ },
+ {
+  "id": "D050",
+  "topik": "Database",
+  "level": 3,
+  "q": "Mengganti tag image PostgreSQL begitu saja berisiko karena ...",
+  "opts": [
+   "image PostgreSQL tidak memiliki tag",
+   "semua versi memakai password berbeda",
+   "volume selalu terhapus",
+   "perbedaan major version dapat mengubah format data"
+  ],
+  "ans": 3,
+  "e": "Upgrade perlu rencana, uji, dan migrasi."
+ },
+ {
+  "id": "D051",
+  "topik": "Logging",
+  "level": 1,
+  "q": "Mengapa log container perlu dipusatkan?",
+  "opts": [
+   "karena container tidak menghasilkan log",
+   "karena container ephemeral sehingga log lokal ikut hilang",
+   "karena log tidak dapat dibaca manusia",
+   "karena log selalu bersifat rahasia"
+  ],
+  "ans": 1,
+  "e": "Centralized logging memudahkan pencarian dan audit."
+ },
+ {
+  "id": "D052",
+  "topik": "Logging",
+  "level": 1,
+  "q": "Container sebaiknya menulis log aplikasi ke ...",
+  "opts": [
+   "berkas di dalam image",
+   "email administrator",
+   "stdout dan stderr",
+   "layer image yang read-only"
+  ],
+  "ans": 2,
+  "e": "Platform yang mengumpulkan log dari stream tersebut."
+ },
+ {
+  "id": "D053",
+  "topik": "Logging",
+  "level": 1,
+  "q": "Urutan pipeline Fluent Bit yang benar adalah ...",
+  "opts": [
+   "output, filter, parser, input",
+   "buffer, input, output, parser",
+   "parser, output, input, filter",
+   "input, parser, filter, buffer, output"
+  ],
+  "ans": 3,
+  "e": "Data mengalir dari sumber ke tujuan."
+ },
+ {
+  "id": "D054",
+  "topik": "Logging",
+  "level": 1,
+  "q": "Timestamp log sebaiknya memakai ...",
+  "opts": [
+   "zona waktu lokal tiap server",
+   "teks bebas",
+   "UTC dengan format tak ambigu",
+   "tanpa tanggal"
+  ],
+  "ans": 2,
+  "e": "UTC memudahkan korelasi lintas komponen."
+ },
+ {
+  "id": "D055",
+  "topik": "Logging",
+  "level": 2,
+  "q": "Correlation ID berguna untuk ...",
+  "opts": [
+   "mengenkripsi log",
+   "menelusuri satu transaksi melalui proxy, API, dan database",
+   "mengurangi ukuran log",
+   "menghapus log lama"
+  ],
+  "ans": 1,
+  "e": "ID harus dibawa di setiap komponen yang dilalui request."
+ },
+ {
+  "id": "D056",
+  "topik": "Logging",
+  "level": 2,
+  "q": "Backpressure terjadi ketika ...",
+  "opts": [
+   "output lebih lambat daripada input",
+   "input berhenti total",
+   "log berformat JSON",
+   "buffer disk kosong"
+  ],
+  "ans": 0,
+  "e": "Buffer, retry, dan drop harus direncanakan."
+ },
+ {
+  "id": "D057",
+  "topik": "Logging",
+  "level": 2,
+  "q": "Kelemahan buffer memori dibanding buffer disk adalah ...",
+  "opts": [
+   "lebih lambat dari disk",
+   "tidak dapat dipakai Fluent Bit",
+   "selalu terenkripsi",
+   "data hilang ketika proses berhenti"
+  ],
+  "ans": 3,
+  "e": "Buffer disk lebih tahan tetapi dapat memenuhi filesystem."
+ },
+ {
+  "id": "D058",
+  "topik": "Logging",
+  "level": 2,
+  "q": "Mengapa kegagalan parsing tidak boleh diam-diam menghasilkan data tanpa struktur?",
+  "opts": [
+   "parsing selalu menaikkan biaya",
+   "JSON tidak boleh gagal",
+   "penurunan kualitas data tidak akan terdeteksi",
+   "parser hanya untuk debugging"
+  ],
+  "ans": 2,
+  "e": "Record gagal perlu diberi tag, dikirim ke dead-letter, atau dihitung."
+ },
+ {
+  "id": "D059",
+  "topik": "Logging",
+  "level": 3,
+  "q": "PostgreSQL kurang cocok sebagai backend utama log ketika ...",
+  "opts": [
+   "log hanya sedikit",
+   "volume ingest tinggi, retensi panjang, dan pencarian teks berat",
+   "tabel diberi indeks waktu",
+   "kolom bertipe JSONB"
+  ],
+  "ans": 1,
+  "e": "Sistem khusus log lebih efisien untuk skala besar."
+ },
+ {
+  "id": "D060",
+  "topik": "Logging",
+  "level": 3,
+  "q": "Perbedaan log untuk observability dan log untuk forensik adalah ...",
+  "opts": [
+   "forensik menuntut keutuhan, urutan waktu, dan bukti tak berubah",
+   "forensik tidak memakai timestamp",
+   "observability tidak pernah memakai log",
+   "keduanya identik"
+  ],
+  "ans": 0,
+  "e": "Tujuan menentukan kebutuhan integritas dan retensi."
+ },
+ {
+  "id": "D061",
+  "topik": "Monitoring",
+  "level": 1,
+  "q": "Monitoring metrik menjawab pertanyaan ...",
+  "opts": [
+   "apa yang sedang terjadi lewat angka time-series",
+   "mengapa terjadi lewat pesan detail",
+   "siapa pembuat kode",
+   "di mana kode disimpan"
+  ],
+  "ans": 0,
+  "e": "Log menjelaskan mengapa; metrik menunjukkan apa dan seberapa."
+ },
+ {
+  "id": "D062",
+  "topik": "Monitoring",
+  "level": 1,
+  "q": "Prometheus mengumpulkan metrik dengan cara ...",
+  "opts": [
+   "menerima email dari aplikasi",
+   "men-scrape endpoint /metrics secara berkala (pull)",
+   "membaca source code",
+   "menunggu push dari user"
+  ],
+  "ans": 1,
+  "e": "Target tidak perlu mengirim sendiri."
+ },
+ {
+  "id": "D063",
+  "topik": "Monitoring",
+  "level": 1,
+  "q": "Komponen yang menyajikan dashboard dan alerting dari data source adalah ...",
+  "opts": [
+   "cAdvisor",
+   "Node Exporter",
+   "Grafana",
+   "Fluent Bit"
+  ],
+  "ans": 2,
+  "e": "Grafana tidak menyimpan metrik utama."
+ },
+ {
+  "id": "D064",
+  "topik": "Monitoring",
+  "level": 1,
+  "q": "cAdvisor menyediakan metrik untuk ...",
+  "opts": [
+   "host fisik saja",
+   "sertifikat TLS",
+   "secret",
+   "container"
+  ],
+  "ans": 3,
+  "e": "Node Exporter menyediakan metrik host."
+ },
+ {
+  "id": "D065",
+  "topik": "Monitoring",
+  "level": 2,
+  "q": "Counter seperti total request dianalisis dengan ...",
+  "opts": [
+   "rate()",
+   "nilai absolut saja",
+   "kolom terakhir",
+   "pembulatan ke atas"
+  ],
+  "ans": 0,
+  "e": "Counter bisa reset saat restart, jadi laju lebih bermakna."
+ },
+ {
+  "id": "D066",
+  "topik": "Monitoring",
+  "level": 2,
+  "q": "Empat golden signals adalah ...",
+  "opts": [
+   "CPU, RAM, disk, network",
+   "latency, traffic, errors, saturation",
+   "build, test, release, deploy",
+   "plan, code, build, run"
+  ],
+  "ans": 1,
+  "e": "Sinyal berorientasi layanan, bukan hanya resource."
+ },
+ {
+  "id": "D067",
+  "topik": "Monitoring",
+  "level": 2,
+  "q": "SLO adalah ...",
+  "opts": [
+   "alat untuk scrape",
+   "jenis metrik histogram",
+   "target pada SLI untuk periode tertentu",
+   "nama dashboard"
+  ],
+  "ans": 2,
+  "e": "SLI adalah ukurannya."
+ },
+ {
+  "id": "D068",
+  "topik": "Monitoring",
+  "level": 2,
+  "q": "up=1 pada Prometheus berarti ...",
+  "opts": [
+   "aplikasi bebas bug",
+   "semua fungsi bisnis berjalan",
+   "latensi rendah",
+   "endpoint metrik berhasil dikunjungi"
+  ],
+  "ans": 3,
+  "e": "up tidak membuktikan kesehatan fungsional."
+ },
+ {
+  "id": "D069",
+  "topik": "Monitoring",
+  "level": 3,
+  "q": "Alert yang baik harus ...",
+  "opts": [
+   "selalu berbunyi tiap menit",
+   "actionable: ada dampak, konteks, owner, dan langkah awal",
+   "memakai ambang sembarang",
+   "tidak punya runbook"
+  ],
+  "ans": 1,
+  "e": "Alert fatigue membuat sinyal penting terabaikan."
+ },
+ {
+  "id": "D070",
+  "topik": "Monitoring",
+  "level": 3,
+  "q": "Fungsi klausa for pada alert rule adalah ...",
+  "opts": [
+   "mengganti query",
+   "mengenkripsi notifikasi",
+   "menghapus data lama",
+   "menahan lonjakan singkat agar tidak langsung memicu alert"
+  ],
+  "ans": 3,
+  "e": "Kondisi harus bertahan selama durasi tertentu."
+ },
+ {
+  "id": "D071",
+  "topik": "Docker Security",
+  "level": 1,
+  "q": "Menjalankan proses container sebagai non-root bertujuan ...",
+  "opts": [
+   "mempercepat build",
+   "mengecilkan image",
+   "mengurangi dampak bila aplikasi dieksploitasi",
+   "menghapus kebutuhan firewall"
+  ],
+  "ans": 2,
+  "e": "Non-root bukan pengganti kontrol lain."
+ },
+ {
+  "id": "D072",
+  "topik": "Docker Security",
+  "level": 1,
+  "q": "Alat yang memindai image untuk CVE dan misconfiguration adalah ...",
+  "opts": [
+   "Trivy",
+   "Fluent Bit",
+   "Grafana",
+   "Gitea"
+  ],
+  "ans": 0,
+  "e": "Trivy juga dapat menggagalkan pipeline pada severity tertentu."
+ },
+ {
+  "id": "D073",
+  "topik": "Docker Security",
+  "level": 1,
+  "q": "Secret tidak boleh disimpan di ...",
+  "opts": [
+   "secret manager",
+   "berkas di /run/secrets",
+   "variabel runtime sementara",
+   "Dockerfile, layer image, repository, atau log"
+  ],
+  "ans": 3,
+  "e": "Layer image dapat diekstrak oleh siapa pun yang punya image."
+ },
+ {
+  "id": "D074",
+  "topik": "Docker Security",
+  "level": 2,
+  "q": "Opsi yang mencegah proses memperoleh privilege baru adalah ...",
+  "opts": [
+   "read-only",
+   "pids-limit",
+   "no-new-privileges",
+   "expose"
+  ],
+  "ans": 2,
+  "e": "Ia membatasi eskalasi lewat setuid."
+ },
+ {
+  "id": "D075",
+  "topik": "Docker Security",
+  "level": 2,
+  "q": "Mengapa Docker socket yang di-mount ke container berbahaya?",
+  "opts": [
+   "akses socket setara akses administratif ke host Docker",
+   "ia memperbesar image",
+   "ia menonaktifkan DNS",
+   "ia hanya membaca log"
+  ],
+  "ans": 0,
+  "e": "Pemegang socket bisa membuat container privileged."
+ },
+ {
+  "id": "D076",
+  "topik": "Docker Security",
+  "level": 2,
+  "q": "Mengapa digest lebih kuat daripada tag untuk mengidentifikasi image?",
+  "opts": [
+   "digest lebih mudah diketik",
+   "digest mengidentifikasi isi persis dan tidak dapat berpindah",
+   "digest selalu bernama latest",
+   "digest hanya ada di registry publik"
+  ],
+  "ans": 1,
+  "e": "Tag adalah penunjuk yang dapat diubah."
+ },
+ {
+  "id": "D077",
+  "topik": "Docker Security",
+  "level": 2,
+  "q": "Pada defense in depth, image yang bersih CVE ...",
+  "opts": [
+   "otomatis aman sepenuhnya",
+   "tidak perlu hardening runtime",
+   "tetap dapat memiliki autentikasi lemah sehingga masih perlu kontrol lain",
+   "tidak perlu monitoring"
+  ],
+  "ans": 2,
+  "e": "Kontrol berlapis saling menutup celah."
+ },
+ {
+  "id": "D078",
+  "topik": "Docker Security",
+  "level": 3,
+  "q": "Cara memasukkan secret ke proses build tanpa tertulis di layer adalah ...",
+  "opts": [
+   "BuildKit secret mount",
+   "ARG di Dockerfile",
+   "ENV di Dockerfile",
+   "COPY ke image akhir"
+  ],
+  "ans": 0,
+  "e": "Secret hanya tersedia selama langkah build."
+ },
+ {
+  "id": "D079",
+  "topik": "Docker Security",
+  "level": 3,
+  "q": "Exception kerentanan yang sehat harus memiliki ...",
+  "opts": [
+   "hanya persetujuan lisan",
+   "owner, alasan, scope, dan tanggal kedaluwarsa",
+   "masa berlaku selamanya",
+   "tidak perlu dicatat"
+  ],
+  "ans": 1,
+  "e": "Tanpa itu, exception berubah menjadi bypass permanen."
+ },
+ {
+  "id": "D080",
+  "topik": "Docker Security",
+  "level": 3,
+  "q": "Drift konfigurasi dideteksi dengan ...",
+  "opts": [
+   "menunggu pengguna melapor",
+   "membaca README",
+   "menghitung jumlah container",
+   "membandingkan konfigurasi runtime dengan baseline deklaratif"
+  ],
+  "ans": 3,
+  "e": "Baseline sebaiknya policy-as-code."
+ },
+ {
+  "id": "D081",
+  "topik": "IAM",
+  "level": 1,
+  "q": "Autentikasi menjawab pertanyaan ...",
+  "opts": [
+   "apa yang boleh dilakukan",
+   "siapa pengguna ini",
+   "di mana data disimpan",
+   "kapan backup dibuat"
+  ],
+  "ans": 1,
+  "e": "Otorisasi menjawab apa yang boleh dilakukan."
+ },
+ {
+  "id": "D082",
+  "topik": "IAM",
+  "level": 1,
+  "q": "OpenID Connect adalah lapisan identitas di atas ...",
+  "opts": [
+   "TLS 1.0",
+   "SAML saja",
+   "OAuth 2.0",
+   "Docker Compose"
+  ],
+  "ans": 2,
+  "e": "OAuth mendelegasikan otorisasi; OIDC menambah identitas."
+ },
+ {
+  "id": "D083",
+  "topik": "IAM",
+  "level": 1,
+  "q": "Keycloak adalah ...",
+  "opts": [
+   "identity provider",
+   "registry image",
+   "pemindai CVE",
+   "collector log"
+  ],
+  "ans": 0,
+  "e": "Ia menyediakan realm, client, user, role, dan session."
+ },
+ {
+  "id": "D084",
+  "topik": "IAM",
+  "level": 2,
+  "q": "Pada Authorization Code Flow, aplikasi ...",
+  "opts": [
+   "menerima password pengguna langsung",
+   "menyimpan password di cookie",
+   "tidak menggunakan identity provider",
+   "menerima code lalu menukarnya dengan token, tanpa melihat password"
+  ],
+  "ans": 3,
+  "e": "Password hanya dimasukkan di identity provider."
+ },
+ {
+  "id": "D085",
+  "topik": "IAM",
+  "level": 2,
+  "q": "Hal yang wajib diperiksa saat memvalidasi JWT adalah ...",
+  "opts": [
+   "signature, issuer, audience, dan masa berlaku",
+   "warna token",
+   "panjang string saja",
+   "nama klien"
+  ],
+  "ans": 0,
+  "e": "Hanya mendekode payload tanpa verifikasi adalah kesalahan kritis."
+ },
+ {
+  "id": "D086",
+  "topik": "IAM",
+  "level": 2,
+  "q": "Kunci publik untuk memverifikasi signature JWT diambil dari ...",
+  "opts": [
+   "header HTTP browser",
+   "endpoint JWKS identity provider",
+   "cookie pengguna",
+   "berkas .env aplikasi"
+  ],
+  "ans": 1,
+  "e": "JWKS mendukung rotasi kunci."
+ },
+ {
+  "id": "D087",
+  "topik": "IAM",
+  "level": 2,
+  "q": "Mengapa pemeriksaan role hanya di antarmuka tidak cukup?",
+  "opts": [
+   "UI tidak boleh menampilkan role",
+   "server tidak boleh membaca role",
+   "client dapat dimodifikasi, sehingga otorisasi harus di server",
+   "role tidak pernah berubah"
+  ],
+  "ans": 2,
+  "e": "Resource server harus menegakkan otorisasi pada setiap request."
+ },
+ {
+  "id": "D088",
+  "topik": "IAM",
+  "level": 3,
+  "q": "Privilege creep terjadi ketika ...",
+  "opts": [
+   "password terlalu panjang",
+   "token kedaluwarsa terlalu cepat",
+   "semua akun dinonaktifkan",
+   "hak terus bertambah tanpa dicabut saat tanggung jawab berubah"
+  ],
+  "ans": 3,
+  "e": "Review akses berkala dan proses mover/leaver mencegahnya."
+ },
+ {
+  "id": "D089",
+  "topik": "IAM",
+  "level": 3,
+  "q": "Risiko SSO yang perlu diantisipasi adalah ...",
+  "opts": [
+   "konsentrasi risiko identitas pada satu penyedia",
+   "pengguna harus login berkali-kali",
+   "tidak ada cara mencatat login",
+   "token tidak dapat diterbitkan"
+  ],
+  "ans": 0,
+  "e": "Gagal tertutup dan MFA untuk admin membantu."
+ },
+ {
+  "id": "D090",
+  "topik": "IAM",
+  "level": 3,
+  "q": "Access token berbeda dari ID token karena ...",
+  "opts": [
+   "keduanya selalu identik",
+   "access token untuk mengakses resource server, ID token untuk client mengetahui hasil autentikasi",
+   "ID token untuk API",
+   "access token hanya untuk browser"
+  ],
+  "ans": 1,
+  "e": "ID token tidak dipakai sebagai pengganti access token pada API."
+ }
+]

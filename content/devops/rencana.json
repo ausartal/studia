@@ -1,0 +1,148 @@
+[
+ {
+  "hari": "Hari 1",
+  "isi": "Fondasi DevOps dan DevSecOps, lalu konsep container dan Docker. Hafalkan istilah dasar lewat kartu kilat.",
+  "tautan": [
+   {
+    "ke": "materi/fondasi-devsecops",
+    "label": "Bab 1"
+   },
+   {
+    "ke": "materi/container-dan-docker",
+    "label": "Bab 2"
+   },
+   {
+    "ke": "kartu",
+    "label": "Kartu"
+   }
+  ]
+ },
+ {
+  "hari": "Hari 2",
+  "isi": "Network, volume, dan Compose, web service dengan TLS, serta PostgreSQL. Uji dengan pilihan ganda tingkat mudah.",
+  "tautan": [
+   {
+    "ke": "materi/network-volume-compose",
+    "label": "Bab 3"
+   },
+   {
+    "ke": "materi/web-service-dan-tls",
+    "label": "Bab 4"
+   },
+   {
+    "ke": "materi/database-postgresql",
+    "label": "Bab 5"
+   },
+   {
+    "ke": "latihan/pg",
+    "label": "Pilihan ganda"
+   }
+  ]
+ },
+ {
+  "hari": "Hari 3",
+  "isi": "Logging terpusat, monitoring Prometheus, dan keamanan Docker. Jawab isian untuk menguji istilah.",
+  "tautan": [
+   {
+    "ke": "materi/centralized-logging",
+    "label": "Bab 6"
+   },
+   {
+    "ke": "materi/monitoring-prometheus",
+    "label": "Bab 7"
+   },
+   {
+    "ke": "materi/docker-security",
+    "label": "Bab 8"
+   },
+   {
+    "ke": "latihan/isian",
+    "label": "Isian"
+   }
+  ]
+ },
+ {
+  "hari": "Hari 4",
+  "isi": "IAM dengan Keycloak dan pipeline CI/CD. Kerjakan kuis tebak istilah.",
+  "tautan": [
+   {
+    "ke": "materi/iam-keycloak",
+    "label": "Bab 9"
+   },
+   {
+    "ke": "materi/cicd-pipeline",
+    "label": "Bab 10"
+   },
+   {
+    "ke": "kuis",
+    "label": "Kuis"
+   }
+  ]
+ },
+ {
+  "hari": "Hari 5",
+  "isi": "Threat modeling, secure coding dan SAST, SCA dan SBOM. Mulai latihan esai.",
+  "tautan": [
+   {
+    "ke": "materi/threat-modeling",
+    "label": "Bab 11"
+   },
+   {
+    "ke": "materi/secure-coding-sast",
+    "label": "Bab 12"
+   },
+   {
+    "ke": "materi/sca-sbom",
+    "label": "Bab 13"
+   },
+   {
+    "ke": "latihan/esai",
+    "label": "Esai"
+   }
+  ]
+ },
+ {
+  "hari": "Hari 6",
+  "isi": "Secure build dan signing, DAST dan API security, policy-as-code dan respons insiden. Latihan pilihan ganda tingkat menengah dan susah.",
+  "tautan": [
+   {
+    "ke": "materi/secure-build-signing",
+    "label": "Bab 14"
+   },
+   {
+    "ke": "materi/dast-api-security",
+    "label": "Bab 15"
+   },
+   {
+    "ke": "materi/policy-runtime-insiden",
+    "label": "Bab 16"
+   },
+   {
+    "ke": "latihan/pg",
+    "label": "Pilihan ganda"
+   }
+  ]
+ },
+ {
+  "hari": "Hari 7",
+  "isi": "Studi kasus terpadu, lalu ulangi istilah yang masih salah. Tutup dengan mode ujian pada pilihan ganda dan esai.",
+  "tautan": [
+   {
+    "ke": "materi/studi-kasus-terpadu",
+    "label": "Bab 17"
+   },
+   {
+    "ke": "kamus",
+    "label": "Kamus"
+   },
+   {
+    "ke": "latihan/pg",
+    "label": "Pilihan ganda"
+   },
+   {
+    "ke": "latihan/esai",
+    "label": "Esai"
+   }
+  ]
+ }
+]

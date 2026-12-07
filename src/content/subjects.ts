@@ -59,6 +59,16 @@ const DEFS: SubjectDef[] = [
     features: ["materi", "kamus", "kartu", "kuis", "pg", "isian", "esai"],
     kamusLabels: { teknik: "Contoh dan varian", prinsip: "Kunci mengingat", pembeda: "Pembeda", snippet: "Contoh kasus", plainSnippet: true },
   },
+  {
+    slug: "devops",
+    path: "DevOps",
+    title: "DevOps",
+    mark: "DO",
+    tagline: "Dari container sampai pipeline: kirim aplikasi dengan Docker, lalu amankan tiap tahapnya.",
+    status: "ready",
+    features: ["materi", "kamus", "kartu", "kuis", "pg", "isian", "esai"],
+    kamusLabels: { teknik: "Contoh dan varian", prinsip: "Kunci mengingat", pembeda: "Pembeda", snippet: "Contoh", plainSnippet: true },
+  },
 ];
 
 export const subjects: Subject[] = DEFS.map((def) => ({ ...def, stats: catalogOf(def.slug).stats }));
