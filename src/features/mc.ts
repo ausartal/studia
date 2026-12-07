@@ -3,7 +3,7 @@ import { pct, shuffle, type Rng } from "../lib/random.ts";
 
 export type Pool = "prio" | "baru" | "salah" | "acak";
 export type Marks = Record<string, "ok" | "no">;
-export interface McOptions { topics: readonly string[]; pool: Pool; n: number | "all" }
+export interface McOptions { topics: readonly string[]; pool: Pool; n: number | "all"; levels?: readonly number[] }
 
 export const POOLS: { id: Pool; label: string; hint: string }[] = [
   { id: "prio", label: "Prioritas", hint: "Soal yang belum dijawab dan yang pernah salah diambil lebih dulu." },
@@ -29,6 +29,7 @@ export function topicSummaries(pg: readonly Pg[], marks: Marks): TopicSummary[] 
 export function poolOf(pg: readonly Pg[], marks: Marks, o: McOptions): Pg[] {
   return pg.filter((q) => {
     if (o.topics.length && !o.topics.includes(q.topik)) return false;
+    if (o.levels?.length && (q.level === undefined || !o.levels.includes(q.level))) return false;
     const s = marks[q.id];
     return o.pool === "baru" ? !s : o.pool === "salah" ? s === "no" : true;
   });

@@ -181,6 +181,8 @@ function Session({ slug, pg }: { slug: string; pg: Pg[] }) {
   const totals = { ok: Object.values(p.pg).filter((v) => v === "ok").length, no: Object.values(p.pg).filter((v) => v === "no").length };
   const avail = poolOf(pg, p.pg, opts).length;
   const want = opts.n === "all" ? avail : Math.min(opts.n, avail);
+  const hasLevels = pg.some((q) => q.level !== undefined);
+  const levelValue = opts.levels?.length === 1 ? String(opts.levels[0]) : "0";
   const toggleTopic = (t: string) => setOpts((o) => ({ ...o, topics: t === "Semua" ? [] : o.topics.includes(t) ? o.topics.filter((x) => x !== t) : [...o.topics, t] }));
 
   if (phase === "run") return <Run key={runKey} slug={slug} pg={pg} ids={ids} feedback={feedback} onDone={finish} onQuit={() => setPhase("setup")} />;
@@ -212,6 +214,14 @@ function Session({ slug, pg }: { slug: string; pg: Pg[] }) {
           })}
         </div>
       </fieldset>
+
+      {hasLevels && (
+        <section>
+          <h2 className="font-display text-[20px] font-bold">Tingkat kesulitan</h2>
+          <div className="mt-3"><Segmented<string> label="Tingkat kesulitan" value={levelValue} onChange={(v) => setOpts((o) => ({ ...o, levels: v === "0" ? [] : [Number(v)] }))}
+            options={[{ value: "0", label: "Semua" }, { value: "1", label: "Mudah" }, { value: "2", label: "Menengah" }, { value: "3", label: "Susah" }]} /></div>
+        </section>
+      )}
 
       <section>
         <h2 className="font-display text-[20px] font-bold">2. Soal yang diambil</h2>
