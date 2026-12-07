@@ -1,0 +1,106 @@
+classDiagram
+    class AppointmentService {
+        -AppointmentRepository repo
+        -BookingValidator validator
+        -NotificationOutbox outbox
+        -int counter
+        +book(BookingRequest) String
+        +complete(String) void
+        +cancel(String) void
+        +report() String
+        +appointments() List~Appointment~
+        +outbox() List~String~
+    }
+    class BookingValidator {
+        +check(BookingRequest, List~Appointment~) Optional~String~
+    }
+    class AppointmentReport {
+        +summary(List~Appointment~) String$
+    }
+    class NotificationOutbox {
+        -List~String~ messages
+        +emailTo(String, String) void
+        +messages() List~String~
+    }
+    class AppointmentRepository {
+        -List~Appointment~ data
+        +save(Appointment) void
+        +all() List~Appointment~
+        +find(String) Appointment
+    }
+    class Appointment {
+        -String id
+        -String doctorId
+        -int price
+        -AppointmentStatus status
+        +create(String, BookingRequest) Appointment$
+        +occupies(String, TimeSlot) boolean
+        +complete() void
+        +cancel() boolean
+    }
+    class BookingRequest {
+        <<record>>
+        Patient patient
+        String doctorId
+        TimeSlot slot
+        Treatment treatment
+        boolean insured
+    }
+    class Patient {
+        <<record>>
+        String name
+        +emailAddress() String
+        +label() String
+    }
+    class Address {
+        <<record>>
+        String street
+        String city
+        String postalCode
+        +format() String
+    }
+    class Email {
+        <<record>>
+        String value
+        +isValid() boolean
+    }
+    class PhoneNumber {
+        <<record>>
+        String value
+        +isValid() boolean
+    }
+    class TimeSlot {
+        <<record>>
+        LocalDate date
+        LocalTime time
+        +label() String
+    }
+    class Treatment {
+        <<enumeration>>
+        CLEANING
+        FILLING
+        EXTRACTION
+        +priceFor(boolean) int
+    }
+    class AppointmentStatus {
+        <<enumeration>>
+        BOOKED
+        DONE
+        CANCELLED
+    }
+    AppointmentService --> AppointmentRepository
+    AppointmentService ..> BookingValidator
+    AppointmentService ..> AppointmentReport
+    AppointmentService --> NotificationOutbox
+    AppointmentService ..> BookingRequest
+    AppointmentRepository o-- Appointment
+    Appointment --> AppointmentStatus
+    Appointment --> Patient
+    Appointment --> TimeSlot
+    BookingRequest --> Patient
+    BookingRequest --> TimeSlot
+    BookingRequest --> Treatment
+    Patient --> Address
+    Patient --> Email
+    Patient --> PhoneNumber
+    BookingValidator ..> BookingRequest

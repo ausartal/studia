@@ -1,0 +1,5 @@
+NEW
+SHIPPED
+Ditolak: SHIPPED tidak bisa menjadi NEW
+Ditolak: DONE tidak bisa menjadi CANCELLED
+DONE

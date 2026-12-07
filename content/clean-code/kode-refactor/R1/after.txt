@@ -1,0 +1,5 @@
+Rina | 90 | A | LULUS
+Budi | 65 | C | LULUS
+Sari | 75 | B | LULUS
+Tono | 45 | D | TIDAK LULUS
+Rata-rata: 68

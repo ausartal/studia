@@ -1,0 +1,62 @@
+classDiagram
+    class LoanService {
+        +borrow(String, Book, Member, LocalDate) Loan
+        +giveBack(String, LocalDate) String
+    }
+    class LoanRepository {
+        -Map~String, Loan~ loans
+        +save(Loan) void
+        +find(String) Loan
+    }
+    class LoanNotifier {
+        +reminder(Loan) String
+    }
+    class Loan {
+        -String id
+        -LocalDate dueOn
+        -LocalDate returnedOn
+        -LoanStatus status
+        +giveBack(LocalDate) void
+        +fine() int
+        +bookTitle() String
+        +memberName() String
+        +memberCity() String
+    }
+    class LoanStatus {
+        <<enumeration>>
+        ACTIVE
+        RETURNED
+    }
+    class Book {
+        <<record>>
+        String id
+        String title
+        +loanDays() int
+        +finePerDay() int
+    }
+    class Category {
+        <<record>>
+        String name
+        int loanDays
+        int finePerDay
+    }
+    class Member {
+        <<record>>
+        String id
+        String name
+        +city() String
+    }
+    class Address {
+        <<record>>
+        String street
+        String city
+    }
+    LoanService --> LoanRepository
+    LoanService ..> Loan
+    LoanNotifier ..> Loan
+    LoanRepository o-- Loan
+    Loan --> Book
+    Loan --> Member
+    Loan --> LoanStatus
+    Book --> Category
+    Member --> Address

@@ -1,0 +1,66 @@
+classDiagram
+    class CashierService {
+        +checkout(Order) String
+    }
+    class Order {
+        -int id
+        -PaymentMethod paymentMethod
+        -ReceiptChannel receiptChannel
+        +add(MenuItem) void
+        +total() int
+        +pay() PaymentResult
+        +kitchenTickets() List~String~
+        +sendReceipt() String
+    }
+    class MenuItem {
+        <<abstract>>
+        -String name
+        -int price
+        +name() String
+        +price() int
+        +kitchenTicket() Optional~String~
+    }
+    class Drink {
+        -int sizeMl
+        +kitchenTicket() Optional~String~
+    }
+    class Snack
+    class PaymentMethod {
+        <<interface>>
+        +amountDue(int) int
+        +pay(int) PaymentResult
+    }
+    class CashPayment {
+        -int cashGiven
+    }
+    class CardPayment {
+        -String lastDigits
+    }
+    class EWalletPayment {
+        -String walletId
+    }
+    class PaymentResult {
+        <<record>>
+        String message
+        int change
+    }
+    class ReceiptChannel {
+        <<interface>>
+        +send(String) String
+    }
+    class ConsoleChannel
+    class EmailChannel {
+        -String address
+    }
+    CashierService ..> Order
+    Order "1" --> "1" PaymentMethod
+    Order "1" --> "1" ReceiptChannel
+    Order "1" o-- "*" MenuItem
+    MenuItem <|-- Drink
+    MenuItem <|-- Snack
+    PaymentMethod <|.. CashPayment
+    PaymentMethod <|.. CardPayment
+    PaymentMethod <|.. EWalletPayment
+    PaymentMethod ..> PaymentResult
+    ReceiptChannel <|.. ConsoleChannel
+    ReceiptChannel <|.. EmailChannel

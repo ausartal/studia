@@ -1,0 +1,64 @@
+classDiagram
+    class OrderManager {
+        +checkout(Order) String
+    }
+    class TaxPolicy {
+        +RATE_PERCENT int$
+        +taxOn(int) int
+    }
+    class DiscountPolicy {
+        +discountFor(Order) int
+    }
+    class InvoiceFormatter {
+        +format(Order, PriceBreakdown) String
+    }
+    class AuditLog {
+        -List~String~ entries
+        +recordOrder(int, int) void
+        +entries() List~String~
+    }
+    class PriceBreakdown {
+        <<record>>
+        int subtotal
+        int discount
+        int tax
+        int shipping
+        +total() int
+    }
+    class CartPreview {
+        +estimate(Order) String
+    }
+    class SalesReport {
+        +summary(List~Order~) String
+    }
+    class Order {
+        -int id
+        -boolean member
+        +add(Product) void
+        +subtotal() int
+        +shippingTotal() int
+        +itemCount() int
+    }
+    class Product {
+        <<abstract>>
+        -String title
+        -int basePrice
+        +shippingCost() int
+        +deliveryLabel() String
+    }
+    class PhysicalBook {
+        -int weightGram
+    }
+    class EBook
+    OrderManager --> TaxPolicy
+    OrderManager --> DiscountPolicy
+    OrderManager --> InvoiceFormatter
+    OrderManager --> AuditLog
+    OrderManager ..> PriceBreakdown
+    OrderManager ..> Order
+    CartPreview --> TaxPolicy
+    SalesReport --> TaxPolicy
+    Order "1" o-- "*" Product
+    Product <|-- PhysicalBook
+    Product <|-- EBook
+    InvoiceFormatter ..> PriceBreakdown

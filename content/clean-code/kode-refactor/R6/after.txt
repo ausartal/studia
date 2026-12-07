@@ -1,0 +1,7 @@
+Pinjam Osiloskop x3 berhasil
+Pinjam Solder x5 gagal
+[Osiloskop] 2 !
+[Multimeter] 3
+[Solder] 2 !
+Menipis: Osiloskop
+Menipis: Solder

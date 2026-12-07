@@ -1,0 +1,28 @@
+classDiagram
+    class Inventory {
+        -List~Item~ items
+        +add(Item) void
+        +totalValue() int
+        +lowStockItems() List~Item~
+        +items() List~Item~
+    }
+    class Item {
+        -String name
+        -int price
+        -int quantity
+        +name() String
+        +quantity() int
+        +value() int
+        +isLow() boolean
+        +restock(int) void
+    }
+    class ReportGenerator {
+        +report(Inventory) String
+    }
+    class StockExporter {
+        +export(List~Item~) String
+    }
+    Inventory "1" o-- "*" Item
+    ReportGenerator ..> Inventory
+    ReportGenerator ..> Item
+    StockExporter ..> Item

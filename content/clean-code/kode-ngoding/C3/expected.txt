@@ -1,0 +1,5 @@
+150000
+Ditolak: saldo tidak cukup
+Ditolak: jumlah setoran harus positif
+120000
+Ditolak: saldo awal tidak boleh negatif

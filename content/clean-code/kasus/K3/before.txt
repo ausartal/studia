@@ -1,0 +1,19 @@
+Estimasi keranjang #1: Rp444000
+INVOICE #1
+- Clean Code | Rp250000 | Kirim paket Clean Code
+- Design Patterns | Rp150000 | Kirim tautan unduh Design Patterns
+Diskon: Rp20000
+PPN 11%: Rp44000
+Ongkir: Rp12000
+TOTAL: Rp436000
+INVOICE #2
+- Refactoring | Rp300000 | Kirim paket Refactoring
+- Java Dasar | Rp80000 | Kirim tautan unduh Java Dasar
+- Design Patterns | Rp150000 | Kirim tautan unduh Design Patterns
+Diskon: Rp2000
+PPN 11%: Rp58300
+Ongkir: Rp15000
+TOTAL: Rp601300
+Laporan: 2 pesanan, PPN terkumpul Rp102300
+order 1 total 436000
+order 2 total 601300

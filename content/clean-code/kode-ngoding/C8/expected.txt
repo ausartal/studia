@@ -1,0 +1,4 @@
+Email ke rina@mail.com: Server restart pukul 22.00
+SMS ke 0812: Server restart pukul 22.00
+Push ke device-7: Server restart pukul 22.00
+3
