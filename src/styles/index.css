@@ -9,9 +9,8 @@
   /* lebar konten mengikuti layar; padding samping ikut membesar di layar lebar */
   .wrap { width: 100%; margin-inline: auto; max-width: 1920px; padding-inline: clamp(1.25rem, 4vw, 4rem); }
   .eyebrow {
-    display: inline-block; font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em;
-    text-transform: uppercase; color: var(--color-teal-deep);
-    border-bottom: 2px solid var(--color-tang); padding-bottom: 1px;
+    display: inline-block; font-family: var(--font-mono); font-size: 12.5px; letter-spacing: .02em;
+    color: var(--color-teal-deep); font-weight: 500;
   }
   /* kata kunci dilingkari seperti koreksi guru */
   .circled { position: relative; display: inline-block; z-index: 0; padding-inline: .12em; }
@@ -35,11 +34,18 @@
     padding: 2px 10px; font-family: var(--font-mono); font-weight: 700; font-size: 14px;
     text-transform: uppercase; letter-spacing: .08em; background: #fff;
   }
-  /* strip jilid spiral di bawah header */
-  .binding {
-    height: 10px; background-color: var(--color-teal-deep);
-    background-image: radial-gradient(circle at 8px 5px, var(--color-paper) 0 3px, transparent 3.5px);
-    background-size: 22px 10px; border-bottom: 2px solid var(--color-ink);
+  /* garis bawah runcing: ujung kiri meruncing seperti pensil yang baru diraut */
+  .sharpen { position: relative; display: inline-block; }
+  .sharpen::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -.08em; height: .14em;
+    background: var(--color-tang); clip-path: polygon(0 100%, 100% 0, 100% 100%);
+  }
+  /* monogram mata kuliah */
+  .mark {
+    display: grid; place-items: center; flex: none; width: 56px; height: 56px;
+    border: 2px solid var(--color-ink); border-radius: 10px; background: var(--color-sheet);
+    box-shadow: 3px 3px 0 var(--color-ink);
+    font-family: var(--font-display); font-weight: 800; font-size: 21px; letter-spacing: -.02em; color: var(--color-teal-deep);
   }
   .skip-link {
     position: absolute; left: 8px; top: -48px; z-index: 50;
@@ -89,7 +95,7 @@
 /* ---------- mode cetak ---------- */
 @media print {
   body { background: #fff !important; font-size: 11pt; }
-  header, footer, .no-print, dialog, .skip-link, .binding { display: none !important; }
+  header, footer, .no-print, dialog, .skip-link { display: none !important; }
   main { padding: 0 !important; }
   .card { box-shadow: none !important; }
   .prose-studia pre, .code-block { background: #fff !important; color: #000 !important; border: 1px solid #000 !important; white-space: pre-wrap; }

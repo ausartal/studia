@@ -18,6 +18,8 @@ export interface KamusLabels {
 export interface SubjectDef {
   slug: string;
   title: string;
+  /** Singkatan 2-3 huruf untuk monogram kartu dan sidebar. */
+  mark: string;
   tagline: string;
   status: "ready" | "soon";
   features: Feature[];
@@ -34,6 +36,7 @@ const DEFS: SubjectDef[] = [
   {
     slug: "clean-code",
     title: "Clean Code",
+    mark: "CC",
     tagline: "Kenali code smell, refactor, lalu buktikan perilakunya tidak berubah.",
     status: "ready",
     features: [
@@ -45,6 +48,7 @@ const DEFS: SubjectDef[] = [
   {
     slug: "sqa",
     title: "SQA",
+    mark: "QA",
     tagline: "Software Quality Assurance: empat dimensi pengujian, dari manual sampai beta testing.",
     status: "ready",
     features: ["materi", "kamus", "kartu", "kuis", "pg", "isian", "esai"],
