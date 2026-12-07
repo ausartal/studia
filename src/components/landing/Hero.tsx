@@ -21,9 +21,9 @@ function StudyPlan({ subject }: { subject: Subject | undefined }) {
     { done: false, tag: "Uji", text: "Simulasi ujian" },
   ];
   return (
-    <div className="relative mx-auto w-full max-w-lg pb-14 pt-4" aria-hidden="true">
-      <div className="absolute inset-x-5 bottom-14 top-4 rotate-[3deg] rounded-xl border-2 border-ink bg-teal-soft" />
-      <div className="card ruled relative -rotate-1 pb-16 pl-14 pr-5 pt-6">
+    <div className="relative mx-auto w-full max-w-xl pb-12 pt-5 lg:mr-0" aria-hidden="true">
+      <div className="absolute inset-x-5 bottom-12 top-5 rotate-[3deg] rounded-xl border-2 border-ink bg-teal-soft" />
+      <div className="card ruled relative -rotate-1 pb-14 pl-14 pr-6 pt-7">
         <p className="eyebrow">Rencana hari ini</p>
         <ul className="mt-4">
           {rows.map((r) => (
@@ -61,13 +61,13 @@ function StudyPlan({ subject }: { subject: Subject | undefined }) {
 
 export function Hero({ starter }: { starter: Subject | undefined }) {
   return (
-    <section className="wrap grid items-center gap-10 py-12 md:grid-cols-[1.1fr_.9fr] md:py-16">
+    <section className="wrap grid items-center gap-x-12 gap-y-8 py-10 md:grid-cols-2 lg:py-14">
       <div>
         <p className="eyebrow">Perpustakaan belajar</p>
-        <h1 className="mt-4 font-display text-[44px] font-extrabold leading-[1.05] tracking-tight sm:text-[62px]">
+        <h1 className="mt-4 font-display text-[44px] font-extrabold leading-[1.05] tracking-tight sm:text-[56px] xl:text-[68px]">
           Belajar sampai <span className="circled">bisa.</span>
         </h1>
-        <p className="mt-5 max-w-md text-[16px] leading-relaxed">
+        <p className="mt-5 max-w-lg text-[17px] leading-relaxed">
           Satu tempat untuk membaca materi, berlatih, dan menguji diri sebelum ujian. Pilih mata kuliah, lalu mulai dari bab pertama.
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
@@ -78,9 +78,11 @@ export function Hero({ starter }: { starter: Subject | undefined }) {
             </Link>
           )}
         </div>
-        <p className="mt-4 text-[13px] text-muted">
-          Tanpa akun dan tanpa unggah ke server. Progres tersimpan di perangkatmu.
-        </p>
+        <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[13.5px] font-semibold">
+          {["Tanpa akun", "Tanpa unggah ke server", "Progres tersimpan di perangkatmu"].map((t) => (
+            <li key={t} className="flex items-center gap-1.5"><span className="text-leaf"><Check size={15} /></span>{t}</li>
+          ))}
+        </ul>
       </div>
       <StudyPlan subject={starter} />
     </section>
