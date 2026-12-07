@@ -25,8 +25,8 @@ export function Header() {
   return (
     <header>
       <div className="border-b-2 border-ink bg-sheet">
-        <div className="wrap flex flex-wrap items-center gap-x-6 gap-y-3 py-3">
-          <Link to="/" className="group flex items-center gap-3" aria-label="Studia, ke beranda">
+        <div className="wrap grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3 py-3 md:grid-cols-[1fr_auto_1fr]">
+          <Link to="/" className="group col-start-1 row-start-1 flex items-center gap-3 justify-self-start" aria-label="Studia, ke beranda">
             <img src="/studia-light.png" alt="" width={44} height={44} className="size-11 transition-transform group-hover:-rotate-6" />
             <span className="leading-none">
               <span className="block font-display text-[26px] font-extrabold tracking-tight">Studia</span>
@@ -34,7 +34,7 @@ export function Header() {
             </span>
           </Link>
 
-          <nav aria-label="Utama" className="order-3 flex w-full gap-1 items-stretch rounded-lg border-2 border-ink bg-paper p-1 sm:order-none sm:w-auto">
+          <nav aria-label="Utama" className="col-span-2 row-start-2 flex items-stretch gap-1 rounded-lg border-2 border-ink bg-paper p-1 md:col-span-1 md:col-start-2 md:row-start-1">
             {NAV.map((item) => (
               <NavLink
                 key={item.to}
@@ -51,7 +51,7 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="ml-auto flex items-center gap-3">
+          <div className="col-start-2 row-start-1 flex items-center gap-3 justify-self-end md:col-start-3">
             <div className="hidden items-center gap-3 rounded-lg border-2 border-ink bg-paper p-1 pl-3 md:flex" role="group" aria-label={`Progres ${label}: ${percent} persen`}>
               <div>
                 <p className="font-mono text-[10.5px] uppercase leading-none tracking-widest text-muted">Progres</p>
