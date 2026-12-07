@@ -1,23 +1,22 @@
 const STEPS = [
-  { title: "Baca", text: "Materi dipecah per bab, ringkas, lengkap dengan contoh kode dan diagram. Ada kamus untuk istilah yang sering lupa." },
-  { title: "Latih", text: "Pilihan ganda, isian, ngoding, refactoring, dan class diagram. Kunci tersembunyi sampai kamu menekan tombolnya." },
-  { title: "Uji", text: "Simulasi ujian dengan timer dan riwayat nilai, jadi kamu tahu sudah siap atau belum." },
+  { title: "Baca", text: "Materi dipecah per bab, ringkas, lengkap dengan contoh dan diagram. Ada kamus untuk istilah yang sering lupa." },
+  { title: "Latih", text: "Pilihan ganda bertingkat, isian, esai, ngoding, dan refactoring. Kunci tersembunyi sampai kamu membukanya." },
+  { title: "Uji", text: "Simulasi ujian dengan timer dan riwayat nilai, supaya kamu tahu sudah siap atau belum." },
 ] as const;
 
 export function HowItWorks() {
   return (
-    <section aria-labelledby="cara-judul" className="border-y-2 border-ink bg-white/60">
+    <section aria-labelledby="cara-judul" className="border-y-2 border-ink bg-sheet">
       <div className="wrap py-14">
-        <p className="eyebrow">Cara kerja</p>
-        <h2 id="cara-judul" className="mt-3 font-display text-[34px] font-bold leading-tight">
-          Baca dulu, latih, baru uji.
-        </h2>
-        <ol className="mt-12 grid gap-9 md:grid-cols-3">
+        <h2 id="cara-judul" className="font-display text-[34px] font-bold leading-tight">Tiga langkah, urut.</h2>
+        <ol className="mt-8 grid border-2 border-ink md:grid-cols-3 md:divide-x-2 md:divide-ink max-md:divide-y-2 max-md:divide-ink">
           {STEPS.map((s, i) => (
-            <li key={s.title} className="card relative p-6 pt-8">
-              <span className="step-no" aria-hidden="true">{i + 1}</span>
-              <h3 className="font-display text-[22px] font-bold">{s.title}</h3>
-              <p className="mt-1 text-[14.5px] leading-relaxed">{s.text}</p>
+            <li key={s.title} className="p-6">
+              <div className="flex items-center gap-3">
+                <span className="grid size-8 place-items-center rounded-md border-2 border-ink bg-tang font-display text-[17px] font-extrabold" aria-hidden="true">{i + 1}</span>
+                <h3 className="font-display text-[24px] font-bold">{s.title}</h3>
+              </div>
+              <p className="mt-3 text-[15px] leading-relaxed">{s.text}</p>
             </li>
           ))}
         </ol>

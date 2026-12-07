@@ -6,8 +6,8 @@ const zero = { materi: 0, kasus: 0, soal: 0, soalPerJenis: { pg: 0, isian: 0, es
 describe("libraryTotals", () => {
   it("menjumlahkan soal dan bab, menghitung yang siap", () => {
     const list: Subject[] = [
-      { slug: "a", title: "A", tagline: "", status: "ready", features: [], stats: { ...zero, materi: 3, soal: 10 } },
-      { slug: "b", title: "B", tagline: "", status: "soon", features: [], stats: zero },
+      { slug: "a", title: "A", mark: "A", tagline: "", status: "ready", features: [], stats: { ...zero, materi: 3, soal: 10 } },
+      { slug: "b", title: "B", mark: "B", tagline: "", status: "soon", features: [], stats: zero },
     ];
     expect(libraryTotals(list)).toEqual({ subjects: 2, ready: 1, soal: 10, materi: 3 });
   });
