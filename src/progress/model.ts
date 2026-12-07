@@ -74,6 +74,7 @@ export function subjectTally(p: SubjectProgress, entry: CatalogEntry): Tally {
   const done = Math.min(count(p.materi), stats.materi)
     + Math.min(count(p.pg, "ok"), stats.soalPerJenis.pg)
     + Math.min(count(p.isian, "ok"), stats.soalPerJenis.isian)
+    + Math.min(count(p.esai, "ok"), stats.soalPerJenis.esai)
     + Math.min(count(p.coding), stats.soalPerJenis.coding)
     + Math.min(count(p.refactor), stats.soalPerJenis.refactor)
     + Math.min(count(p.diagram), stats.soalPerJenis.diagram)
