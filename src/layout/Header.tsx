@@ -25,37 +25,25 @@ export function Header() {
 
   return (
     <header>
-      <div className="border-b border-ink/30 bg-sheet/80 backdrop-blur">
+      <div className="border-b-2 border-ink bg-sheet">
         <div className="wrap flex flex-wrap items-center gap-x-3 gap-y-3 py-3">
-          <div className="mr-auto flex items-center gap-4">
-            <Link to="/" className="group flex items-center gap-3" aria-label="Studia, ke beranda">
-              <img src="/studia-light.png" alt="" width={44} height={44} className="size-11 transition-transform group-hover:-rotate-6" />
-              <span className="leading-none">
-                <span className="block font-display text-[26px] font-bold tracking-tight">Studia</span>
-                <span className="mt-1 hidden text-[11.5px] text-muted sm:block">Ringkas materinya, tajam ujinya.</span>
-              </span>
-            </Link>
-            <a
-              href="https://scripta.web.id"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden items-center gap-2 border-l border-ink/25 pl-4 text-[11.5px] leading-tight text-muted hover:text-ink sm:flex"
-              aria-label="SCRIPTA Team, buka scripta.web.id"
-            >
-              <img src="/scripta.png" alt="" width={32} height={32} className="size-8 object-contain" />
-              <span>oleh<br /><span className="font-semibold text-ink">SCRIPTA</span></span>
-            </a>
-          </div>
+          <Link to="/" className="group mr-auto flex items-center gap-3" aria-label="Studia, ke beranda">
+            <img src="/studia-light.png" alt="" width={44} height={44} className="size-11 transition-transform group-hover:-rotate-6" />
+            <span className="leading-none">
+              <span className="block font-display text-[26px] font-extrabold tracking-tight">Studia</span>
+              <span className="mt-1 hidden text-[11.5px] text-muted sm:block">Ringkas materinya, tajam ujinya.</span>
+            </span>
+          </Link>
 
-          <nav aria-label="Utama" className="order-last flex w-full items-stretch gap-1 rounded-lg border border-ink/40 bg-paper/70 p-1 md:order-none md:w-auto">
+          <nav aria-label="Utama" className="order-last flex w-full items-stretch gap-1 rounded-lg border-2 border-ink bg-paper p-1 md:order-none md:w-auto">
             {NAV.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 end={item.end}
                 className={({ isActive }) =>
-                  `flex flex-1 items-center justify-center rounded-md px-4 py-1.5 text-[13px] font-medium transition-colors md:flex-none ${
-                    isActive ? "bg-teal-soft text-teal-deep shadow-[inset_0_-2px_0_var(--color-tang)]" : "hover:bg-teal-soft/60"
+                  `flex flex-1 items-center justify-center rounded-md px-4 py-1.5 text-[13px] font-bold transition-colors md:flex-none ${
+                    isActive ? "bg-teal-deep text-white" : "hover:bg-teal-soft"
                   }`
                 }
               >
@@ -64,15 +52,15 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="hidden items-center gap-3 rounded-lg border border-ink/40 bg-paper/70 px-3 py-1.5 md:flex" role="group" aria-label={`Progres ${label}: ${percent} persen`}>
+          <div className="hidden items-center gap-3 rounded-lg border-2 border-ink bg-paper px-3 py-1.5 md:flex" role="group" aria-label={`Progres ${label}: ${percent} persen`}>
             <div>
               <p className="font-mono text-[10.5px] uppercase leading-none tracking-widest text-muted">Progres</p>
-              <p className="mt-1 max-w-[9rem] truncate text-[12.5px] font-medium leading-none">{label}</p>
+              <p className="mt-1 max-w-[9rem] truncate text-[12.5px] font-bold leading-none">{label}</p>
             </div>
-            <div className="h-2.5 w-20 overflow-hidden rounded-full border border-ink/50 bg-white">
+            <div className="h-2.5 w-20 overflow-hidden rounded-full border-2 border-ink bg-white">
               <div className="h-full bg-tang" style={{ width: `${percent}%` }} />
             </div>
-            <span className="min-w-[2.75rem] text-right font-mono text-[13px] font-medium">{percent}%</span>
+            <span className="min-w-[2.75rem] text-right font-mono text-[13px] font-bold">{percent}%</span>
           </div>
 
           <button type="button" className="btn btn-primary" onClick={() => setDataOpen(true)}>Data</button>
