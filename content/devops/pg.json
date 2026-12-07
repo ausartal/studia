@@ -1258,5 +1258,1125 @@
   ],
   "ans": 1,
   "e": "ID token tidak dipakai sebagai pengganti access token pada API."
+ },
+ {
+  "id": "D091",
+  "topik": "CI/CD",
+  "level": 1,
+  "q": "Continuous Integration berfokus pada ...",
+  "opts": [
+   "memindahkan database ke cloud",
+   "menghapus tahap pengujian",
+   "menyetujui rilis secara lisan",
+   "menggabungkan perubahan sering dan memverifikasinya otomatis"
+  ],
+  "ans": 3,
+  "e": "Tujuannya memperpendek jarak antara cacat dan umpan balik."
+ },
+ {
+  "id": "D092",
+  "topik": "CI/CD",
+  "level": 1,
+  "q": "Pada continuous delivery, keputusan rilis ke produksi ...",
+  "opts": [
+   "selalu otomatis tanpa gate",
+   "dilakukan sebelum build",
+   "masih dapat memerlukan persetujuan manual",
+   "tidak pernah ada"
+  ],
+  "ans": 2,
+  "e": "Continuous deployment yang otomatis sampai produksi."
+ },
+ {
+  "id": "D093",
+  "topik": "CI/CD",
+  "level": 1,
+  "q": "Pipeline-as-code berarti definisi build dan deploy ...",
+  "opts": [
+   "disimpan di repositori sebagai kode",
+   "hanya diatur lewat UI server CI",
+   "ditulis di kertas",
+   "disimpan di registry saja"
+  ],
+  "ans": 0,
+  "e": "Perubahan dapat direview, diversi, dan diaudit."
+ },
+ {
+  "id": "D094",
+  "topik": "CI/CD",
+  "level": 1,
+  "q": "Tag latest berbahaya untuk rilis karena ...",
+  "opts": [
+   "selalu berukuran besar",
+   "merupakan penunjuk yang dapat berubah isinya",
+   "tidak dapat di-push",
+   "hanya dikenali Docker lama"
+  ],
+  "ans": 1,
+  "e": "Gunakan digest untuk identitas kuat."
+ },
+ {
+  "id": "D095",
+  "topik": "CI/CD",
+  "level": 2,
+  "q": "Alur promosi yang benar adalah ...",
+  "opts": [
+   "rebuild di setiap environment",
+   "push langsung ke namespace rilis",
+   "pindai hanya setelah produksi",
+   "bangun satu kandidat, pindai, lalu promosikan digest yang sama tanpa rebuild"
+  ],
+  "ans": 3,
+  "e": "Rebuild dapat menghasilkan bit berbeda."
+ },
+ {
+  "id": "D096",
+  "topik": "CI/CD",
+  "level": 2,
+  "q": "Mengapa file pipeline harus dianggap kode kritis?",
+  "opts": [
+   "file pipeline tidak dapat dibaca manusia",
+   "file pipeline tidak memakai Git",
+   "yang dapat mengubahnya bisa mencoba mengambil secret atau mengganti tujuan deploy",
+   "file pipeline hanya berisi komentar"
+  ],
+  "ans": 2,
+  "e": "Karena itu perlu protected branch dan review."
+ },
+ {
+  "id": "D097",
+  "topik": "CI/CD",
+  "level": 2,
+  "q": "Memberi runner akses Docker socket meningkatkan risiko karena ...",
+  "opts": [
+   "runner menjadi lambat",
+   "socket menghapus cache",
+   "kompromi runner berarti kompromi host",
+   "image menjadi lebih besar"
+  ],
+  "ans": 2,
+  "e": "Blast radius membesar."
+ },
+ {
+  "id": "D098",
+  "topik": "CI/CD",
+  "level": 2,
+  "q": "Kredensial registry untuk pipeline kandidat sebaiknya ...",
+  "opts": [
+   "hanya dapat menulis namespace kandidat",
+   "dapat menulis semua namespace",
+   "hanya membaca",
+   "dibagikan ke semua developer"
+  ],
+  "ans": 0,
+  "e": "Identitas promosi punya hak terpisah untuk namespace rilis."
+ },
+ {
+  "id": "D099",
+  "topik": "CI/CD",
+  "level": 3,
+  "q": "Gate 'tidak boleh ada kerentanan sama sekali' sering tidak operasional karena ...",
+  "opts": [
+   "scanner tidak pernah menemukan apa pun",
+   "basis data kerentanan berubah dan tidak semua temuan punya perbaikan",
+   "image tidak punya paket",
+   "registry menolak scan"
+  ],
+  "ans": 1,
+  "e": "Gate berbasis risiko dengan exception lebih realistis."
+ },
+ {
+  "id": "D100",
+  "topik": "CI/CD",
+  "level": 3,
+  "q": "Rollback menjadi rumit bila deployment mencakup ...",
+  "opts": [
+   "perubahan warna tombol",
+   "perubahan README",
+   "penambahan komentar",
+   "migrasi basis data"
+  ],
+  "ans": 3,
+  "e": "Skema tidak selalu dapat dibalik; forward-fix sering lebih aman."
+ },
+ {
+  "id": "D101",
+  "topik": "Threat Modeling",
+  "level": 1,
+  "q": "Threat modeling adalah ...",
+  "opts": [
+   "ramalan yang menjamin semua serangan ditemukan",
+   "pemindaian port otomatis",
+   "penghapusan log lama",
+   "proses terstruktur memahami sistem dan membayangkan ancaman sebelum insiden"
+  ],
+  "ans": 3,
+  "e": "Ia model kerja yang diperbarui, bukan jaminan lengkap."
+ },
+ {
+  "id": "D102",
+  "topik": "Threat Modeling",
+  "level": 1,
+  "q": "Huruf S pada STRIDE berarti ...",
+  "opts": [
+   "Spoofing",
+   "Scanning",
+   "Secrecy",
+   "Sandboxing"
+  ],
+  "ans": 0,
+  "e": "Menyamar sebagai identitas lain."
+ },
+ {
+  "id": "D103",
+  "topik": "Threat Modeling",
+  "level": 1,
+  "q": "Elemen dasar data-flow diagram adalah ...",
+  "opts": [
+   "kelas, objek, method, dan atribut",
+   "entitas eksternal, proses, data store, dan data flow",
+   "branch, merge, commit, dan tag",
+   "image, layer, volume, dan network"
+  ],
+  "ans": 1,
+  "e": "Trust boundary digambar di atasnya."
+ },
+ {
+  "id": "D104",
+  "topik": "Threat Modeling",
+  "level": 2,
+  "q": "Trust boundary adalah ...",
+  "opts": [
+   "jenis firewall",
+   "nama container",
+   "garis tempat tingkat kepercayaan berubah",
+   "alamat IP pribadi"
+  ],
+  "ans": 2,
+  "e": "Tidak selalu sama dengan batas jaringan."
+ },
+ {
+  "id": "D105",
+  "topik": "Threat Modeling",
+  "level": 2,
+  "q": "Risiko ditentukan oleh kombinasi ...",
+  "opts": [
+   "jumlah baris kode dan jumlah developer",
+   "ukuran image dan jumlah layer",
+   "likelihood dan impact",
+   "versi OS dan versi Docker"
+  ],
+  "ans": 2,
+  "e": "Matriks kualitatif cukup bila kriterianya jelas."
+ },
+ {
+  "id": "D106",
+  "topik": "Threat Modeling",
+  "level": 2,
+  "q": "Requirement yang dapat diuji harus ...",
+  "opts": [
+   "menyatakan 'sistem harus aman'",
+   "memiliki subjek, kondisi, perilaku, dan bukti",
+   "hanya berisi tujuan umum",
+   "tidak memuat angka atau status"
+  ],
+  "ans": 1,
+  "e": "Contoh: tolak token tanpa role dosen dengan HTTP 403 dan catat ke log."
+ },
+ {
+  "id": "D107",
+  "topik": "Threat Modeling",
+  "level": 2,
+  "q": "Risiko yang tersisa setelah kontrol diterapkan disebut ...",
+  "opts": [
+   "inherent risk",
+   "secondary threat",
+   "zero risk",
+   "residual risk"
+  ],
+  "ans": 3,
+  "e": "Inherent risk adalah risiko sebelum kontrol."
+ },
+ {
+  "id": "D108",
+  "topik": "Threat Modeling",
+  "level": 3,
+  "q": "HTTP 403 saja belum membuktikan perubahan nilai ditolak dengan benar karena ...",
+  "opts": [
+   "efek samping seperti perubahan data juga harus diperiksa",
+   "403 selalu berarti sukses",
+   "403 tidak dikenal API",
+   "403 hanya untuk halaman statis"
+  ],
+  "ans": 0,
+  "e": "Penolakan harus tanpa perubahan state."
+ },
+ {
+  "id": "D109",
+  "topik": "Threat Modeling",
+  "level": 3,
+  "q": "Penerima risiko yang tepat pada organisasi adalah ...",
+  "opts": [
+   "developer seorang diri",
+   "scanner otomatis",
+   "pemilik bisnis yang berwenang",
+   "penyerang"
+  ],
+  "ans": 2,
+  "e": "Risiko tidak boleh ditanggung sendirian oleh pengembang."
+ },
+ {
+  "id": "D110",
+  "topik": "Threat Modeling",
+  "level": 3,
+  "q": "Perubahan yang harus memicu pembaruan threat model antara lain ...",
+  "opts": [
+   "penambahan endpoint publik atau perubahan trust boundary",
+   "perubahan komentar kode",
+   "perubahan nama variabel lokal",
+   "perubahan format tanggal di README"
+  ],
+  "ans": 0,
+  "e": "Threat model yang hidup diperbarui bersama sistem."
+ },
+ {
+  "id": "D111",
+  "topik": "Secure Coding",
+  "level": 1,
+  "q": "CWE adalah ...",
+  "opts": [
+   "daftar kerentanan produk tertentu",
+   "daftar standar klasifikasi kelemahan perangkat lunak",
+   "alat pemindai container",
+   "protokol enkripsi"
+  ],
+  "ans": 1,
+  "e": "Contoh CWE-89 SQL injection, CWE-79 XSS."
+ },
+ {
+  "id": "D112",
+  "topik": "Secure Coding",
+  "level": 1,
+  "q": "SAST menganalisis ...",
+  "opts": [
+   "aplikasi yang sedang berjalan",
+   "trafik jaringan produksi",
+   "log server",
+   "source code tanpa menjalankan aplikasi"
+  ],
+  "ans": 3,
+  "e": "DAST menguji aplikasi berjalan."
+ },
+ {
+  "id": "D113",
+  "topik": "Secure Coding",
+  "level": 1,
+  "q": "Pendekatan validasi input yang lebih dapat dipertanggungjawabkan adalah ...",
+  "opts": [
+   "allowlist",
+   "denylist",
+   "tanpa validasi",
+   "validasi di UI saja"
+  ],
+  "ans": 0,
+  "e": "Sistem mendefinisikan nilai yang diperbolehkan."
+ },
+ {
+  "id": "D114",
+  "topik": "Secure Coding",
+  "level": 2,
+  "q": "Finding berbeda dari vulnerability karena finding ...",
+  "opts": [
+   "selalu terbukti dieksploitasi",
+   "masih harus diverifikasi dan bisa false positive",
+   "tidak punya lokasi",
+   "hanya dari penguji manusia"
+  ],
+  "ans": 1,
+  "e": "Triage mengubah finding menjadi keputusan."
+ },
+ {
+  "id": "D115",
+  "topik": "Secure Coding",
+  "level": 2,
+  "q": "Pada taint analysis, operasi sensitif tempat data berakhir disebut ...",
+  "opts": [
+   "source",
+   "sanitizer",
+   "propagator",
+   "sink"
+  ],
+  "ans": 3,
+  "e": "Source adalah asal data tidak tepercaya."
+ },
+ {
+  "id": "D116",
+  "topik": "Secure Coding",
+  "level": 2,
+  "q": "Kontrol yang paling kuat terhadap SQL injection adalah ...",
+  "opts": [
+   "menghapus tanda kutip dari input",
+   "menyembunyikan pesan error saja",
+   "query terparameterisasi",
+   "memperpanjang password"
+  ],
+  "ans": 2,
+  "e": "Memisahkan kode dari data."
+ },
+ {
+  "id": "D117",
+  "topik": "Secure Coding",
+  "level": 2,
+  "q": "Mengapa validasi input bukan pengganti output encoding?",
+  "opts": [
+   "data yang sah tetap dapat berbahaya pada konteks tujuan seperti HTML",
+   "encoding tidak pernah diperlukan",
+   "validasi selalu mengenkripsi",
+   "HTML tidak butuh pengamanan"
+  ],
+  "ans": 0,
+  "e": "Encode sesuai konteks tujuan."
+ },
+ {
+  "id": "D118",
+  "topik": "Secure Coding",
+  "level": 3,
+  "q": "Setelah secret terlanjur di-commit, langkah yang paling penting adalah ...",
+  "opts": [
+   "menghapus commit terakhir saja",
+   "mencabut dan merotasi kredensial",
+   "mengganti nama repository",
+   "menunggu tidak ada yang melihat"
+  ],
+  "ans": 1,
+  "e": "Nilai tetap ada di riwayat, fork, dan cache."
+ },
+ {
+  "id": "D119",
+  "topik": "Secure Coding",
+  "level": 3,
+  "q": "Rule Semgrep yang baik memiliki contoh ...",
+  "opts": [
+   "hanya komentar",
+   "hanya satu kasus positif",
+   "ruleid yang harus terdeteksi dan ok yang tidak boleh terdeteksi",
+   "tanpa fixture uji"
+  ],
+  "ans": 2,
+  "e": "Contoh positif dan negatif menjaga kualitas rule."
+ },
+ {
+  "id": "D120",
+  "topik": "Secure Coding",
+  "level": 3,
+  "q": "Finding yang layak memblokir merge adalah ...",
+  "opts": [
+   "semua temuan severity apa pun",
+   "hanya temuan di berkas test",
+   "temuan yang sudah di-allowlist tanpa alasan",
+   "yang terkonfirmasi, terjangkau, dan berdampak tinggi"
+  ],
+  "ans": 3,
+  "e": "Sisanya dapat dijadwalkan dengan pemilik dan target."
+ },
+ {
+  "id": "D121",
+  "topik": "SCA dan SBOM",
+  "level": 1,
+  "q": "Perbedaan SCA dan SBOM adalah ...",
+  "opts": [
+   "SCA adalah format, SBOM adalah alat",
+   "SCA adalah aktivitas analisis, SBOM adalah artefak daftar komponen",
+   "keduanya sama persis",
+   "SBOM hanya untuk lisensi"
+  ],
+  "ans": 1,
+  "e": "SBOM bukan scanner."
+ },
+ {
+  "id": "D122",
+  "topik": "SCA dan SBOM",
+  "level": 1,
+  "q": "Dependensi transitif adalah ...",
+  "opts": [
+   "dependensi yang ditarik oleh dependensi lain",
+   "dependensi yang dihapus",
+   "dependensi hanya untuk dokumentasi",
+   "dependensi yang ditulis sendiri"
+  ],
+  "ans": 0,
+  "e": "Dependensi direct dinyatakan langsung oleh proyek."
+ },
+ {
+  "id": "D123",
+  "topik": "SCA dan SBOM",
+  "level": 1,
+  "q": "Dua format SBOM standar adalah ...",
+  "opts": [
+   "JSON dan YAML",
+   "OCI dan OIDC",
+   "CycloneDX dan SPDX",
+   "Rego dan Falco"
+  ],
+  "ans": 2,
+  "e": "Keduanya terbuka dengan model berbeda."
+ },
+ {
+  "id": "D124",
+  "topik": "SCA dan SBOM",
+  "level": 2,
+  "q": "Package URL (purl) berguna untuk ...",
+  "opts": [
+   "mengenkripsi paket",
+   "mengunduh image",
+   "mengganti lisensi",
+   "mengidentifikasi komponen tanpa ambigu antar-ecosystem"
+  ],
+  "ans": 3,
+  "e": "Contoh pkg:pypi/flask@3.0.0."
+ },
+ {
+  "id": "D125",
+  "topik": "SCA dan SBOM",
+  "level": 2,
+  "q": "Tag container tidak cukup mengikat SBOM karena ...",
+  "opts": [
+   "tag dapat berpindah isi, sedangkan digest tetap",
+   "tag selalu berubah ukuran",
+   "SBOM tidak dapat memuat tag",
+   "registry menolak tag"
+  ],
+  "ans": 0,
+  "e": "Ikat SBOM ke digest."
+ },
+ {
+  "id": "D126",
+  "topik": "SCA dan SBOM",
+  "level": 2,
+  "q": "Lisensi bernilai NOASSERTION atau unknown sebaiknya ...",
+  "opts": [
+   "otomatis dianggap aman",
+   "otomatis dilarang",
+   "diabaikan",
+   "masuk antrean peninjauan"
+  ],
+  "ans": 3,
+  "e": "Hasil otomatis bukan nasihat hukum."
+ },
+ {
+  "id": "D127",
+  "topik": "SCA dan SBOM",
+  "level": 2,
+  "q": "SBOM dari image dapat berbeda dari lockfile karena ...",
+  "opts": [
+   "lockfile selalu salah",
+   "image membawa paket OS dan hasil resolve yang lain",
+   "image tidak punya komponen",
+   "SBOM tidak dapat dibuat dari image"
+  ],
+  "ans": 1,
+  "e": "Karena itu cakupan target harus jelas."
+ },
+ {
+  "id": "D128",
+  "topik": "SCA dan SBOM",
+  "level": 3,
+  "q": "Status VEX not_affected hanya layak bila ...",
+  "opts": [
+   "scanner memberi severity rendah",
+   "developer merasa aman",
+   "ada evidence bahwa kerentanan tidak berdampak, mis. fungsi rentan tidak terjangkau",
+   "CVE sudah lama"
+  ],
+  "ans": 2,
+  "e": "VEX adalah keputusan setelah triage, bukan pengganti triage."
+ },
+ {
+  "id": "D129",
+  "topik": "SCA dan SBOM",
+  "level": 3,
+  "q": "Pasangan yang mengukur probabilitas eksploitasi dan keparahan teknis adalah ...",
+  "opts": [
+   "SPDX dan VEX",
+   "SLSA dan OIDC",
+   "RPO dan RTO",
+   "EPSS dan CVSS"
+  ],
+  "ans": 3,
+  "e": "KEV mendaftar yang sudah dieksploitasi aktif."
+ },
+ {
+  "id": "D130",
+  "topik": "SCA dan SBOM",
+  "level": 3,
+  "q": "SBOM yang sama dapat menghasilkan temuan baru besok karena ...",
+  "opts": [
+   "isi image berubah sendiri",
+   "SBOM kedaluwarsa otomatis menjadi invalid",
+   "database kerentanan diperbarui, bukan artefak yang berubah",
+   "scanner mengubah digest"
+  ],
+  "ans": 2,
+  "e": "Bedakan perubahan artefak dari perubahan intelijen."
+ },
+ {
+  "id": "D131",
+  "topik": "Secure Build",
+  "level": 1,
+  "q": "Digest image dihasilkan dari ...",
+  "opts": [
+   "nama repository",
+   "hash kriptografis isi konten",
+   "tanggal build",
+   "ukuran layer"
+  ],
+  "ans": 1,
+  "e": "Berubah satu byte, berubah pula digest."
+ },
+ {
+  "id": "D132",
+  "topik": "Secure Build",
+  "level": 1,
+  "q": "Alat Sigstore untuk menandatangani image adalah ...",
+  "opts": [
+   "Cosign",
+   "Trivy",
+   "Gitleaks",
+   "Falco"
+  ],
+  "ans": 0,
+  "e": "Mendukung key pair dan keyless."
+ },
+ {
+  "id": "D133",
+  "topik": "Secure Build",
+  "level": 1,
+  "q": "Multi-stage build membantu secure build karena ...",
+  "opts": [
+   "menghapus kebutuhan digest",
+   "mengenkripsi layer",
+   "alat build tidak ikut ke image akhir",
+   "memblokir network"
+  ],
+  "ans": 2,
+  "e": "Image runtime lebih kecil dan minim attack surface."
+ },
+ {
+  "id": "D134",
+  "topik": "Secure Build",
+  "level": 2,
+  "q": "Mengapa repository:tag tidak cukup sebagai jangkar signature dan SBOM?",
+  "opts": [
+   "tag tidak dapat ditulis",
+   "tag dapat berpindah isi",
+   "tag hanya untuk Windows",
+   "registry tidak mendukung tag"
+  ],
+  "ans": 1,
+  "e": "Gunakan digest."
+ },
+ {
+  "id": "D135",
+  "topik": "Secure Build",
+  "level": 2,
+  "q": "Provenance menjelaskan ...",
+  "opts": [
+   "subjek, bahan, builder, dan proses pembuatan artefak",
+   "daftar kerentanan terbaru",
+   "isi password",
+   "alamat IP produksi"
+  ],
+  "ans": 0,
+  "e": "Provenance tidak membuktikan isi bebas kerentanan."
+ },
+ {
+  "id": "D136",
+  "topik": "Secure Build",
+  "level": 2,
+  "q": "Secret mount BuildKit lebih baik daripada ARG karena ...",
+  "opts": [
+   "ARG terenkripsi otomatis",
+   "secret mount membuat build lebih cepat",
+   "ARG tidak dapat dipakai",
+   "secret tidak tertulis di layer image"
+  ],
+  "ans": 3,
+  "e": "Risiko tersisa tetap ada bila perintah build membocorkannya."
+ },
+ {
+  "id": "D137",
+  "topik": "Secure Build",
+  "level": 2,
+  "q": "Attestation Buildx dapat hilang ketika ...",
+  "opts": [
+   "image punya tag latest",
+   "registry privat dipakai",
+   "image dimuat ke image store lokal klasik",
+   "build memakai multi-stage"
+  ],
+  "ans": 2,
+  "e": "Attestation disimpan sebagai bagian manifest di registry."
+ },
+ {
+  "id": "D138",
+  "topik": "Secure Build",
+  "level": 3,
+  "q": "Signature valid belum membuktikan artefak aman karena ...",
+  "opts": [
+   "signature selalu palsu",
+   "ia hanya menyatakan persetujuan penanda tangan atas digest",
+   "signature menghapus CVE",
+   "signature mengganti SBOM"
+  ],
+  "ans": 1,
+  "e": "Identitas yang diizinkan dan isi tetap diperiksa."
+ },
+ {
+  "id": "D139",
+  "topik": "Secure Build",
+  "level": 3,
+  "q": "Perbedaan hermeticity dan reproducibility adalah ...",
+  "opts": [
+   "hermeticity menutup build dari input tak terdeklarasi, reproducibility menghasilkan keluaran identik",
+   "hermeticity adalah format SBOM",
+   "reproducibility berarti build lebih cepat",
+   "keduanya sama"
+  ],
+  "ans": 0,
+  "e": "Repeatability dan traceability adalah properti berbeda lagi."
+ },
+ {
+  "id": "D140",
+  "topik": "Secure Build",
+  "level": 3,
+  "q": "Negative test yang membuktikan gate verifikasi bekerja adalah ...",
+  "opts": [
+   "menjalankan build dua kali",
+   "mengganti nama image",
+   "menambah tag",
+   "memberi kunci atau digest yang salah dan memastikan verifikasi gagal"
+  ],
+  "ans": 3,
+  "e": "Gate yang tak pernah menolak tidak terbukti."
+ },
+ {
+  "id": "D141",
+  "topik": "DAST dan API",
+  "level": 1,
+  "q": "ZAP Baseline melakukan ...",
+  "opts": [
+   "serangan aktif penuh",
+   "eksekusi kode di server",
+   "spider terbatas dan passive scan",
+   "pemindaian port massal"
+  ],
+  "ans": 2,
+  "e": "Active scan hanya pada target yang diotorisasi."
+ },
+ {
+  "id": "D142",
+  "topik": "DAST dan API",
+  "level": 1,
+  "q": "Kepanjangan BOLA adalah ...",
+  "opts": [
+   "Broken Object Level Authorization",
+   "Binary Object Layer Access",
+   "Basic Origin Level Auth",
+   "Broken Output Log Analysis"
+  ],
+  "ans": 0,
+  "e": "Mengakses objek milik pengguna lain dengan mengganti ID."
+ },
+ {
+  "id": "D143",
+  "topik": "DAST dan API",
+  "level": 1,
+  "q": "Dokumen yang mendeskripsikan endpoint API secara machine-readable adalah ...",
+  "opts": [
+   "Dockerfile",
+   "OpenAPI",
+   "docker-compose.yml",
+   "SBOM"
+  ],
+  "ans": 1,
+  "e": "Dipakai ZAP API Scan dan Schemathesis."
+ },
+ {
+  "id": "D144",
+  "topik": "DAST dan API",
+  "level": 2,
+  "q": "Zero alert pada ZAP Baseline tidak membuktikan aplikasi aman karena ...",
+  "opts": [
+   "ZAP tidak dapat menemukan apa pun",
+   "aplikasi selalu aman",
+   "alert dihapus otomatis",
+   "cakupan scan terbatas dan scan pasif tidak menyerang"
+  ],
+  "ans": 3,
+  "e": "Cakupan endpoint, role, dan data menentukan hasil."
+ },
+ {
+  "id": "D145",
+  "topik": "DAST dan API",
+  "level": 2,
+  "q": "BFLA terjadi ketika ...",
+  "opts": [
+   "pengguna dapat memanggil fungsi di luar perannya",
+   "pengguna mengganti ID objek miliknya",
+   "TLS kedaluwarsa",
+   "log kebanjiran"
+  ],
+  "ans": 0,
+  "e": "BOLA tentang objek, BFLA tentang fungsi."
+ },
+ {
+  "id": "D146",
+  "topik": "DAST dan API",
+  "level": 2,
+  "q": "Test positif dan negatif harus dipasangkan karena ...",
+  "opts": [
+   "negatif membuat positif tidak perlu",
+   "positif tidak pernah lulus",
+   "keduanya identik",
+   "yang sah harus berhasil dan yang tak sah harus ditolak"
+  ],
+  "ans": 3,
+  "e": "Satu sisi saja dapat menutupi bug."
+ },
+ {
+  "id": "D147",
+  "topik": "DAST dan API",
+  "level": 2,
+  "q": "Seed pada property-based testing disimpan untuk ...",
+  "opts": [
+   "mengenkripsi hasil",
+   "mempercepat test",
+   "mereproduksi kegagalan",
+   "menghapus kasus lama"
+  ],
+  "ans": 2,
+  "e": "Seed saja belum cukup; versi schema dan lingkungan juga dicatat."
+ },
+ {
+  "id": "D148",
+  "topik": "DAST dan API",
+  "level": 3,
+  "q": "Login berhasil belum membuktikan otorisasi benar karena ...",
+  "opts": [
+   "login selalu mengaktifkan semua role",
+   "peran dan objek berbeda harus diuji terpisah",
+   "otorisasi tidak membutuhkan identitas",
+   "token tidak pernah kedaluwarsa"
+  ],
+  "ans": 1,
+  "e": "Autentikasi dan otorisasi adalah dua pertanyaan berbeda."
+ },
+ {
+  "id": "D149",
+  "topik": "DAST dan API",
+  "level": 3,
+  "q": "Test oracle yang baik memeriksa ...",
+  "opts": [
+   "hanya bahwa responsnya bukan 500",
+   "hanya waktu respons",
+   "status, body, header, identitas, dan efek samping",
+   "hanya ukuran respons"
+  ],
+  "ans": 2,
+  "e": "GET yang aman secara semantik masih dapat menulis log atau state."
+ },
+ {
+  "id": "D150",
+  "topik": "DAST dan API",
+  "level": 3,
+  "q": "Alert filter pada hasil scan dibenarkan bila ...",
+  "opts": [
+   "disertai evidence, pemilik, dan masa tinjau",
+   "scan terlalu berisik",
+   "developer tidak setuju",
+   "pipeline terlalu lambat"
+  ],
+  "ans": 0,
+  "e": "Tanpa itu filter menjadi cara menyembunyikan risiko."
+ },
+ {
+  "id": "D151",
+  "topik": "Policy dan Runtime",
+  "level": 1,
+  "q": "Policy-as-code berarti kebijakan ...",
+  "opts": [
+   "hanya ditulis di dokumen PDF",
+   "disimpan di kepala administrator",
+   "ditempel di dinding",
+   "dinyatakan sebagai kode yang dapat diversi, direview, dan diuji"
+  ],
+  "ans": 3,
+  "e": "OPA, Rego, dan Conftest adalah contohnya."
+ },
+ {
+  "id": "D152",
+  "topik": "Policy dan Runtime",
+  "level": 1,
+  "q": "Falco digunakan untuk ...",
+  "opts": [
+   "membangun image",
+   "mendeteksi perilaku runtime yang mencurigakan",
+   "menandatangani image",
+   "membuat SBOM"
+  ],
+  "ans": 1,
+  "e": "Ia mengevaluasi event system call terhadap rule."
+ },
+ {
+  "id": "D153",
+  "topik": "Policy dan Runtime",
+  "level": 1,
+  "q": "Alert adalah ...",
+  "opts": [
+   "selalu berarti insiden",
+   "hasil backup",
+   "event atau korelasi yang memenuhi rule deteksi",
+   "salinan image"
+  ],
+  "ans": 2,
+  "e": "Insiden membutuhkan analisis dan respons terkoordinasi."
+ },
+ {
+  "id": "D154",
+  "topik": "Policy dan Runtime",
+  "level": 2,
+  "q": "Intentional negative test pada policy gate bertujuan ...",
+  "opts": [
+   "mempercepat evaluasi",
+   "membuktikan gate benar-benar menolak pelanggaran",
+   "menghapus policy lama",
+   "menambah kontainer"
+  ],
+  "ans": 1,
+  "e": "Gate yang selalu hijau tidak terbukti bekerja."
+ },
+ {
+  "id": "D155",
+  "topik": "Policy dan Runtime",
+  "level": 2,
+  "q": "Langkah containment yang tepat pada container yang dicurigai adalah ...",
+  "opts": [
+   "langsung menghapus container",
+   "menjalankan docker exec berulang",
+   "mengabaikannya",
+   "memutus network sambil mempertahankan evidence"
+  ],
+  "ans": 3,
+  "e": "Menghapus container menghilangkan evidence volatil."
+ },
+ {
+  "id": "D156",
+  "topik": "Policy dan Runtime",
+  "level": 2,
+  "q": "Priority pada rule Falco ...",
+  "opts": [
+   "bukan kepastian bahwa serangan terjadi",
+   "menjamin serangan nyata",
+   "menentukan versi Docker",
+   "menggantikan triage"
+  ],
+  "ans": 0,
+  "e": "Alert harus divalidasi."
+ },
+ {
+  "id": "D157",
+  "topik": "Policy dan Runtime",
+  "level": 2,
+  "q": "Hardening dan deteksi runtime ...",
+  "opts": [
+   "saling menggantikan",
+   "saling melengkapi sebagai defense-in-depth",
+   "tidak berhubungan",
+   "hanya dipakai di development"
+  ],
+  "ans": 1,
+  "e": "Deteksi tidak membenarkan container yang longgar."
+ },
+ {
+  "id": "D158",
+  "topik": "Policy dan Runtime",
+  "level": 3,
+  "q": "Checksum evidence membuktikan ...",
+  "opts": [
+   "isi berkas benar dan sah",
+   "kejadian benar-benar terjadi",
+   "penyerang sudah tertangkap",
+   "berkas tidak berubah sejak checksum dihitung"
+  ],
+  "ans": 3,
+  "e": "Ia tidak membuktikan keaslian atau kebenaran isi."
+ },
+ {
+  "id": "D159",
+  "topik": "Policy dan Runtime",
+  "level": 3,
+  "q": "Pengecualian policy yang sehat dibedakan dari bypass permanen oleh ...",
+  "opts": [
+   "jumlah orang yang menyetujui",
+   "warna label",
+   "adanya pemilik, alasan, scope, dan tanggal kedaluwarsa",
+   "nama berkas"
+  ],
+  "ans": 2,
+  "e": "Exception tanpa kedaluwarsa menjadi celah tetap."
+ },
+ {
+  "id": "D160",
+  "topik": "Policy dan Runtime",
+  "level": 3,
+  "q": "Postmortem yang efektif menghasilkan ...",
+  "opts": [
+   "perubahan yang dapat diverifikasi, mis. regression control atau update policy",
+   "laporan yang menyalahkan individu",
+   "arsip tanpa tindak lanjut",
+   "hanya catatan waktu kejadian"
+  ],
+  "ans": 0,
+  "e": "Pembelajaran harus menutup loop DevSecOps."
+ },
+ {
+  "id": "D161",
+  "topik": "Studi Kasus",
+  "level": 1,
+  "q": "Komponen yang menjadi edge pada platform terpadu adalah ...",
+  "opts": [
+   "PostgreSQL",
+   "Prometheus",
+   "Gitea",
+   "Nginx reverse proxy"
+  ],
+  "ans": 3,
+  "e": "Ia meneruskan trafik ke aplikasi internal."
+ },
+ {
+  "id": "D162",
+  "topik": "Studi Kasus",
+  "level": 1,
+  "q": "Komponen yang menyimpan log pada platform terpadu adalah ...",
+  "opts": [
+   "Grafana saja",
+   "Keycloak",
+   "PostgreSQL lewat Fluent Bit",
+   "Trivy"
+  ],
+  "ans": 2,
+  "e": "Fluent Bit mengumpulkan dan mengirim record."
+ },
+ {
+  "id": "D163",
+  "topik": "Studi Kasus",
+  "level": 1,
+  "q": "Identity provider pada platform terpadu adalah ...",
+  "opts": [
+   "Keycloak",
+   "Drone",
+   "Falco",
+   "Conftest"
+  ],
+  "ans": 0,
+  "e": "Ia menerbitkan token OIDC."
+ },
+ {
+  "id": "D164",
+  "topik": "Studi Kasus",
+  "level": 2,
+  "q": "Keamanan platform terpadu muncul karena ...",
+  "opts": [
+   "setiap alat berstatus hijau sendiri-sendiri",
+   "requirement, artefak, deployment, uji, dan telemetri dapat dihubungkan",
+   "jumlah alat yang banyak",
+   "dokumentasi yang tebal"
+  ],
+  "ans": 1,
+  "e": "Daftar alat panjang tidak otomatis meningkatkan kematangan."
+ },
+ {
+  "id": "D165",
+  "topik": "Studi Kasus",
+  "level": 2,
+  "q": "Tiap security gate harus menyatakan ...",
+  "opts": [
+   "input, ambang, kondisi PASS/FAIL, pemilik, evidence, dan jalur exception",
+   "hanya nama alatnya",
+   "hanya durasi",
+   "hanya hasil akhir hijau"
+  ],
+  "ans": 0,
+  "e": "Gate adalah keputusan berbasis kriteria."
+ },
+ {
+  "id": "D166",
+  "topik": "Studi Kasus",
+  "level": 2,
+  "q": "Contoh kontrol detektif pada platform ini adalah ...",
+  "opts": [
+   "USER non-root",
+   "Falco, metrik dan alert, log terpusat",
+   "protected branch",
+   "cap-drop ALL"
+  ],
+  "ans": 1,
+  "e": "Kontrol preventif mencegah, detektif mendeteksi."
+ },
+ {
+  "id": "D167",
+  "topik": "Studi Kasus",
+  "level": 2,
+  "q": "Credential pipeline yang baik bersifat ...",
+  "opts": [
+   "berumur panjang dan berscope luas",
+   "dibagikan ke semua orang",
+   "disimpan di repository",
+   "berumur pendek dan berscope minimum"
+  ],
+  "ans": 3,
+  "e": "Blast radius lebih kecil dan mudah diaudit."
+ },
+ {
+  "id": "D168",
+  "topik": "Studi Kasus",
+  "level": 3,
+  "q": "Healthcheck yang lulus belum cukup menyatakan rilis aman karena ...",
+  "opts": [
+   "healthcheck selalu gagal",
+   "healthcheck menghapus log",
+   "ia hanya memeriksa kesiapan, bukan seluruh kontrol keamanan",
+   "healthcheck mengganti SBOM"
+  ],
+  "ans": 2,
+  "e": "Gate keamanan, bukti, dan telemetri tetap dibutuhkan."
+ },
+ {
+  "id": "D169",
+  "topik": "Studi Kasus",
+  "level": 3,
+  "q": "Cara membuktikan artefak yang diuji sama dengan yang dideploy adalah ...",
+  "opts": [
+   "nama image yang sama",
+   "tanggal build yang sama",
+   "digest yang sama di scan, signature, promosi, dan deploy",
+   "developer yang sama"
+  ],
+  "ans": 2,
+  "e": "Tag dapat berpindah; digest tidak."
+ },
+ {
+  "id": "D170",
+  "topik": "Studi Kasus",
+  "level": 3,
+  "q": "Hal yang wajib dinyatakan terbuka setelah semua gate lulus adalah ...",
+  "opts": [
+   "jumlah alat yang dipakai",
+   "nama tim",
+   "warna dashboard",
+   "residual risk"
+  ],
+  "ans": 3,
+  "e": "Gate lulus tidak berarti risiko nol."
  }
 ]
