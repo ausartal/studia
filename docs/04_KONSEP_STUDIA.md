@@ -8,7 +8,7 @@ Alamat: `https://studia.scripta.web.id`
 
 ## 2. Nama
 
-"Studia" berasal dari bahasa Latin untuk "upaya belajar", dan terdengar serumpun dengan Scripta dan Skemify. Pendek, mudah dieja, tidak terkait nama merek lain yang kami tahu. Tagline bergaya Skemify (kalimat pendek, ada manfaat nyata): **"Materi masuk, latihan jalan."** Cadangan: "Belajar sampai bisa, bukan sampai hafal."
+"Studia" berasal dari bahasa Latin untuk "upaya belajar", dan terdengar serumpun dengan Scripta dan Skemify. Pendek, mudah dieja, tidak terkait nama merek lain yang kami tahu. Tagline: **"Ringkas materinya, tajam ujinya."** Cadangan: "Belajar sampai bisa, bukan sampai hafal."
 
 ## 3. Pengguna dan tujuan
 
