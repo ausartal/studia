@@ -21,7 +21,7 @@ export function KasusList() {
       <ul className="grid gap-6 sm:grid-cols-2">
         {entry.kasus.map((k) => (
           <li key={k.id}>
-            <Link to={`/${subject.slug}/kasus/${k.id.toLowerCase()}`} className="card relative block h-full p-5 pt-7 no-underline hover:translate-x-px hover:translate-y-px">
+            <Link to={`/${subject.path}/kasus/${k.id.toLowerCase()}`} className="card relative block h-full p-5 pt-7 no-underline hover:translate-x-px hover:translate-y-px">
               <span className="step-no" aria-hidden="true">{k.id}</span>
               <h2 className="font-display text-[20px] font-bold leading-snug">{k.judul}</h2>
               <p className="mt-2 flex items-center gap-2"><span className="chip">{k.kategori}</span>{p.kasus[k.id] && <span className="chip !border-leaf !text-leaf">Selesai</span>}</p>
@@ -56,7 +56,7 @@ export function KasusPage() {
       </PageHeader>
       <div className="mb-5 flex flex-wrap items-center gap-2 no-print">
         {entry.kasus.map((k) => (
-          <Link key={k.id} to={`/${subject.slug}/kasus/${k.id.toLowerCase()}`} aria-current={k.id === meta.id ? "page" : undefined}
+          <Link key={k.id} to={`/${subject.path}/kasus/${k.id.toLowerCase()}`} aria-current={k.id === meta.id ? "page" : undefined}
             className={`chip no-underline ${k.id === meta.id ? "!bg-ink !text-white" : ""}`}>{k.id}{p.kasus[k.id] ? " ✓" : ""}</Link>
         ))}
         <button type="button" aria-pressed={done} className={`btn ml-auto ${done ? "btn-outline" : "btn-teal"}`} onClick={() => progress.toggleDone(subject.slug, "kasus", meta.id)}>

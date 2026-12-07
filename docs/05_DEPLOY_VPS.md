@@ -7,7 +7,7 @@ Ringkasan keadaan server, dari pemeriksaan sebelumnya.
 | Sistem | Arch Linux di rumah, diakses lewat Cloudflare Tunnel (`cloudflared`, hostname dikelola dari dashboard) |
 | SSH | `ssh arch-vps-public` (alias di `~/.ssh/config`, melewati Cloudflare Access). Hanya dari PC Windows pengguna |
 | Web | Caddy di `127.0.0.1:80`, `auto_https off`, satu blok `http://:80` dengan pencocok host (`vps`, `oracle`, `9router`, `belajar`) dan snippet `admin_auth` |
-| Akar situs statis | Di bawah `/srv/<nama>` (Caddy), dan `/data/sites/<nama>` untuk yang ditulis `admin` |
+| Akar situs statis | `/data/sites/<nama>`, ditulis oleh `admin` tanpa root. Studia: `/data/sites/studia` |
 | Hak akses | `admin` tidak punya sudo tanpa password. Yang butuh root dibuat sebagai skrip kecil yang dijalankan pengguna |
 
 ## 1. Build
@@ -26,19 +26,31 @@ Dari Git Bash di akar proyek (jalur `C:` perlu `--force-local`):
 ```bash
 tar --force-local -czf "$SCRATCH/studia.tar.gz" -C dist .
 scp "$SCRATCH/studia.tar.gz" arch-vps-public:/tmp/studia.tar.gz
-ssh arch-vps-public "mkdir -p /srv/studia && cd /srv/studia && tar -xzf /tmp/studia.tar.gz && rm /tmp/studia.tar.gz"
+ssh arch-vps-public "mkdir -p /data/sites/studia && cd /data/sites/studia && tar -xzf /tmp/studia.tar.gz && rm /tmp/studia.tar.gz"
 ```
 
-Jika `/srv/studia` tidak bisa ditulis `admin`, gunakan `/data/sites/studia` seperti situs statis lain dan sesuaikan `root` di Caddy. Cek dulu dengan `ssh arch-vps-public "ls -ld /srv /data/sites"`.
+Situs langsung berubah, tidak perlu restart. Berkas lama yang tidak ada di build baru tetap tinggal; nama aset berhash sehingga tidak bentrok.
 
-## 3. Caddy (butuh root, dijalankan pengguna)
+## 3. Alamat
 
-Tambahkan di dalam blok `http://:80`, sejajar dengan blok `belajar` yang sudah ada. Ganti `belajar` dengan `studia` atau tambahkan blok baru:
+| Alamat | Perilaku |
+|---|---|
+| `https://studia.scripta.web.id/` | Beranda |
+| `https://studia.scripta.web.id/cleancode` | Mata kuliah Clean Code |
+| `https://studia.scripta.web.id/SQA` | Mata kuliah SQA |
+| `/clean-code/...`, `/sqa/...`, `/Cleancode/...` | Dialihkan di sisi klien ke bentuk kanonis di atas |
+| `https://belajar.scripta.web.id/...` | 301 ke `https://studia.scripta.web.id/cleancode`. Fragmen lama (`#/materi/3`) tetap dibawa peramban lalu dipetakan aplikasi |
+
+Segmen URL kanonis diatur lewat `path` di `src/content/subjects.ts`. Folder `content/<slug>/` dan kunci progres tetap memakai `slug`.
+
+## 4. Caddy (butuh root, dijalankan pengguna)
+
+Satu skrip memasang blok `studia` dan mengganti blok `belajar` menjadi pengalihan. Skrip bersifat idempoten, membuat cadangan `Caddyfile.bak-studia`, memvalidasi sebelum reload, dan mengembalikan berkas bila validasi gagal. Isi blok:
 
 ```caddy
 @studia host studia.scripta.web.id
 handle @studia {
-    root * /srv/studia
+    root * /data/sites/studia
     encode zstd gzip
     header {
         X-Content-Type-Options nosniff
@@ -46,23 +58,19 @@ handle @studia {
     }
     @assets path /assets/*
     header @assets Cache-Control "public, max-age=31536000, immutable"
-    try_files {path} /index.html
+    @shell not path /assets/*
+    header @shell Cache-Control "no-cache"
+    try_files @shell {path} /index.html
     file_server
+}
+
+@belajar host belajar.scripta.web.id
+handle @belajar {
+    redir https://studia.scripta.web.id/cleancode 301
 }
 ```
 
-`try_files {path} /index.html` diperlukan karena Studia memakai rute path asli. Berkas di `/assets/*` bernama berhash dari Vite sehingga aman di-cache lama; `index.html` tidak boleh di-cache lama (jangan beri header cache di sana).
-
-Skrip root (unggah ke server, pengguna menjalankannya, lalu dihapus):
-
-```bash
-#!/bin/bash
-set -e
-cp /etc/caddy/Caddyfile /etc/caddy/Caddyfile.bak-studia
-# sisipkan blok studia di Caddyfile (edit manual atau dengan perintah yang disiapkan)
-caddy validate --config /etc/caddy/Caddyfile
-systemctl reload caddy
-```
+`try_files` hanya berlaku di luar `/assets/*`, jadi aset yang hilang menjawab 404 dan bukan halaman HTML. `index.html` tidak boleh di-cache lama. Jangan pasang `admin_auth` di blok ini karena situs publik.
 
 Jalankan dari PowerShell Windows:
 
@@ -70,11 +78,11 @@ Jalankan dari PowerShell Windows:
 ssh -t arch-vps-public "sudo bash /tmp/pasang-studia.sh"
 ```
 
-Bila snippet `admin_auth` dipakai di blok host lain, **jangan** dipasang di blok `studia` karena situs ini publik.
+Hapus skripnya sesudahnya.
 
-## 4. Cloudflare (hanya pengguna yang bisa)
+## 5. Cloudflare (hanya pengguna yang bisa)
 
-Di dashboard Zero Trust > Networks > Tunnels > tunnel yang dipakai > Public Hostname > Add:
+Zero Trust > Networks > Tunnels > tunnel yang dipakai > Public Hostname > Add:
 
 | Kolom | Isi |
 |---|---|
@@ -82,17 +90,16 @@ Di dashboard Zero Trust > Networks > Tunnels > tunnel yang dipakai > Public Host
 | Domain | `scripta.web.id` |
 | Service | `HTTP` dan `localhost:80` (sama seperti hostname lain di tunnel itu) |
 
-Ini otomatis membuat rekaman CNAME. Jangan pasang aplikasi Cloudflare Access di hostname ini bila ingin publik.
+Ini otomatis membuat rekaman CNAME. Jangan pasang aplikasi Cloudflare Access di hostname ini. Hostname `belajar` sudah ada di tunnel dan dibiarkan agar pengalihan tetap jalan.
 
-## 5. Verifikasi
+## 6. Verifikasi
 
 ```powershell
 curl.exe -sI https://studia.scripta.web.id/
-curl.exe -sI https://studia.scripta.web.id/clean-code/materi/bloaters
+curl.exe -sI https://studia.scripta.web.id/cleancode/materi/bloaters
+curl.exe -sI https://belajar.scripta.web.id/
 ```
 
-Harapan: `200` untuk keduanya (yang kedua membuktikan fallback SPA bekerja). Buka di browser dan pastikan pop-up SCRIPTA muncul sekali per sesi, lalu uji satu latihan dan muat ulang untuk memeriksa progres tersimpan.
+Harapan: `200`, `200` (fallback SPA bekerja), dan `301` dengan `location: https://studia.scripta.web.id/cleancode`. Sebelum DNS aktif, uji lewat `curl --resolve studia.scripta.web.id:443:<IP Cloudflare>`.
 
-## 6. Pembersihan
-
-Setelah Studia live: hapus `/srv/belajar`, `/home/admin/belajar-cleancode`, `/home/admin/pasang-belajar.sh`, dan blok `belajar` di Caddyfile. Hapus juga skrip `pasang-studia.sh` yang dipakai tadi. Jangan menaruh sandi, token, atau kunci di berkas yang diunggah.
+Catatan: progres belajar disimpan di localStorage per alamat situs. Progres lama di `belajar.scripta.web.id` tidak ikut pindah ke `studia.scripta.web.id`. Pakai Ekspor di halaman Progres sebelum pindah bila perlu.

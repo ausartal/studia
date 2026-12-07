@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { NavLink, Outlet, useParams } from "react-router";
+import { Navigate, NavLink, Outlet, useLocation, useParams } from "react-router";
 import { findSubject } from "../content/subjects.ts";
 import { catalogOf } from "../content/catalog.ts";
 import { useSubjectProgress } from "../progress/hooks.ts";
@@ -9,10 +9,16 @@ import { groupNav, navCount, navFor } from "./nav.ts";
 import type { SubjectContext } from "./context.ts";
 
 export function SubjectLayout() {
-  const { subject: slug = "" } = useParams();
-  const subject = findSubject(slug);
+  const { subject: segment = "" } = useParams();
+  const { pathname, search, hash } = useLocation();
+  const subject = findSubject(segment);
+  const slug = subject?.slug ?? "";
   const progress = useSubjectProgress(slug);
   if (!subject) return <NotFoundPage />;
+  // Alamat lama (/clean-code, /sqa) dan salah huruf (/Cleancode) dialihkan ke bentuk kanonis.
+  if (segment !== subject.path) {
+    return <Navigate to={{ pathname: pathname.replace(/^\/[^/]+/, `/${subject.path}`), search, hash }} replace />;
+  }
   if (subject.status === "soon") return <ComingSoonPage subject={subject} />;
 
   const entry = catalogOf(slug);
@@ -32,14 +38,14 @@ export function SubjectLayout() {
           <p className="font-display text-[19px] font-bold leading-tight">{subject.title}</p>
         </div>
         <div className="flex gap-1 overflow-x-auto p-2 lg:flex-col lg:overflow-visible">
-          <NavLink to={`/${slug}`} end className={linkCls}>Beranda</NavLink>
+          <NavLink to={`/${subject.path}`} end className={linkCls}>Beranda</NavLink>
           {groups.map((g) => (
             <div key={g.group} className="contents lg:mt-2 lg:block lg:border-t-2 lg:border-dashed lg:border-line lg:pt-2">
               <p className="hidden px-3 pb-1 pt-1 text-[12.5px] font-bold text-muted lg:block">{g.group}</p>
               {g.items.map((it) => {
                 const c = navCount(it.feature, progress, entry);
                 return (
-                  <NavLink key={it.to} to={`/${slug}/${it.to}`} className={linkCls}>
+                  <NavLink key={it.to} to={`/${subject.path}/${it.to}`} className={linkCls}>
                     <span>{it.label}</span>
                     {c && c.total > 0 && <span className="font-mono text-[11px] opacity-80">{c.done}/{c.total}</span>}
                   </NavLink>

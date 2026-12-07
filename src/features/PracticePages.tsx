@@ -150,7 +150,7 @@ export function DiagramExercisePage() {
               <ExerciseCard key={d.id} id={d.id} title={d.judul} revealLabel="Lihat jawaban"
                 meta={<span className="chip">{d.jenis}</span>}
                 actions={<>
-                  {subject.features.includes("alat-diagram") && <Link to={`/${subject.slug}/alat/diagram`} className="btn btn-outline">Coba di playground</Link>}
+                  {subject.features.includes("alat-diagram") && <Link to={`/${subject.path}/alat/diagram`} className="btn btn-outline">Coba di playground</Link>}
                   <DoneToggle slug={subject.slug} kind="diagram" id={d.id} done={Boolean(p.diagram[d.id])} />
                 </>}
                 answer={

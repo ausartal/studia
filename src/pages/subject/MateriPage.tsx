@@ -23,7 +23,7 @@ export default function MateriPage() {
   const prev = entry.materi[index - 1];
   const next = entry.materi[index + 1];
   const done = Boolean(p.materi[slug]);
-  const base = `/${subject.slug}`;
+  const base = `/${subject.path}`;
 
   return (
     <div className="grid gap-8 xl:grid-cols-[1fr_200px]">

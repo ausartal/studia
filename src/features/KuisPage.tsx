@@ -6,6 +6,7 @@ import { Meter } from "../components/Meter.tsx";
 import { PageHeader } from "../components/PageHeader.tsx";
 import { useContent } from "../content/loaders.ts";
 import type { Kamus } from "../content/schema.ts";
+import { subjectUrl } from "../content/subjects.ts";
 import { progress } from "../progress/hooks.ts";
 import { useSubject } from "../subject/context.ts";
 import { buildQuiz, quizVerdict, type QuizItem } from "./quiz.ts";
@@ -43,7 +44,7 @@ function Quiz({ slug, kamus }: { slug: string; kamus: Kamus[] }) {
         )}
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <button type="button" className="btn btn-primary" onClick={again}>Main lagi</button>
-          <Link className="btn btn-outline" to={`/${slug}/kamus`}>Buka kamus</Link>
+          <Link className="btn btn-outline" to={`${subjectUrl(slug)}/kamus`}>Buka kamus</Link>
         </div>
       </div>
     );

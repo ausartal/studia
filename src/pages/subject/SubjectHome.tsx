@@ -43,7 +43,7 @@ export default function SubjectHome() {
   const { subject, entry } = useSubject();
   const p = useSubjectProgress(subject.slug);
   const pgState = useContent(subject.slug, "pg");
-  const base = `/${subject.slug}`;
+  const base = `/${subject.path}`;
   const has = (f: string) => subject.features.includes(f as never);
   const tally = subjectTally(p, entry);
   const pgTotal = entry.stats.soalPerJenis.pg;

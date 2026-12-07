@@ -25,7 +25,22 @@ describe("landing", () => {
   });
 
   it("rute fitur yang tidak terdaftar menampilkan 404", async () => {
-    renderApp("/sqa/latihan/coding");
+    renderApp("/SQA/latihan/coding");
     expect(await screen.findByRole("heading", { level: 1, name: /tidak ada/ })).toBeInTheDocument();
+  });
+
+  it("memakai alamat /cleancode dan /SQA", async () => {
+    renderApp("/cleancode/materi");
+    expect(await screen.findByRole("link", { name: "Beranda" })).toHaveAttribute("href", "/cleancode");
+  });
+
+  it("mengalihkan alamat lama dan salah huruf ke bentuk kanonis", async () => {
+    renderApp("/clean-code/materi");
+    expect(await screen.findByRole("link", { name: "Beranda" })).toHaveAttribute("href", "/cleancode");
+  });
+
+  it("mengalihkan /sqa ke /SQA", async () => {
+    renderApp("/sqa/latihan/pg");
+    expect(await screen.findByRole("link", { name: "Beranda" })).toHaveAttribute("href", "/SQA");
   });
 });

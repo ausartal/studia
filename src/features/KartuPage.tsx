@@ -4,6 +4,7 @@ import { Async } from "../components/Async.tsx";
 import { PageHeader } from "../components/PageHeader.tsx";
 import { useContent } from "../content/loaders.ts";
 import type { Isian, Kamus } from "../content/schema.ts";
+import { subjectUrl } from "../content/subjects.ts";
 import { progress, useSubjectProgress } from "../progress/hooks.ts";
 import { useSubject } from "../subject/context.ts";
 import { buildCards, filterDeck, orderDeck, KAMUS_TOPIC } from "./cards.ts";
@@ -73,7 +74,7 @@ function Deck({ slug, isian, kamus }: { slug: string; isian: Isian[]; kamus: Kam
           <p className="text-[12.5px] text-muted"><kbd>Spasi</kbd> balik kartu · <kbd>→</kbd> hafal · <kbd>←</kbd> belum</p>
         </>
       ) : <p className="note">Tidak ada kartu di filter ini. Semua sudah hafal, atau pilih topik lain.</p>}
-      <p className="text-[13px] text-muted">Kartu {KAMUS_TOPIC.toLowerCase()} berasal dari <Link className="font-bold text-teal-deep underline" to={`/${slug}/kamus`}>kamus</Link>; sisanya dari soal isian.</p>
+      <p className="text-[13px] text-muted">Kartu {KAMUS_TOPIC.toLowerCase()} berasal dari <Link className="font-bold text-teal-deep underline" to={`${subjectUrl(slug)}/kamus`}>kamus</Link>; sisanya dari soal isian.</p>
     </div>
   );
 }

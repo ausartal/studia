@@ -74,7 +74,7 @@ export function Hero({ starter }: { starter: Subject | undefined }) {
         <div className="mt-7 flex flex-wrap gap-3">
           <a href="#perpustakaan" className="btn btn-primary px-5 py-3 text-[15px]">Lihat perpustakaan</a>
           {starter && (
-            <Link to={`/${starter.slug}`} className="btn btn-outline px-5 py-3 text-[15px]">
+            <Link to={`/${starter.path}`} className="btn btn-outline px-5 py-3 text-[15px]">
               Mulai {starter.title}
             </Link>
           )}

@@ -1,9 +1,9 @@
-import { LEGACY_SUBJECT } from "../content/legacy.ts";
+import { LEGACY_PATH } from "../content/legacy.ts";
 
 const LATIHAN = new Set(["pg", "isian", "coding", "refactor", "diagram"]);
 
 /** Petakan hash situs lama (#/materi/3 dan seterusnya) ke path baru. null bila tidak dikenal. */
-export function mapLegacyHash(hash: string, materiSlugs: readonly string[], subject = LEGACY_SUBJECT): string | null {
+export function mapLegacyHash(hash: string, materiSlugs: readonly string[], subject = LEGACY_PATH): string | null {
   if (!hash.startsWith("#/")) return null;
   const path = hash.replace(/^#\//, "").replace(/\/+$/, "");
   const base = `/${subject}`;

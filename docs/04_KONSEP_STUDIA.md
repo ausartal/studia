@@ -97,6 +97,6 @@ Alternatif bila Visual Studio dipakai dengan toolchain .NET: Blazor WebAssembly 
 |---|---|
 | Isi SQA | **Belum ada.** Diasumsikan Software Quality Assurance. Perlu materi dari kamu (lihat `content/sqa/README.md`). Sampai ada, kartu tampil "Segera hadir" |
 | Maskot dan logo Studia | Belum ada. Sementara pakai `reference/skemify/assets/scripta*.png` sebagai penanda posisi, lalu gambar maskot kertas-berwajah dengan pensil. Buat sebagai SVG |
-| Domain belajar.scripta.web.id | Tidak pernah aktif, abaikan. Salinan di VPS (`/srv/belajar`) boleh dihapus setelah Studia live |
+| Domain belajar.scripta.web.id | Dialihkan 301 ke studia.scripta.web.id/cleancode. Hostname tunnelnya dipertahankan agar pengalihan jalan. Alamat Studia: /cleancode dan /SQA |
 | Ukuran konten | `bank.json` sekitar 385 KB termasuk kode. Pecah dan muat per jenis latihan |
 | Hak cipta materi | Materi disusun dari slide dosen. Studia dipakai belajar pribadi dan teman; jangan menyalin slide mentah ke situs publik |

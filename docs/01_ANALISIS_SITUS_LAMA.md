@@ -9,7 +9,7 @@ Dokumen ini mencatat apa yang sudah ada, bagaimana jalannya, dan apa yang layak 
 | Lokasi lokal | `Clean Code\Belajar\site\` (HTML, CSS, JS biasa, tanpa framework) |
 | Cara jalan | Buka `index.html` langsung (file://), atau lewat server statis |
 | Salinan di VPS | `/home/admin/belajar-cleancode` dan `/srv/belajar` (versi lama, belum ada folder `fonts/`) |
-| Domain | `belajar.scripta.web.id` **belum pernah aktif** (DNS tidak ada). Jadi tidak ada URL lama yang perlu dialihkan |
+| Domain | `belajar.scripta.web.id` aktif dan dilayani Caddy dari `/data/sites/belajar/site`. Sejak Studia live, alamat ini dialihkan 301 ke `studia.scripta.web.id/cleancode` (lihat `05_DEPLOY_VPS.md`) |
 | Penyimpanan progres | `localStorage`, kunci `cc_belajar_v1` |
 | Dependensi | `marked` 16 dan `mermaid` 12 disalin lokal ke `site/vendor/` |
 
