@@ -1,0 +1,2802 @@
+[
+ {
+  "id": "S001",
+  "topik": "Automation",
+  "level": 1,
+  "q": "Pengujian yang seluruh langkahnya dijalankan langsung oleh tester tanpa otomatisasi disebut ...",
+  "opts": [
+   "automated testing",
+   "regression testing",
+   "beta testing",
+   "manual testing"
+  ],
+  "ans": 3,
+  "e": "Manual testing dijalankan oleh usaha tester sendiri. Pada automated testing, langkah dijalankan tools/script."
+ },
+ {
+  "id": "S002",
+  "topik": "Automation",
+  "level": 1,
+  "q": "Di antara pilihan berikut, yang merupakan contoh tools untuk automated testing aplikasi web adalah ...",
+  "opts": [
+   "Microsoft Excel",
+   "Adobe Photoshop",
+   "Trello",
+   "Selenium"
+  ],
+  "ans": 3,
+  "e": "Selenium dipakai untuk membuat script yang membuka halaman, mengisi form, dan memeriksa hasil secara otomatis."
+ },
+ {
+  "id": "S003",
+  "topik": "Automation",
+  "level": 1,
+  "q": "Kelebihan utama automated testing dibanding manual testing adalah ...",
+  "opts": [
+   "tidak memerlukan kemampuan teknis apa pun",
+   "tidak pernah membutuhkan pemeliharaan sama sekali",
+   "menghemat waktu untuk pengujian yang berulang",
+   "selalu lebih murah pada pengujian yang hanya sekali"
+  ],
+  "ans": 2,
+  "e": "Automated unggul pada pengujian berulang. Ia tetap butuh kemampuan teknis dan pemeliharaan script."
+ },
+ {
+  "id": "S004",
+  "topik": "Automation",
+  "level": 1,
+  "q": "Kekurangan manual testing ketika jumlah test case sangat banyak adalah ...",
+  "opts": [
+   "tidak bisa menilai tampilan aplikasi karena tester tidak melihat layar",
+   "memakan waktu dan melelahkan bila diulang-ulang",
+   "tidak bisa dipakai untuk exploratory testing",
+   "membutuhkan script yang rumit untuk dibuat dan dipelihara oleh tester"
+  ],
+  "ans": 1,
+  "e": "Manual bergantung pada tenaga tester, sehingga pengujian berulang lambat dan rawan human error."
+ },
+ {
+  "id": "S005",
+  "topik": "Automation",
+  "level": 1,
+  "q": "Hal yang wajib disiapkan sebelum automated testing dapat dijalankan adalah ...",
+  "opts": [
+   "automation script",
+   "laporan akhir proyek",
+   "kuesioner kepuasan pengguna",
+   "daftar nama calon pengguna"
+  ],
+  "ans": 0,
+  "e": "Tester membuat automation script, lalu tools menjalankannya."
+ },
+ {
+  "id": "S006",
+  "topik": "Automation",
+  "level": 1,
+  "q": "Jenis pengujian yang paling cocok untuk exploratory testing adalah ...",
+  "opts": [
+   "pengujian tanpa tester sama sekali",
+   "automated testing",
+   "pengujian yang hanya dijalankan malam hari oleh server",
+   "manual testing"
+  ],
+  "ans": 3,
+  "e": "Exploratory testing mengandalkan kejelian tester menjelajah aplikasi, jadi cocok dilakukan secara manual."
+ },
+ {
+  "id": "S007",
+  "topik": "Automation",
+  "level": 1,
+  "q": "Dimensi Automation dalam model pengujian membahas ...",
+  "opts": [
+   "pengujian apa yang dilakukan setelah ada perubahan",
+   "seberapa banyak tester mengetahui kode dan arsitektur internal software",
+   "bagaimana proses pengujian dijalankan: manual atau dengan bantuan tools",
+   "siapa yang melakukan pengujian: tim internal developer atau perwakilan user"
+  ],
+  "ans": 2,
+  "e": "Tiga pernyataan lain adalah dimensi Testers, Code Transparency, dan Change-Related."
+ },
+ {
+  "id": "S008",
+  "topik": "Automation",
+  "level": 1,
+  "q": "Menurut kunci mengingat, \"manusia yang menjalankan langkah pengujian\" menggambarkan ...",
+  "opts": [
+   "automated testing",
+   "regression testing",
+   "alpha testing",
+   "manual testing"
+  ],
+  "ans": 3,
+  "e": "Manual = manusia menjalankan langkah. Automation = tools menjalankan langkah."
+ },
+ {
+  "id": "S009",
+  "topik": "Automation",
+  "level": 1,
+  "q": "Risiko kesalahan akibat kelelahan atau ketidaktelitian tester paling melekat pada ...",
+  "opts": [
+   "pengujian yang tidak memiliki test case",
+   "automated testing yang script-nya sudah benar",
+   "manual testing",
+   "seluruh jenis pengujian secara sama rata"
+  ],
+  "ans": 2,
+  "e": "Human error adalah kekurangan manual testing, terutama pada pengujian berulang."
+ },
+ {
+  "id": "S010",
+  "topik": "Automation",
+  "level": 1,
+  "q": "Pengujian berulang setelah setiap perubahan paling diuntungkan oleh ...",
+  "opts": [
+   "pengujian yang dilakukan sekali saja",
+   "penilaian tampilan secara subjektif",
+   "exploratory testing manual",
+   "automated testing"
+  ],
+  "ans": 3,
+  "e": "Script otomatis dapat dijalankan berulang dengan konsisten, sehingga cocok untuk regression."
+ },
+ {
+  "id": "S011",
+  "topik": "Automation",
+  "level": 1,
+  "q": "Setelah tools selesai menjalankan automation script, hasil pengujiannya ...",
+  "opts": [
+   "dianggap pasti benar tanpa pemeriksaan",
+   "tetap diperiksa oleh tester",
+   "hanya perlu dibaca oleh pengguna akhir",
+   "langsung dihapus agar tidak membingungkan"
+  ],
+  "ans": 1,
+  "e": "Tester tetap memeriksa hasil. Script yang gagal bisa berarti defect, bisa juga script yang sudah usang."
+ },
+ {
+  "id": "S012",
+  "topik": "Automation",
+  "level": 1,
+  "q": "Kekurangan automated testing yang sesuai dengan catatan kuliah adalah ...",
+  "opts": [
+   "hasilnya berbeda setiap kali dijalankan pada data yang sama",
+   "tidak dapat menjalankan banyak test case sekaligus",
+   "butuh waktu untuk membuat dan memelihara script",
+   "tidak bisa dipakai untuk regression testing"
+  ],
+  "ans": 2,
+  "e": "Pembuatan dan pemeliharaan script memakan waktu. Perubahan UI dapat membuat script perlu diperbarui."
+ },
+ {
+  "id": "S013",
+  "topik": "Code Transparency",
+  "level": 1,
+  "q": "White box testing adalah pengujian yang dilakukan dengan ...",
+  "opts": [
+   "tidak mengetahui kode sama sekali",
+   "hanya mengetahui sebagian kecil arsitektur",
+   "melibatkan perwakilan pengguna",
+   "mengetahui struktur internal dan source code"
+  ],
+  "ans": 3,
+  "e": "White box (glass box) berarti tester dapat melihat bagaimana program bekerja dari dalam."
+ },
+ {
+  "id": "S014",
+  "topik": "Code Transparency",
+  "level": 1,
+  "q": "Black box testing adalah pengujian yang dilakukan ...",
+  "opts": [
+   "tanpa mengetahui struktur kode maupun arsitektur internal",
+   "hanya oleh tim internal developer di lingkungan pengembangan",
+   "hanya menggunakan tools otomatis tanpa keterlibatan tester",
+   "dengan membuka seluruh source code dan dokumen arsitektur"
+  ],
+  "ans": 0,
+  "e": "Black box berfokus pada input dan output, tanpa melihat bagian dalam sistem."
+ },
+ {
+  "id": "S015",
+  "topik": "Code Transparency",
+  "level": 1,
+  "q": "Pengujian yang dilakukan dengan mengetahui sebagian struktur internal atau arsitektur software disebut ...",
+  "opts": [
+   "confirmation testing",
+   "white box testing",
+   "grey box testing",
+   "black box testing"
+  ],
+  "ans": 2,
+  "e": "Grey box berada di antara white dan black: tester tahu sebagian, tidak seluruhnya."
+ },
+ {
+  "id": "S016",
+  "topik": "Code Transparency",
+  "level": 1,
+  "q": "Nama lain dari white box testing adalah ...",
+  "opts": [
+   "glass box testing",
+   "closed box testing",
+   "smoke testing",
+   "monkey testing"
+  ],
+  "ans": 0,
+  "e": "White box juga disebut glass box karena isinya \"tembus pandang\" bagi tester."
+ },
+ {
+  "id": "S017",
+  "topik": "Code Transparency",
+  "level": 1,
+  "q": "Black box testing berfokus pada ...",
+  "opts": [
+   "siapa yang menulis kode program dan kapan kode itu ditulis",
+   "struktur kode dan percabangan program",
+   "input yang diberikan dan output yang dihasilkan",
+   "cara data tersimpan di database dan diproses oleh server"
+  ],
+  "ans": 2,
+  "e": "Tester black box membandingkan output dengan yang diharapkan, tanpa melihat isi kode."
+ },
+ {
+  "id": "S018",
+  "topik": "Code Transparency",
+  "level": 1,
+  "q": "Seorang tester membaca kode lalu memastikan bagian if dan bagian else sama-sama diuji. Pengujian ini termasuk ...",
+  "opts": [
+   "manual testing saja tanpa kategori lain",
+   "beta testing",
+   "white box testing",
+   "black box testing"
+  ],
+  "ans": 2,
+  "e": "Memeriksa percabangan dan alur eksekusi kode adalah ciri white box."
+ },
+ {
+  "id": "S019",
+  "topik": "Code Transparency",
+  "level": 1,
+  "q": "Tester menguji halaman login hanya dengan mengetik data di form dan melihat hasilnya, tanpa tahu cara aplikasi dibuat. Ini adalah ...",
+  "opts": [
+   "black box testing",
+   "alpha testing saja",
+   "grey box testing",
+   "white box testing"
+  ],
+  "ans": 0,
+  "e": "Tidak ada pengetahuan tentang struktur internal, hanya input dan output, jadi black box."
+ },
+ {
+  "id": "S020",
+  "topik": "Code Transparency",
+  "level": 1,
+  "q": "Tester tahu bahwa sistem login memeriksa data lewat database, tetapi tidak tahu seluruh kode proses login. Ini adalah contoh ...",
+  "opts": [
+   "grey box testing",
+   "regression testing",
+   "black box testing",
+   "white box testing"
+  ],
+  "ans": 0,
+  "e": "Mengetahui sebagian arsitektur internal tanpa mengetahui seluruh kode adalah ciri grey box."
+ },
+ {
+  "id": "S021",
+  "topik": "Code Transparency",
+  "level": 1,
+  "q": "Dimensi Code Transparency membahas pengujian berdasarkan ...",
+  "opts": [
+   "apakah pengujian dilakukan sebelum atau sesudah rilis",
+   "siapa yang menjalankan pengujian",
+   "seberapa banyak tester mengetahui struktur internal kode",
+   "jenis tools yang dipakai untuk menjalankan test"
+  ],
+  "ans": 2,
+  "e": "Code Transparency mengukur informasi internal yang dimiliki tester."
+ },
+ {
+  "id": "S022",
+  "topik": "Code Transparency",
+  "level": 1,
+  "q": "Pada black box testing, hasil pengujian dibandingkan dengan ...",
+  "opts": [
+   "requirement atau hasil yang diharapkan",
+   "kecepatan komputer yang digunakan",
+   "baris kode yang dijalankan",
+   "jumlah tester yang terlibat"
+  ],
+  "ans": 0,
+  "e": "Tester menilai kesesuaian output dengan requirement."
+ },
+ {
+  "id": "S023",
+  "topik": "Code Transparency",
+  "level": 1,
+  "q": "Hal berikut yang BUKAN fokus pengujian white box adalah ...",
+  "opts": [
+   "pendapat pengguna tentang kenyamanan warna aplikasi",
+   "alur eksekusi program di dalam kode",
+   "logika program yang ditulis developer",
+   "kondisi dan percabangan"
+  ],
+  "ans": 0,
+  "e": "White box berfokus pada struktur kode, logika, alur eksekusi, serta kondisi dan percabangan."
+ },
+ {
+  "id": "S024",
+  "topik": "Code Transparency",
+  "level": 1,
+  "q": "Kunci mengingat yang benar untuk grey box adalah ...",
+  "opts": [
+   "tidak tahu apa pun",
+   "tahu sebagian",
+   "tahu seluruh isi kode",
+   "tahu hanya nama tester"
+  ],
+  "ans": 1,
+  "e": "White = tahu isi kode, Grey = tahu sebagian, Black = tidak tahu isi kode."
+ },
+ {
+  "id": "S025",
+  "topik": "Change-Related",
+  "level": 1,
+  "q": "Dimensi Change-Related membahas pengujian yang dilakukan ...",
+  "opts": [
+   "hanya saat software dirilis ke publik",
+   "hanya oleh pihak yang mewakili pengguna",
+   "sebelum kode pertama ditulis",
+   "setelah terdapat perubahan pada software"
+  ],
+  "ans": 3,
+  "e": "Change-Related berkaitan dengan perubahan: fitur baru, perbaikan bug, atau modifikasi fitur."
+ },
+ {
+  "id": "S026",
+  "topik": "Change-Related",
+  "level": 1,
+  "q": "Nama lain dari confirmation testing adalah ...",
+  "opts": [
+   "re-testing",
+   "black box testing",
+   "alpha testing",
+   "manual testing"
+  ],
+  "ans": 0,
+  "e": "Confirmation testing juga disebut re-testing karena test case yang dulu gagal dijalankan ulang."
+ },
+ {
+  "id": "S027",
+  "topik": "Change-Related",
+  "level": 1,
+  "q": "Tujuan regression testing adalah memastikan bahwa perubahan ...",
+  "opts": [
+   "tidak menyebabkan defect pada bagian atau modul lain",
+   "selalu menambah jumlah fitur aplikasi setelah tiap perbaikan dilakukan",
+   "mengubah semua test case menjadi otomatis setelah tiap perubahan",
+   "hanya diterima oleh tim internal developer"
+  ],
+  "ans": 0,
+  "e": "Regression menjaga agar fitur yang sebelumnya berjalan tetap berjalan setelah ada perubahan."
+ },
+ {
+  "id": "S028",
+  "topik": "Change-Related",
+  "level": 1,
+  "q": "Developer memperbaiki bug login. Tester menjalankan kembali test login dengan password yang benar. Pengujian ini adalah ...",
+  "opts": [
+   "confirmation testing",
+   "white box testing",
+   "alpha testing",
+   "regression testing"
+  ],
+  "ans": 0,
+  "e": "Menguji ulang bagian yang diperbaiki untuk memastikan defect hilang adalah confirmation."
+ },
+ {
+  "id": "S029",
+  "topik": "Change-Related",
+  "level": 1,
+  "q": "Setelah fitur login diperbaiki, tester memeriksa apakah register, dashboard, dan logout tetap normal. Ini adalah ...",
+  "opts": [
+   "confirmation testing",
+   "beta testing",
+   "regression testing",
+   "grey box testing"
+  ],
+  "ans": 2,
+  "e": "Memeriksa bagian lain yang mungkin terdampak perubahan adalah regression."
+ },
+ {
+  "id": "S030",
+  "topik": "Change-Related",
+  "level": 1,
+  "q": "Confirmation testing berfokus pada ...",
+  "opts": [
+   "seluruh bagian lain yang tidak berubah",
+   "tampilan antarmuka pengguna secara umum",
+   "kinerja server saat dipakai ribuan pengguna",
+   "bagian yang diperbaiki atau ditambahkan"
+  ],
+  "ans": 3,
+  "e": "Confirmation menjawab pertanyaan: apakah perubahannya berhasil?"
+ },
+ {
+  "id": "S031",
+  "topik": "Change-Related",
+  "level": 1,
+  "q": "Kunci mengingat yang benar untuk regression testing adalah ...",
+  "opts": [
+   "memastikan pengguna menyukai aplikasi",
+   "memastikan perubahan tidak merusak bagian lain",
+   "memastikan tester tahu semua kode",
+   "memastikan perubahan sudah benar"
+  ],
+  "ans": 1,
+  "e": "Confirmation = perubahan sudah benar. Regression = perubahan tidak merusak bagian lain."
+ },
+ {
+  "id": "S032",
+  "topik": "Change-Related",
+  "level": 1,
+  "q": "Jika perubahan berupa perbaikan defect, pertanyaan yang dijawab confirmation testing adalah ...",
+  "opts": [
+   "apakah defect lain muncul di modul tetangga",
+   "apakah pengguna puas dengan perbaikannya",
+   "apakah script otomatis perlu ditulis ulang",
+   "apakah defect tersebut sudah benar-benar hilang"
+  ],
+  "ans": 3,
+  "e": "Menjawab \"apakah sudah hilang\" adalah tugas confirmation. Defect lain di modul tetangga adalah urusan regression."
+ },
+ {
+  "id": "S033",
+  "topik": "Change-Related",
+  "level": 1,
+  "q": "Jika perubahan berupa penambahan fitur baru, confirmation testing memeriksa ...",
+  "opts": [
+   "apakah kode fitur tersebut sudah diberi komentar",
+   "apakah fitur baru tersebut dapat berjalan sesuai harapan",
+   "apakah tim internal merasa puas dengan fitur itu",
+   "apakah semua fitur lama akan dihapus setelah fitur baru dirilis"
+  ],
+  "ans": 1,
+  "e": "Untuk fitur baru, confirmation memastikan fitur itu berjalan."
+ },
+ {
+  "id": "S034",
+  "topik": "Change-Related",
+  "level": 1,
+  "q": "Alasan regression testing perlu dilakukan adalah ...",
+  "opts": [
+   "fitur yang sudah berjalan pasti rusak setelah setiap perubahan",
+   "perubahan pada satu bagian sistem dapat memengaruhi bagian lainnya",
+   "developer pasti selalu membuat kesalahan saat memperbaiki bug",
+   "confirmation testing tidak pernah berhasil"
+  ],
+  "ans": 1,
+  "e": "Perubahan bisa merembet lewat kode, data, atau alur yang dipakai bersama."
+ },
+ {
+  "id": "S035",
+  "topik": "Change-Related",
+  "level": 1,
+  "q": "Test case yang dipakai pada re-testing umumnya adalah test case yang ...",
+  "opts": [
+   "sebelumnya gagal karena defect tersebut",
+   "dijalankan oleh pengguna akhir",
+   "belum pernah dirancang oleh siapa pun",
+   "hanya berisi tampilan halaman utama"
+  ],
+  "ans": 0,
+  "e": "Re-testing menjalankan kembali pengujian yang menemukan defect untuk melihat apakah sekarang lulus."
+ },
+ {
+  "id": "S036",
+  "topik": "Change-Related",
+  "level": 1,
+  "q": "Fokus regression testing adalah ...",
+  "opts": [
+   "hanya dokumentasi proyek",
+   "hanya bagian yang baru ditambahkan",
+   "pengalaman pengguna baru",
+   "bagian lain yang mungkin terdampak perubahan"
+  ],
+  "ans": 3,
+  "e": "Regression melihat keluar dari bagian yang diubah, ke bagian yang mungkin terdampak."
+ },
+ {
+  "id": "S037",
+  "topik": "Testers",
+  "level": 1,
+  "q": "Dimensi Testers membahas pengujian berdasarkan ...",
+  "opts": [
+   "perubahan apa yang terjadi pada software",
+   "siapa yang melakukan pengujian",
+   "bagaimana langkah pengujian dijalankan",
+   "seberapa banyak kode diketahui"
+  ],
+  "ans": 1,
+  "e": "Dimensi Testers hanya membedakan pelaku: alpha (internal) dan beta (perwakilan user)."
+ },
+ {
+  "id": "S038",
+  "topik": "Testers",
+  "level": 1,
+  "q": "Alpha testing dilakukan oleh ...",
+  "opts": [
+   "tester dari tim internal developer",
+   "pengguna umum di seluruh dunia",
+   "pihak ketiga yang tidak terkait proyek",
+   "tim yang mewakili user"
+  ],
+  "ans": 0,
+  "e": "Alpha = tim internal developer."
+ },
+ {
+  "id": "S039",
+  "topik": "Testers",
+  "level": 1,
+  "q": "Beta testing dilakukan oleh ...",
+  "opts": [
+   "tester dari tim yang mewakili user",
+   "tools otomatis tanpa campur tangan manusia",
+   "tim internal developer saja",
+   "developer yang menulis kodenya"
+  ],
+  "ans": 0,
+  "e": "Beta melibatkan pihak yang mewakili user agar software dinilai dari perspektif pengguna."
+ },
+ {
+  "id": "S040",
+  "topik": "Testers",
+  "level": 1,
+  "q": "Sebelum aplikasi inventaris diberikan kepada calon pengguna, tim developer menguji fitur login, tambah, edit, dan hapus produk. Ini adalah ...",
+  "opts": [
+   "beta testing",
+   "regression testing",
+   "alpha testing",
+   "black box testing saja tanpa alpha"
+  ],
+  "ans": 2,
+  "e": "Pelakunya tim internal developer dan dilakukan sebelum user menguji, jadi alpha."
+ },
+ {
+  "id": "S041",
+  "topik": "Testers",
+  "level": 1,
+  "q": "Aplikasi inventaris dicoba oleh beberapa staf gudang yang kemudian memberi feedback. Ini adalah ...",
+  "opts": [
+   "alpha testing",
+   "white box testing",
+   "confirmation testing",
+   "beta testing"
+  ],
+  "ans": 3,
+  "e": "Staf gudang mewakili pengguna dan memberi feedback dari penggunaan nyata, jadi beta."
+ },
+ {
+  "id": "S042",
+  "topik": "Testers",
+  "level": 1,
+  "q": "Tujuan utama beta testing adalah ...",
+  "opts": [
+   "memeriksa setiap baris kode oleh programmer sebelum aplikasi dirilis ke pengguna",
+   "menjalankan script otomatis tanpa pengguna",
+   "mendapatkan feedback dari pengguna dan menemukan masalah pada penggunaan nyata",
+   "membuktikan bahwa developer tidak membuat kesalahan apa pun selama pengembangan berlangsung"
+  ],
+  "ans": 2,
+  "e": "Beta memberi perspektif pengguna yang sering tidak terlihat dari dalam tim."
+ },
+ {
+  "id": "S043",
+  "topik": "Testers",
+  "level": 1,
+  "q": "Lingkungan pelaksanaan alpha testing adalah ...",
+  "opts": [
+   "lingkungan penggunaan nyata oleh publik",
+   "toko aplikasi publik",
+   "lingkungan internal",
+   "rumah para pengguna akhir"
+  ],
+  "ans": 2,
+  "e": "Alpha dilakukan di lingkungan internal, beta pada kondisi penggunaan yang lebih nyata."
+ },
+ {
+  "id": "S044",
+  "topik": "Testers",
+  "level": 1,
+  "q": "Menurut catatan Agile pada kuliah, beta testing ...",
+  "opts": [
+   "tidak dikenal dalam Agile karena Agile tidak melibatkan pengguna",
+   "tidak harus dilakukan di akhir seluruh proses development",
+   "hanya boleh dilakukan setelah rilis publik",
+   "selalu dilakukan sebelum alpha testing oleh tim internal"
+  ],
+  "ans": 1,
+  "e": "Perwakilan user dapat menguji selama pengembangan melalui iterasi atau increment."
+ },
+ {
+  "id": "S045",
+  "topik": "Testers",
+  "level": 1,
+  "q": "Tujuan alpha testing adalah ...",
+  "opts": [
+   "menemukan defect sebelum software diuji oleh user",
+   "mengumpulkan testimoni untuk pemasaran",
+   "menggantikan seluruh pengujian oleh pengguna",
+   "mengukur kepuasan pelanggan setelah rilis"
+  ],
+  "ans": 0,
+  "e": "Alpha menemukan masalah sejak tahap pengembangan, sebelum perwakilan user terlibat."
+ },
+ {
+  "id": "S046",
+  "topik": "Testers",
+  "level": 1,
+  "q": "Kunci mengingat yang benar adalah ...",
+  "opts": [
+   "alpha = tanpa melihat kode, beta = dengan melihat seluruh kode",
+   "alpha = diuji orang dalam, beta = diuji perwakilan pengguna",
+   "alpha = diuji pengguna, beta = diuji orang dalam",
+   "alpha = selalu otomatis, beta = selalu manual oleh tester"
+  ],
+  "ans": 1,
+  "e": "Alpha adalah pelaku internal, beta adalah perwakilan pengguna."
+ },
+ {
+  "id": "S047",
+  "topik": "Testers",
+  "level": 1,
+  "q": "Beta testing menilai software dari perspektif ...",
+  "opts": [
+   "compiler",
+   "penulis kode",
+   "pengguna sebenarnya",
+   "manajer proyek saja"
+  ],
+  "ans": 2,
+  "e": "Inti beta adalah sudut pandang pengguna."
+ },
+ {
+  "id": "S048",
+  "topik": "Testers",
+  "level": 1,
+  "q": "Dibandingkan alpha, beta testing memiliki kondisi pengujian yang ...",
+  "opts": [
+   "tidak melibatkan feedback sama sekali",
+   "lebih mendekati penggunaan nyata",
+   "selalu menggunakan automation script",
+   "lebih tertutup dan hanya di internal tim"
+  ],
+  "ans": 1,
+  "e": "Alpha di lingkungan internal, beta lebih nyata karena dipakai oleh perwakilan pengguna."
+ },
+ {
+  "id": "S049",
+  "topik": "Lintas Dimensi",
+  "level": 1,
+  "q": "Empat dimensi pengujian yang dibahas pada catatan ini adalah ...",
+  "opts": [
+   "Manual, Black Box, Regression, Alpha",
+   "Automation, Code Transparency, Change-Related, Testers",
+   "Automation, Usability, Security, Testers",
+   "Unit, Integration, System, Acceptance"
+  ],
+  "ans": 1,
+  "e": "Pilihan kedua dan ketiga bukan nama dimensi. Pilihan keempat adalah tingkat pengujian."
+ },
+ {
+  "id": "S050",
+  "topik": "Lintas Dimensi",
+  "level": 1,
+  "q": "Perbedaan utama Quality Assurance (QA) dan Quality Control (QC) adalah ...",
+  "opts": [
+   "QA hanya dipakai untuk software sedangkan QC hanya dipakai untuk hardware",
+   "QA berfokus pada proses, QC berfokus pada pemeriksaan produk",
+   "QA hanya dilakukan oleh pengguna, QC oleh developer",
+   "QA sama dengan QC, hanya berbeda penyebutan antara perusahaan satu dan lainnya"
+  ],
+  "ans": 1,
+  "e": "QA mencegah masalah lewat proses yang baik. QC memeriksa produk yang sudah dibuat."
+ },
+ {
+  "id": "S051",
+  "topik": "Lintas Dimensi",
+  "level": 1,
+  "q": "Pengujian pada dasarnya membandingkan ...",
+  "opts": [
+   "jadwal rencana dengan jadwal realisasi",
+   "jumlah baris kode dengan jumlah fitur",
+   "hasil kerja tester dengan developer",
+   "hasil aktual dengan hasil yang diharapkan"
+  ],
+  "ans": 3,
+  "e": "Bila actual berbeda dari expected, test case gagal dan dicatat sebagai defect."
+ },
+ {
+  "id": "S052",
+  "topik": "Lintas Dimensi",
+  "level": 1,
+  "q": "Satu skenario pengujian beserta input dan hasil yang diharapkannya disebut ...",
+  "opts": [
+   "defect",
+   "requirement",
+   "release note",
+   "test case"
+  ],
+  "ans": 3,
+  "e": "Test case berisi kondisi awal, langkah/input, dan expected result."
+ },
+ {
+  "id": "S053",
+  "topik": "Lintas Dimensi",
+  "level": 1,
+  "q": "Penyimpangan hasil aktual dari hasil yang diharapkan akibat kesalahan pada software disebut ...",
+  "opts": [
+   "increment",
+   "defect",
+   "iterasi",
+   "test suite"
+  ],
+  "ans": 1,
+  "e": "Defect (bug) dicatat saat actual result tidak sama dengan expected result."
+ },
+ {
+  "id": "S054",
+  "topik": "Lintas Dimensi",
+  "level": 1,
+  "q": "Pertanyaan \"siapa yang menguji?\" dijawab oleh dimensi ...",
+  "opts": [
+   "Change-Related",
+   "Testers",
+   "Automation",
+   "Code Transparency"
+  ],
+  "ans": 1,
+  "e": "Siapa pelaku pengujian: alpha atau beta."
+ },
+ {
+  "id": "S055",
+  "topik": "Lintas Dimensi",
+  "level": 1,
+  "q": "Pertanyaan \"seberapa banyak tester tahu kode?\" dijawab oleh dimensi ...",
+  "opts": [
+   "Automation",
+   "Change-Related",
+   "Testers",
+   "Code Transparency"
+  ],
+  "ans": 3,
+  "e": "Code Transparency: white, grey, black box."
+ },
+ {
+  "id": "S056",
+  "topik": "Lintas Dimensi",
+  "level": 1,
+  "q": "Model pengujian pada slide kuliah disebut didasarkan pada ...",
+  "opts": [
+   "Spiral Model",
+   "Waterfall Model",
+   "ISO 9001 saja",
+   "McCall Quality Model"
+  ],
+  "ans": 3,
+  "e": "Slide menyebut Agile Software Testing Model berdasarkan McCall Quality Model."
+ },
+ {
+  "id": "S057",
+  "topik": "Lintas Dimensi",
+  "level": 1,
+  "q": "Hubungan yang benar antara QA, QC, dan testing adalah ...",
+  "opts": [
+   "testing adalah bagian dari QC, dan QC adalah bagian dari QA",
+   "QA adalah bagian dari testing, dan testing adalah bagian dari QC",
+   "testing mencakup QA dan QC sehingga testing adalah kegiatan paling luas",
+   "QC dan testing sama sekali tidak berhubungan"
+  ],
+  "ans": 0,
+  "e": "Cakupan dari terluas: QA, lalu QC, lalu testing."
+ },
+ {
+  "id": "S058",
+  "topik": "Lintas Dimensi",
+  "level": 1,
+  "q": "Kumpulan test case yang dijalankan bersama disebut ...",
+  "opts": [
+   "test script",
+   "backlog",
+   "test suite",
+   "bug report"
+  ],
+  "ans": 2,
+  "e": "Test suite mengelompokkan banyak test case, misalnya untuk regression."
+ },
+ {
+  "id": "S059",
+  "topik": "Lintas Dimensi",
+  "level": 1,
+  "q": "Pernyataan yang benar tentang empat dimensi pengujian adalah ...",
+  "opts": [
+   "hanya boleh memilih satu dimensi untuk satu kegiatan",
+   "dimensi-dimensi itu saling menggantikan sehingga satu dimensi cukup untuk satu proyek",
+   "satu kegiatan pengujian dapat memiliki satu label dari tiap dimensi",
+   "dimensi Automation menentukan siapa pengujinya, bukan bagaimana langkahnya dijalankan"
+  ],
+  "ans": 2,
+  "e": "Dimensi menjawab pertanyaan berbeda sehingga bisa digabung."
+ },
+ {
+  "id": "S060",
+  "topik": "Lintas Dimensi",
+  "level": 1,
+  "q": "Prinsip Agile Manifesto yang disinggung pada bagian automation di slide adalah ...",
+  "opts": [
+   "Responding to change over following a plan",
+   "Individuals and interactions over processes and tools",
+   "Working software over comprehensive documentation",
+   "Customer collaboration over contract negotiation"
+  ],
+  "ans": 1,
+  "e": "Slide menempatkan poin pertama Agile Manifesto di bagian Automation sebagai pengingat bahwa tools tidak menggantikan orang."
+ },
+ {
+  "id": "S061",
+  "topik": "Automation",
+  "level": 2,
+  "q": "Sebuah tim harus menjalankan 800 skenario yang sama setiap malam selama berbulan-bulan. Pendekatan yang paling masuk akal untuk pekerjaan ini adalah ...",
+  "opts": [
+   "manual testing, karena tester selalu lebih teliti daripada tools pada pekerjaan berulang",
+   "tidak perlu diuji ulang, karena skenario yang sama pasti menghasilkan hasil sama",
+   "manual testing, karena script tidak mampu menjalankan banyak skenario berurutan",
+   "automated testing, karena pengulangan yang sangat sering membuat biaya pembuatan script terbayar lunas"
+  ],
+  "ans": 3,
+  "e": "Biaya membuat script dibayar oleh banyaknya pengulangan. Pada pengulangan sebanyak itu manual mahal dan rawan human error."
+ },
+ {
+  "id": "S062",
+  "topik": "Automation",
+  "level": 2,
+  "q": "Tim produk ingin mengetahui apakah layar onboarding baru \"terasa membingungkan\" bagi orang yang baru memakainya. Pendekatan pengujian yang paling tepat adalah ...",
+  "opts": [
+   "automated, karena skrip dapat mengukur rasa bingung secara objektif lewat jumlah klik dan waktu penyelesaian tugas",
+   "automated, karena pengulangan pada layar yang sama menjamin objektivitas",
+   "manual, karena penilaian pengalaman pengguna membutuhkan pengamatan manusia",
+   "tidak perlu diuji karena layar baru selalu lebih baik dari yang lama"
+  ],
+  "ans": 2,
+  "e": "Rasa bingung adalah penilaian subjektif. Script hanya memeriksa apa yang sudah diprogramkan."
+ },
+ {
+  "id": "S063",
+  "topik": "Automation",
+  "level": 2,
+  "q": "Setelah tim UI mengganti ID tombol Login, seluruh skrip Selenium untuk fitur login gagal, padahal fitur login bekerja normal untuk manusia. Penyebab paling mungkin adalah ...",
+  "opts": [
+   "tester belum menjalankan manual testing terlebih dulu",
+   "script perlu dipelihara karena perubahan UI membuatnya usang",
+   "Selenium tidak cocok untuk fitur login karena tidak dapat mengenali tombol yang berganti ID",
+   "defect pada fitur login yang hanya muncul ketika dijalankan skrip karena perbedaan kecepatan klik"
+  ],
+  "ans": 1,
+  "e": "Perubahan UI adalah kekurangan automated: script harus diperbarui. Kegagalan skrip belum tentu defect pada aplikasi."
+ },
+ {
+  "id": "S064",
+  "topik": "Automation",
+  "level": 2,
+  "q": "Sebuah test case akan dijalankan sekitar 50 kali sepanjang proyek, dan membuat script untuknya memakan waktu cukup lama. Pernyataan yang paling tepat adalah ...",
+  "opts": [
+   "automated hanya hemat bila dijalankan lebih dari seribu kali, karena biaya script selalu sangat besar",
+   "manual selalu lebih hemat karena tidak ada biaya persiapan, sehingga pengulangan tidak menambah beban apa pun",
+   "keduanya selalu sama biayanya berapa pun jumlah pengulangannya",
+   "automated cenderung lebih hemat jangka panjang karena biaya script terbagi 50 eksekusi"
+  ],
+  "ans": 3,
+  "e": "Automated mahal di awal tetapi murah per eksekusi. Semakin sering diulang, semakin terbayar."
+ },
+ {
+  "id": "S065",
+  "topik": "Automation",
+  "level": 2,
+  "q": "Pernyataan yang BENAR tentang automated testing adalah ...",
+  "opts": [
+   "script otomatis menghilangkan kebutuhan test case",
+   "hasil yang gagal pasti berarti ada defect pada aplikasi, sehingga langsung dilaporkan tanpa analisis",
+   "tester tidak lagi dibutuhkan setelah script selesai dibuat karena tools memeriksa hasilnya sendiri",
+   "hasil eksekusi script tetap perlu diperiksa dan ditafsirkan oleh tester"
+  ],
+  "ans": 3,
+  "e": "Script bisa gagal karena aplikasi, karena data uji, atau karena script usang. Manusia yang menafsirkan."
+ },
+ {
+  "id": "S066",
+  "topik": "Automation",
+  "level": 2,
+  "q": "Sebuah aplikasi baru berumur satu minggu dan tampilannya berubah hampir setiap hari. Strategi yang paling masuk akal untuk pengujian antarmukanya adalah ...",
+  "opts": [
+   "otomatisasi semua tampilan sekarang juga agar tidak ketinggalan",
+   "lebih banyak manual dulu, otomatisasi bagian yang sudah stabil",
+   "hanya jalankan automated karena manual tidak dapat mengikuti perubahan",
+   "tunda seluruh pengujian sampai tampilan selesai berubah"
+  ],
+  "ans": 1,
+  "e": "Script mudah usang pada UI yang berubah-ubah. Otomatisasi lebih efektif pada bagian yang stabil."
+ },
+ {
+  "id": "S067",
+  "topik": "Automation",
+  "level": 2,
+  "q": "Tester membuka spreadsheet berisi langkah uji, lalu mengetik input satu per satu ke aplikasi dan mencatat hasilnya. Pengujian ini termasuk ...",
+  "opts": [
+   "manual testing, karena manusia yang menjalankan setiap langkah",
+   "automated testing, karena langkahnya sudah tertulis di spreadsheet",
+   "tidak termasuk keduanya karena tidak ada kode",
+   "automated testing, karena menggunakan alat bantu berupa spreadsheet"
+  ],
+  "ans": 0,
+  "e": "Dokumen test case tidak sama dengan automation script. Yang menjalankan langkah tetap manusia."
+ },
+ {
+  "id": "S068",
+  "topik": "Automation",
+  "level": 2,
+  "q": "Alasan automated testing mengurangi kesalahan akibat pekerjaan manual adalah ...",
+  "opts": [
+   "langkah yang sama dijalankan persis sama setiap kali tanpa kelelahan",
+   "tools menentukan sendiri test case terbaik",
+   "script otomatis tidak pernah mengandung kesalahan karena dijalankan oleh mesin yang tidak lelah",
+   "tools memahami maksud requirement yang ambigu dan menyesuaikan langkah pengujian sendiri"
+  ],
+  "ans": 0,
+  "e": "Konsistensi eksekusi adalah kelebihannya. Kualitas script tetap bergantung pada manusia yang menulisnya."
+ },
+ {
+  "id": "S069",
+  "topik": "Automation",
+  "level": 2,
+  "q": "Penempatan prinsip Agile \"individuals and interactions over processes and tools\" pada bagian Automation mengingatkan bahwa ...",
+  "opts": [
+   "komunikasi tim hanya dibutuhkan untuk pengujian manual, sedangkan automation berjalan tanpa interaksi orang",
+   "tools membantu tim, tetapi tidak menggantikan komunikasi dan peran orang",
+   "automation sebaiknya dihindari dalam proyek Agile karena prosesnya dianggap lebih penting daripada orang",
+   "proses dan dokumentasi tidak pernah diperlukan"
+  ],
+  "ans": 1,
+  "e": "Prinsip itu tidak melarang tools. Ia menempatkan orang dan interaksinya di atas proses dan alat."
+ },
+ {
+  "id": "S070",
+  "topik": "Automation",
+  "level": 2,
+  "q": "Sebuah skrip memanggil method hitungDiskon() langsung dengan lima kombinasi input lalu memeriksa nilai kembaliannya, tanpa membuka aplikasi. Pada dimensi Automation, pengujian ini adalah ...",
+  "opts": [
+   "keduanya sekaligus",
+   "manual testing",
+   "automated testing",
+   "tidak memiliki label Automation"
+  ],
+  "ans": 2,
+  "e": "Yang menjalankan langkah adalah script. Label Code Transparency dilihat terpisah."
+ },
+ {
+  "id": "S071",
+  "topik": "Automation",
+  "level": 2,
+  "q": "Kondisi yang paling membuat investasi automation script berpotensi sia-sia adalah ...",
+  "opts": [
+   "jumlah data uji sangat banyak dan polanya sama, tetapi hasil yang diharapkan sulit dirumuskan secara objektif",
+   "pengujian regression dilakukan setiap minggu",
+   "test case dijalankan setiap build dan jarang berubah, tetapi langkahnya sangat banyak dan rumit",
+   "test dijalankan sekali atau fiturnya terus berubah sehingga script cepat usang"
+  ],
+  "ans": 3,
+  "e": "Automation bernilai pada pengujian stabil dan berulang. Sekali jalan atau terus berubah membuat biayanya sulit tertutup."
+ },
+ {
+  "id": "S072",
+  "topik": "Automation",
+  "level": 2,
+  "q": "Exploratory testing sulit diotomatisasi sepenuhnya karena ...",
+  "opts": [
+   "exploratory testing tidak memiliki hasil yang dapat diamati",
+   "tester menyesuaikan langkah secara spontan berdasarkan apa yang ia temukan",
+   "exploratory testing hanya boleh dilakukan oleh pengguna akhir, sehingga tidak ada tester yang menjalankannya",
+   "tools tidak dapat membuka aplikasi apa pun sehingga tidak ada pengujian yang bisa diotomatisasi"
+  ],
+  "ans": 1,
+  "e": "Exploratory bergantung pada kejelian dan keputusan sesaat tester, bukan skenario tetap."
+ },
+ {
+  "id": "S073",
+  "topik": "Automation",
+  "level": 2,
+  "q": "Setelah sebuah perubahan, 3 dari 200 skrip regression otomatis gagal. Langkah yang paling tepat sebagai tester adalah ...",
+  "opts": [
+   "memeriksa tiap kegagalan: defect aplikasi atau script yang perlu diperbarui",
+   "mengabaikan kegagalan karena 197 lainnya lulus",
+   "menghapus ketiga script agar hasil menjadi hijau",
+   "langsung melaporkan ketiganya sebagai defect kepada developer dengan prioritas tinggi karena regression gagal"
+  ],
+  "ans": 0,
+  "e": "Hasil automated harus ditafsirkan. Menghapus script atau mengabaikannya menyembunyikan risiko."
+ },
+ {
+  "id": "S074",
+  "topik": "Automation",
+  "level": 2,
+  "q": "Pasangan pernyataan berikut yang BENAR adalah ...",
+  "opts": [
+   "manual membutuhkan script yang ditulis tester, sedangkan automated berjalan tanpa script apa pun",
+   "manual tidak harus membuat script, automated membutuhkan automation script",
+   "keduanya selalu membutuhkan script yang sama",
+   "keduanya tidak membutuhkan script apa pun karena sama-sama berbasis test case yang tertulis"
+  ],
+  "ans": 1,
+  "e": "Perbedaan dasar: automated bergantung pada script dan tools, manual bergantung pada pelaksanaan tester."
+ },
+ {
+  "id": "S075",
+  "topik": "Code Transparency",
+  "level": 2,
+  "q": "Tester menerima diagram arsitektur yang menjelaskan bahwa aplikasi terdiri dari web, API, dan database, tetapi tidak mendapat source code. Pendekatan pengujiannya paling tepat disebut ...",
+  "opts": [
+   "white box, karena ia melihat arsitektur sistem yang memuat seluruh komponen aplikasi",
+   "tidak dapat dikategorikan, karena tester belum mendapatkan source code aplikasi sama sekali",
+   "grey box, karena tester tahu sebagian struktur internal",
+   "black box, karena source code aplikasi tidak dibuka oleh tester sama sekali"
+  ],
+  "ans": 2,
+  "e": "Mengetahui sebagian arsitektur tanpa seluruh kode adalah grey box."
+ },
+ {
+  "id": "S076",
+  "topik": "Code Transparency",
+  "level": 2,
+  "q": "Seorang developer menulis pengujian untuk satu method miliknya sambil melihat tiap cabang kondisi di dalamnya. Pendekatan ini adalah ...",
+  "opts": [
+   "white box testing",
+   "beta testing",
+   "black box testing",
+   "grey box testing"
+  ],
+  "ans": 0,
+  "e": "Ia memakai pengetahuan lengkap tentang kode dan cabangnya untuk merancang pengujian."
+ },
+ {
+  "id": "S077",
+  "topik": "Code Transparency",
+  "level": 2,
+  "q": "Setelah mengirim form pendaftaran dari layar, tester mengecek tabel users di database karena ia tahu data disimpan di tabel itu, tanpa pernah membaca kode. Ia sedang melakukan ...",
+  "opts": [
+   "white box testing, karena ia mengakses database",
+   "black box testing, karena ia tidak membaca kode",
+   "grey box testing",
+   "confirmation testing"
+  ],
+  "ans": 2,
+  "e": "Pengetahuan arsitektural (nama tabel) adalah informasi internal sebagian, sehingga grey box."
+ },
+ {
+  "id": "S078",
+  "topik": "Code Transparency",
+  "level": 2,
+  "q": "Perhatikan kode berikut.\n\nif (age >= 18 && hasId) { return \"OK\"; } else { return \"DITOLAK\"; }\n\nJumlah minimal test case agar kedua cabang (if dan else) masing-masing dijalankan sekali adalah ...",
+  "opts": [
+   "3",
+   "1",
+   "2",
+   "4"
+  ],
+  "ans": 2,
+  "e": "Satu input yang memenuhi kedua syarat menjalankan if, satu input yang gagal di salah satu syarat menjalankan else."
+ },
+ {
+  "id": "S079",
+  "topik": "Code Transparency",
+  "level": 2,
+  "q": "Pada black box testing, dasar utama untuk merancang test case adalah ...",
+  "opts": [
+   "struktur kelas pada source code",
+   "requirement atau spesifikasi perilaku sistem",
+   "skema tabel database beserta indeksnya yang digunakan aplikasi",
+   "percabangan if dan else yang terlihat pada source code aplikasi"
+  ],
+  "ans": 1,
+  "e": "Black box tidak memakai kode. Acuannya adalah apa yang seharusnya dilakukan sistem."
+ },
+ {
+  "id": "S080",
+  "topik": "Code Transparency",
+  "level": 2,
+  "q": "Kelebihan black box testing yang paling tepat adalah ...",
+  "opts": [
+   "dapat mengungkap setiap cabang kode yang tidak pernah dijalankan oleh pengujian apa pun",
+   "dijamin mencakup setiap baris kode secara menyeluruh",
+   "tidak memerlukan requirement sama sekali",
+   "tidak bergantung pada bahasa pemrograman atau implementasi"
+  ],
+  "ans": 3,
+  "e": "Karena fokus pada input dan output, pengujian tetap berlaku bila implementasi berganti."
+ },
+ {
+  "id": "S081",
+  "topik": "Code Transparency",
+  "level": 2,
+  "q": "Kelemahan black box testing yang paling tepat adalah ...",
+  "opts": [
+   "cabang kode tertentu bisa terlewat karena tak tersentuh input",
+   "tidak dapat memeriksa hasil tampilan",
+   "membutuhkan akses ke seluruh source code dan pemahaman mendalam tentang arsitektur",
+   "tidak dapat dipakai pada aplikasi web"
+  ],
+  "ans": 0,
+  "e": "Tanpa melihat kode, tester tidak tahu cabang mana yang belum pernah dijalankan."
+ },
+ {
+  "id": "S082",
+  "topik": "Code Transparency",
+  "level": 2,
+  "q": "Manakah yang paling mungkin ditemukan oleh pengujian white box tetapi mudah terlewat oleh black box?",
+  "opts": [
+   "pesan kesalahan yang berbeda dari requirement yang tertulis di dokumen",
+   "blok kode pada cabang yang tidak pernah dijalankan oleh input apa pun yang dicoba tester",
+   "alur layar yang membingungkan pengguna baru saat pertama kali mencoba aplikasi",
+   "tombol yang posisinya tidak sesuai dengan desain yang disetujui klien"
+  ],
+  "ans": 1,
+  "e": "Hanya yang melihat struktur kode dapat memastikan tiap cabang terjangkau."
+ },
+ {
+  "id": "S083",
+  "topik": "Code Transparency",
+  "level": 2,
+  "q": "Tester mengetahui bahwa pengecekan login memakai database, lalu menguji respons sistem ketika data pengguna tidak ditemukan. Pada dimensi Code Transparency, ia melakukan ...",
+  "opts": [
+   "regression testing",
+   "grey box testing",
+   "black box testing",
+   "white box testing"
+  ],
+  "ans": 1,
+  "e": "Pengetahuan sebagian tentang arsitektur (memakai database) menempatkannya di grey box."
+ },
+ {
+  "id": "S084",
+  "topik": "Code Transparency",
+  "level": 2,
+  "q": "Kegiatan berikut yang paling jelas merupakan kegiatan white box adalah ...",
+  "opts": [
+   "membandingkan tampilan layar dengan mockup desain yang disetujui klien",
+   "mewawancarai pengguna tentang kepuasan mereka setelah memakai aplikasi",
+   "mencoba semua tombol di layar tanpa rencana sambil mencatat hal yang aneh",
+   "menelusuri alur eksekusi sebuah method untuk memilih input bagi tiap jalur"
+  ],
+  "ans": 3,
+  "e": "Menelusuri alur eksekusi memerlukan akses ke struktur kode."
+ },
+ {
+  "id": "S085",
+  "topik": "Code Transparency",
+  "level": 2,
+  "q": "Tester hanya diberi buku panduan pengguna dan diminta menguji fitur pemesanan. Pendekatan yang digunakan adalah ...",
+  "opts": [
+   "grey box testing",
+   "white box testing",
+   "black box testing",
+   "alpha testing"
+  ],
+  "ans": 2,
+  "e": "Buku panduan menjelaskan perilaku, bukan struktur internal. Tidak ada informasi internal."
+ },
+ {
+  "id": "S086",
+  "topik": "Code Transparency",
+  "level": 2,
+  "q": "Informasi yang paling tepat menggeser pengujian dari black box menjadi grey box adalah ...",
+  "opts": [
+   "tester diberi daftar requirement yang lebih lengkap",
+   "tester diberi lebih banyak waktu pengujian dan lebih banyak data uji untuk dicoba",
+   "tester diberi akun admin untuk login ke seluruh menu dan fitur aplikasi",
+   "tester diberi tahu bahwa data sesi pengguna disimpan dalam database tertentu di server"
+  ],
+  "ans": 3,
+  "e": "Informasi tentang bagaimana sistem tersusun di dalam menggeser ke grey. Requirement dan akun tidak membuka struktur internal."
+ },
+ {
+  "id": "S087",
+  "topik": "Code Transparency",
+  "level": 2,
+  "q": "Perbedaan utama white box dan grey box adalah ...",
+  "opts": [
+   "white box mengetahui seluruh struktur dan kode, grey box hanya sebagian",
+   "white box dilakukan tim internal developer, sedangkan grey box dilakukan oleh pengguna akhir",
+   "white box hanya dipakai untuk bug lama, sedangkan grey box dipakai untuk fitur yang baru dibuat",
+   "white box memakai tools otomatis, sedangkan grey box selalu dijalankan manual oleh tester"
+  ],
+  "ans": 0,
+  "e": "Perbedaannya pada banyaknya informasi internal yang diketahui tester."
+ },
+ {
+  "id": "S088",
+  "topik": "Code Transparency",
+  "level": 2,
+  "q": "Pernyataan yang benar mengenai dimensi Code Transparency adalah ...",
+  "opts": [
+   "ukurannya adalah informasi internal yang dimiliki tester",
+   "ukurannya adalah apakah pengujian dijalankan lewat antarmuka grafis atau lewat baris perintah",
+   "ukurannya adalah banyaknya test case yang dijalankan",
+   "ukurannya adalah lamanya pengujian berlangsung pada setiap fitur yang diuji"
+  ],
+  "ans": 0,
+  "e": "Tester yang membaca kode lalu mengetik di layar tetap melakukan white box."
+ },
+ {
+  "id": "S089",
+  "topik": "Change-Related",
+  "level": 2,
+  "q": "Laporan defect: \"Diskon tidak terhitung pada pesanan lebih dari Rp500.000.\" Developer menyatakan sudah memperbaikinya. Tester menjalankan kembali test case yang menemukan defect itu. Kegiatan ini adalah ...",
+  "opts": [
+   "exploratory testing",
+   "confirmation testing",
+   "regression testing",
+   "beta testing"
+  ],
+  "ans": 1,
+  "e": "Menjalankan ulang test yang menemukan defect untuk melihat apakah sudah hilang adalah confirmation."
+ },
+ {
+  "id": "S090",
+  "topik": "Change-Related",
+  "level": 2,
+  "q": "Developer mengubah modul pembayaran. Fitur lain yang paling perlu dimasukkan ke regression testing adalah ...",
+  "opts": [
+   "halaman profil dan pengaturan akun yang tidak terkait pembayaran sama sekali",
+   "checkout, invoice, dan refund yang berbagi logika pembayaran dengan modul yang diubah",
+   "halaman tentang kami yang hanya berisi teks statis",
+   "fitur lain yang belum pernah dikembangkan atau dirilis oleh tim ini"
+  ],
+  "ans": 1,
+  "e": "Regression diarahkan ke bagian yang mungkin terdampak, yaitu yang berbagi kode, data, atau alur."
+ },
+ {
+  "id": "S091",
+  "topik": "Change-Related",
+  "level": 2,
+  "q": "Perbaikan bug keranjang lulus confirmation testing, tetapi ternyata fitur invoice menjadi gagal. Kesimpulan yang tepat adalah ...",
+  "opts": [
+   "perbaikan dinyatakan berhasil sepenuhnya karena confirmation lulus, sehingga invoice dianggap bukan urusan perbaikan",
+   "confirmation lulus, regression gagal; invoice dicatat sebagai defect baru",
+   "confirmation harus dianggap gagal karena invoice rusak",
+   "kegagalan invoice bukan urusan tester"
+  ],
+  "ans": 1,
+  "e": "Keduanya mengukur hal berbeda. Lulus confirmation tidak menjamin bagian lain aman."
+ },
+ {
+  "id": "S092",
+  "topik": "Change-Related",
+  "level": 2,
+  "q": "Urutan praktik yang masuk akal setelah developer menyerahkan perbaikan adalah ...",
+  "opts": [
+   "confirmation dulu, lalu regression bila perbaikan itu sudah terkonfirmasi berhasil dijalankan",
+   "hanya regression, karena confirmation tidak diperlukan",
+   "regression dulu pada seluruh sistem agar dampak terlihat, confirmation belakangan",
+   "hanya confirmation, karena regression hanya diperlukan untuk penambahan fitur baru"
+  ],
+  "ans": 0,
+  "e": "Tidak ada gunanya menguji dampak dari perubahan yang belum benar."
+ },
+ {
+  "id": "S093",
+  "topik": "Change-Related",
+  "level": 2,
+  "q": "Tim menambahkan fitur wishlist. Pasangan pertanyaan yang tepat untuk confirmation dan regression adalah ...",
+  "opts": [
+   "apakah pengguna menyukai wishlist; apakah developer puas dengan hasil pengujiannya",
+   "apakah keranjang normal; apakah wishlist berjalan",
+   "apakah wishlist berjalan sesuai harapan; apakah keranjang dan checkout lama tetap normal",
+   "apakah script otomatis sudah lengkap; apakah dokumentasi proyek sudah rapi dan terbaru"
+  ],
+  "ans": 2,
+  "e": "Confirmation untuk fitur baru, regression untuk fitur lama yang mungkin terdampak."
+ },
+ {
+  "id": "S094",
+  "topik": "Change-Related",
+  "level": 2,
+  "q": "Pernyataan yang BENAR mengenai regression testing adalah ...",
+  "opts": [
+   "hanya dilakukan setelah perbaikan bug, karena hanya bug yang dapat merusak fitur lain",
+   "hanya dilakukan sebelum perubahan terjadi untuk merekam kondisi awal sistem",
+   "hanya dapat dilakukan secara otomatis karena jumlah test case terlalu banyak untuk manusia",
+   "dapat dilakukan setelah fitur baru, perbaikan bug, maupun modifikasi"
+  ],
+  "ans": 3,
+  "e": "Regression berlaku untuk segala jenis perubahan karena semuanya bisa merusak bagian lain."
+ },
+ {
+  "id": "S095",
+  "topik": "Change-Related",
+  "level": 2,
+  "q": "Test case yang gagal sebelum perbaikan dan lulus setelah perbaikan menunjukkan bahwa ...",
+  "opts": [
+   "beta testing sudah selesai",
+   "regression testing menemukan defect baru pada fitur yang tadinya berjalan normal",
+   "script otomatis harus diganti karena sudah tidak sesuai dengan aplikasi",
+   "confirmation testing berhasil mengonfirmasi perbaikan"
+  ],
+  "ans": 3,
+  "e": "Itulah tujuan re-testing: menguji kembali pengujian yang dulu gagal."
+ },
+ {
+  "id": "S096",
+  "topik": "Change-Related",
+  "level": 2,
+  "q": "Himpunan test case yang paling sesuai untuk regression adalah ...",
+  "opts": [
+   "test case yang tidak punya expected result karena hasilnya akan dinilai belakangan",
+   "hanya test case yang sebelumnya gagal",
+   "test case yang baru dirancang khusus untuk fitur baru yang ditambahkan saja",
+   "test case yang sebelumnya lulus pada fitur yang mungkin terdampak"
+  ],
+  "ans": 3,
+  "e": "Regression memastikan kelulusan yang lama tidak hilang."
+ },
+ {
+  "id": "S097",
+  "topik": "Change-Related",
+  "level": 2,
+  "q": "Jika confirmation testing pada perbaikan bug masih gagal, tindakan yang paling tepat adalah ...",
+  "opts": [
+   "menyatakan defect selesai karena developer sudah berusaha memperbaikinya sesuai jadwal",
+   "menghapus test case agar tidak terlihat gagal",
+   "mengembalikan defect ke developer karena perbaikan itu belum benar-benar menyelesaikan masalah",
+   "melanjutkan ke regression sepenuhnya, lalu menutup defect bila tidak ada kegagalan lain"
+  ],
+  "ans": 2,
+  "e": "Menjalankan regression di atas perbaikan yang belum benar tidak efisien."
+ },
+ {
+  "id": "S098",
+  "topik": "Change-Related",
+  "level": 2,
+  "q": "Alasan regression testing sering dikaitkan dengan automation adalah ...",
+  "opts": [
+   "regression tidak membutuhkan hasil yang diharapkan karena hanya membandingkan dua versi build",
+   "regression hanya bisa dijalankan oleh tools karena manusia tidak mampu mengulang sebanyak itu",
+   "test regression diulang setiap perubahan dan jumlahnya banyak",
+   "regression tidak pernah memerlukan tester"
+  ],
+  "ans": 2,
+  "e": "Pengulangan inilah yang membuat automation menghemat waktu. Regression manual tetap mungkin."
+ },
+ {
+  "id": "S099",
+  "topik": "Change-Related",
+  "level": 2,
+  "q": "Perubahan kecil dilakukan pada modul laporan yang berdiri sendiri dan tidak dipakai fitur lain. Cakupan regression yang paling masuk akal adalah ...",
+  "opts": [
+   "tidak ada, karena regression hanya diperlukan untuk perubahan besar yang menyentuh banyak modul",
+   "hanya fitur yang paling disukai dan paling sering dipakai pengguna",
+   "selalu seluruh sistem tanpa kecuali",
+   "lebih kecil, dipilih menurut bagian terdampak dan risikonya"
+  ],
+  "ans": 3,
+  "e": "Cakupan regression ditentukan oleh area terdampak dan risiko, bukan aturan tunggal."
+ },
+ {
+  "id": "S100",
+  "topik": "Change-Related",
+  "level": 2,
+  "q": "Tester hanya menjalankan ulang satu test case yang gagal pada defect DEF-21 setelah diperbaiki. Pengujian ini adalah ...",
+  "opts": [
+   "smoke testing pada seluruh build",
+   "regression testing",
+   "alpha testing",
+   "re-testing (confirmation)"
+  ],
+  "ans": 3,
+  "e": "Menargetkan defect tertentu yang sudah dilaporkan adalah ciri confirmation."
+ },
+ {
+  "id": "S101",
+  "topik": "Change-Related",
+  "level": 2,
+  "q": "Developer menambah kolom pada sebuah tabel yang dipakai tiga fitur berbeda. Tester menguji ketiga fitur itu untuk memastikan masih benar. Kegiatan ini adalah ...",
+  "opts": [
+   "regression testing",
+   "beta testing",
+   "confirmation testing",
+   "black box testing sebagai satu-satunya label"
+  ],
+  "ans": 0,
+  "e": "Perubahan pada data bersama dapat memengaruhi fitur lain, sehingga fitur-fitur itu diperiksa kembali."
+ },
+ {
+  "id": "S102",
+  "topik": "Change-Related",
+  "level": 2,
+  "q": "Perbedaan fokus yang BENAR adalah ...",
+  "opts": [
+   "keduanya hanya pada bagian yang tidak berubah",
+   "confirmation pada bagian lain yang mungkin terdampak, regression pada bagian yang berubah itu sendiri",
+   "keduanya hanya pada bagian yang berubah",
+   "confirmation pada bagian yang berubah, regression pada bagian lain yang mungkin terdampak oleh perubahan itu"
+  ],
+  "ans": 3,
+  "e": "Confirmation = bagian yang diperbaiki atau ditambahkan. Regression = bagian lain yang mungkin terdampak."
+ },
+ {
+  "id": "S103",
+  "topik": "Testers",
+  "level": 2,
+  "q": "Tim QA di perusahaan pembuat aplikasi menguji build terbaru di server uji internal sebelum diberikan ke pelanggan. Pengujian ini adalah ...",
+  "opts": [
+   "alpha testing",
+   "grey box testing",
+   "beta testing",
+   "regression testing"
+  ],
+  "ans": 0,
+  "e": "Pelakunya tim internal, di lingkungan internal, sebelum perwakilan user terlibat."
+ },
+ {
+  "id": "S104",
+  "topik": "Testers",
+  "level": 2,
+  "q": "Pada iterasi kedua proyek Agile, perwakilan klien mencoba prototipe fitur yang baru jadi dan memberi masukan. Pengujian ini paling tepat disebut ...",
+  "opts": [
+   "alpha testing, karena produk belum final dan masih dalam tahap pengembangan aktif",
+   "beta testing, karena pelakunya perwakilan user, walaupun pengujian ini belum berada di akhir proyek",
+   "tidak ada pengujian jenis ini, karena beta testing hanya boleh dilakukan di akhir proyek",
+   "regression testing"
+  ],
+  "ans": 1,
+  "e": "Dalam Agile, beta tidak harus di akhir. Yang menentukan label adalah pelakunya."
+ },
+ {
+  "id": "S105",
+  "topik": "Testers",
+  "level": 2,
+  "q": "Pernyataan yang BENAR tentang beta testing dalam Agile adalah ...",
+  "opts": [
+   "hanya dilakukan oleh tim internal developer di lingkungan pengembangan",
+   "selalu menunggu seluruh fitur selesai",
+   "dapat dilakukan selama pengembangan melalui iterasi atau increment",
+   "tidak boleh melibatkan perwakilan pengguna sampai produk dinyatakan selesai"
+  ],
+  "ans": 2,
+  "e": "Perwakilan user dapat terlibat sepanjang pengembangan."
+ },
+ {
+  "id": "S106",
+  "topik": "Testers",
+  "level": 2,
+  "q": "Alasan beta testing sering menemukan masalah yang tidak ditemukan alpha adalah ...",
+  "opts": [
+   "pengguna nyata membawa kebiasaan, data, dan perspektif yang berbeda dari tim yang membuat aplikasi",
+   "alpha tidak pernah menjalankan test case sehingga seluruh defect baru muncul saat beta",
+   "pengguna selalu lebih ahli membaca kode",
+   "beta hanya menguji ulang fitur yang sudah ditemukan bug-nya oleh alpha testing"
+  ],
+  "ans": 0,
+  "e": "Tim internal terbiasa dengan aplikasinya, sehingga alur membingungkan atau data tak terduga mudah luput."
+ },
+ {
+  "id": "S107",
+  "topik": "Testers",
+  "level": 2,
+  "q": "Seorang developer menguji kode yang baru ia tulis sendiri. Pada dimensi Testers, pelakunya termasuk ...",
+  "opts": [
+   "perwakilan user, sehingga masuk beta walaupun ia menulis kodenya sendiri",
+   "tim internal developer, sehingga masuk alpha",
+   "pihak ketiga netral yang tidak terikat pada tim pengembang maupun pengguna",
+   "bukan tester, sehingga tidak berlabel"
+  ],
+  "ans": 1,
+  "e": "Dimensi Testers hanya membedakan internal developer atau perwakilan user."
+ },
+ {
+  "id": "S108",
+  "topik": "Testers",
+  "level": 2,
+  "q": "Setelah beta tester melaporkan \"istilah pada menu stok membingungkan\", jenis temuan ini paling tepat dikatakan ...",
+  "opts": [
+   "defect pada kode yang hanya dapat ditemukan oleh pengujian white box dengan membaca source code",
+   "kegagalan script otomatis",
+   "feedback dari penggunaan nyata, yang tidak mudah ditemukan dari dalam tim",
+   "bukti bahwa alpha testing tidak dilakukan sama sekali oleh tim internal developer"
+  ],
+  "ans": 2,
+  "e": "Inilah nilai tambah beta: sudut pandang dan bahasa pengguna sebenarnya."
+ },
+ {
+  "id": "S109",
+  "topik": "Testers",
+  "level": 2,
+  "q": "Urutan yang paling sesuai dalam satu increment Agile adalah ...",
+  "opts": [
+   "hanya beta tanpa pengujian internal, karena perwakilan user sudah cukup menemukan seluruh defect",
+   "alpha dan beta tidak boleh berada dalam satu increment yang sama karena saling bertentangan",
+   "alpha oleh tim internal, lalu beta oleh perwakilan user",
+   "beta dulu, baru alpha"
+  ],
+  "ans": 2,
+  "e": "Alpha memastikan fungsi utama jalan agar waktu perwakilan user tidak terbuang pada masalah mendasar."
+ },
+ {
+  "id": "S110",
+  "topik": "Testers",
+  "level": 2,
+  "q": "Tujuan melibatkan perwakilan user lebih awal melalui beta testing per iterasi adalah ...",
+  "opts": [
+   "menunda pengujian internal sampai akhir proyek agar tim fokus membangun fitur",
+   "mengurangi jumlah iterasi menjadi satu",
+   "menggantikan seluruh dokumentasi requirement karena pengguna sudah menjelaskan kebutuhannya",
+   "mendapat feedback dini agar dapat disesuaikan pada iterasi berikutnya"
+  ],
+  "ans": 3,
+  "e": "Feedback awal mengurangi risiko membangun fitur yang tidak dibutuhkan."
+ },
+ {
+  "id": "S111",
+  "topik": "Testers",
+  "level": 2,
+  "q": "Kelompok yang paling tepat disebut tester beta adalah ...",
+  "opts": [
+   "staf gudang yang akan memakai aplikasi inventaris",
+   "programmer yang menulis modul stok dan menguji sendiri hasil kerjanya",
+   "auditor kualitas proses dari perusahaan pembuat yang memeriksa kepatuhan standar",
+   "penguji otomatis yang berjalan di server build setiap kali kode dikirim"
+  ],
+  "ans": 0,
+  "e": "Beta berasal dari pihak yang mewakili pengguna."
+ },
+ {
+  "id": "S112",
+  "topik": "Testers",
+  "level": 2,
+  "q": "Pelaksanaan alpha testing paling tepat digambarkan sebagai ...",
+  "opts": [
+   "dilakukan tim internal di lingkungan internal developer sebelum perwakilan user mulai menguji",
+   "dilakukan pengguna publik di lingkungan produksi setelah rilis resmi aplikasi",
+   "dilakukan setelah perwakilan user selesai menguji dan memberikan feedback tertulis",
+   "dilakukan hanya setelah rilis resmi"
+  ],
+  "ans": 0,
+  "e": "Alpha mendahului keterlibatan perwakilan user."
+ },
+ {
+  "id": "S113",
+  "topik": "Testers",
+  "level": 2,
+  "q": "Label alpha atau beta ditentukan oleh ...",
+  "opts": [
+   "siapa pelaku pengujiannya",
+   "apakah pengujian memakai tools otomatis",
+   "apakah pengujian terjadi setelah ada perbaikan bug",
+   "seberapa banyak kode diketahui tester"
+  ],
+  "ans": 0,
+  "e": "Itu pertanyaan dari dimensi Testers. Tiga pilihan lain adalah dimensi lain."
+ },
+ {
+  "id": "S114",
+  "topik": "Testers",
+  "level": 2,
+  "q": "Perbedaan timing beta testing pada model tradisional dan Agile yang paling tepat adalah ...",
+  "opts": [
+   "tradisional cenderung di akhir, Agile dapat berulang di tiap iterasi",
+   "keduanya sama persis karena beta selalu dilakukan setelah seluruh fitur selesai",
+   "tradisional dilakukan di tiap iterasi, sedangkan Agile hanya melakukannya sekali di akhir",
+   "Agile tidak melakukan beta testing sama sekali karena pengguna tidak dilibatkan"
+  ],
+  "ans": 0,
+  "e": "Slide menekankan bahwa dalam Agile beta tidak dilakukan di akhir development."
+ },
+ {
+  "id": "S115",
+  "topik": "Testers",
+  "level": 2,
+  "q": "Tujuan alpha testing yang paling tepat adalah ...",
+  "opts": [
+   "menilai kebiasaan pengguna nyata dalam jangka panjang setelah aplikasi dirilis publik",
+   "mengumpulkan kepuasan pelanggan sesudah rilis melalui survei pengguna",
+   "memastikan fungsi utama berjalan dan menemukan defect sebelum user menguji",
+   "menggantikan beta testing sepenuhnya sehingga pengguna tidak perlu dilibatkan"
+  ],
+  "ans": 2,
+  "e": "Alpha adalah filter internal sebelum software dipakai perwakilan user."
+ },
+ {
+  "id": "S116",
+  "topik": "Testers",
+  "level": 2,
+  "q": "Pernyataan yang SALAH tentang alpha dan beta testing adalah ...",
+  "opts": [
+   "beta melibatkan feedback dari pihak yang mewakili user",
+   "alpha dilakukan oleh perwakilan user dan beta oleh tim internal",
+   "alpha dilakukan di lingkungan internal oleh tim yang berasal dari developer",
+   "beta menilai software dari perspektif pengguna yang sebenarnya"
+  ],
+  "ans": 1,
+  "e": "Pelaku tertukar pada pernyataan yang salah: alpha internal, beta perwakilan user."
+ },
+ {
+  "id": "S117",
+  "topik": "Lintas Dimensi",
+  "level": 2,
+  "q": "Tim internal menjalankan skrip Selenium setiap malam untuk mengulang skenario login, register, dan dashboard setelah ada perubahan. Tim tidak membuka kode. Label yang paling tepat adalah ...",
+  "opts": [
+   "manual, black box, regression, alpha",
+   "automated, black box, regression, alpha",
+   "automated, grey box, regression, beta",
+   "automated, white box, confirmation, beta"
+  ],
+  "ans": 1,
+  "e": "Skrip = automated. Tanpa kode = black box. Mengulang skenario lain = regression. Tim internal = alpha."
+ },
+ {
+  "id": "S118",
+  "topik": "Lintas Dimensi",
+  "level": 2,
+  "q": "Developer menjalankan unit test miliknya sendiri dengan JUnit untuk memeriksa tiap cabang method. Label yang paling tepat adalah ...",
+  "opts": [
+   "automated, black box, beta",
+   "manual, white box, beta",
+   "automated, white box, alpha",
+   "manual, grey box, alpha"
+  ],
+  "ans": 2,
+  "e": "Tools (JUnit) = automated. Melihat cabang kode = white box. Developer = internal = alpha."
+ },
+ {
+  "id": "S119",
+  "topik": "Lintas Dimensi",
+  "level": 2,
+  "q": "Staf gudang mencoba aplikasi baru sambil mencatat keluhan, tanpa melihat kode. Label yang paling tepat adalah ...",
+  "opts": [
+   "manual, black box, beta",
+   "manual, white box, alpha",
+   "automated, grey box, beta",
+   "automated, black box, alpha"
+  ],
+  "ans": 0,
+  "e": "Staf mencoba sendiri = manual. Tanpa kode = black box. Mewakili user = beta."
+ },
+ {
+  "id": "S120",
+  "topik": "Lintas Dimensi",
+  "level": 2,
+  "q": "Pasangan label yang tidak mungkin menggambarkan satu sesi pengujian yang sama adalah ...",
+  "opts": [
+   "confirmation dan automated",
+   "regression dan alpha",
+   "white box dan black box",
+   "manual dan black box"
+  ],
+  "ans": 2,
+  "e": "Label dalam satu dimensi bersifat eksklusif untuk satu sesi. Label dari dimensi berbeda dapat digabung."
+ },
+ {
+  "id": "S121",
+  "topik": "Lintas Dimensi",
+  "level": 2,
+  "q": "Tester internal tahu bahwa aplikasi memakai database tertentu, lalu mengetik sendiri skenario ulang setelah rilis untuk memastikan fitur lama tidak rusak. Labelnya adalah ...",
+  "opts": [
+   "manual, grey box, regression, alpha",
+   "manual, black box, regression, beta",
+   "automated, grey box, regression, alpha",
+   "manual, white box, confirmation, alpha"
+  ],
+  "ans": 0,
+  "e": "Mengetik sendiri = manual. Tahu sebagian arsitektur = grey. Fitur lama = regression. Internal = alpha."
+ },
+ {
+  "id": "S122",
+  "topik": "Lintas Dimensi",
+  "level": 2,
+  "q": "Dimensi yang menentukan bahwa sebuah pengujian memakai Selenium adalah ...",
+  "opts": [
+   "Change-Related",
+   "Testers",
+   "Automation",
+   "Code Transparency"
+  ],
+  "ans": 2,
+  "e": "Selenium adalah tools untuk menjalankan langkah pengujian, jadi masuk Automation."
+ },
+ {
+  "id": "S123",
+  "topik": "Lintas Dimensi",
+  "level": 2,
+  "q": "Skrip Selenium yang hanya mengisi form dan membaca layar tanpa akses kode aplikasi tergolong ...",
+  "opts": [
+   "manual dan grey box",
+   "automated dan black box",
+   "manual dan black box",
+   "automated dan white box"
+  ],
+  "ans": 1,
+  "e": "Skrip menjalankan langkah, tetapi tidak memakai pengetahuan struktur internal."
+ },
+ {
+  "id": "S124",
+  "topik": "Lintas Dimensi",
+  "level": 2,
+  "q": "Contoh kegiatan Quality Assurance (QA) dibanding testing adalah ...",
+  "opts": [
+   "menetapkan standar kerja dan mengaudit proses tim",
+   "membandingkan actual dan expected result untuk tiap test case yang dijalankan",
+   "mengeksekusi script Selenium",
+   "menjalankan test case di lingkungan uji dan mencatat setiap defect yang ditemukan"
+  ],
+  "ans": 0,
+  "e": "QA berfokus pada proses. Tiga pilihan lain adalah kegiatan pengujian (QC)."
+ },
+ {
+  "id": "S125",
+  "topik": "Lintas Dimensi",
+  "level": 2,
+  "q": "Komponen test case yang menentukan apakah sebuah pengujian lulus atau gagal adalah ...",
+  "opts": [
+   "tanggal pengujian dibuat dan nomor versi dokumennya",
+   "nama tester yang menjalankan dan jabatannya di tim pengujian",
+   "jumlah baris kode yang diuji oleh test case tersebut",
+   "expected result yang dibandingkan dengan actual result setelah test case dijalankan"
+  ],
+  "ans": 3,
+  "e": "Lulus bila sama, gagal bila berbeda."
+ },
+ {
+  "id": "S126",
+  "topik": "Lintas Dimensi",
+  "level": 2,
+  "q": "Alur setelah sebuah defect ditemukan dan diperbaiki yang paling sesuai adalah ...",
+  "opts": [
+   "regression pada seluruh sistem terlebih dahulu, lalu confirmation dianggap tidak diperlukan",
+   "confirmation testing pada defect yang diperbaiki, lalu regression pada bagian lain yang terdampak",
+   "beta testing oleh perwakilan user, lalu defect dianggap hilang bila tidak ada keluhan",
+   "hanya white box testing pada kode"
+  ],
+  "ans": 1,
+  "e": "Alur pengujian setelah perubahan: konfirmasi dulu, dampak kemudian."
+ },
+ {
+  "id": "S127",
+  "topik": "Lintas Dimensi",
+  "level": 2,
+  "q": "Pernyataan yang BENAR tentang kombinasi dimensi adalah ...",
+  "opts": [
+   "confirmation pasti manual dan pasti white box",
+   "regression pasti otomatis dan pasti black box",
+   "regression dapat dilakukan manual maupun otomatis",
+   "alpha pasti white box dan beta pasti black box"
+  ],
+  "ans": 2,
+  "e": "Dimensi Change-Related tidak menentukan label Automation atau Code Transparency."
+ },
+ {
+  "id": "S128",
+  "topik": "Lintas Dimensi",
+  "level": 2,
+  "q": "Manfaat memberi label empat dimensi pada sebuah pengujian adalah ...",
+  "opts": [
+   "pengujian otomatis menjadi lulus karena label membuat script tidak gagal",
+   "kode tidak perlu ditinjau lagi karena tiap dimensi sudah terwakili",
+   "jumlah defect otomatis berkurang karena tester menjadi lebih disiplin",
+   "tim memahami cara, informasi, tujuan, dan pelaku pengujian itu"
+  ],
+  "ans": 3,
+  "e": "Label adalah bahasa bersama, bukan jaminan kualitas."
+ },
+ {
+  "id": "S129",
+  "topik": "Lintas Dimensi",
+  "level": 2,
+  "q": "Pengujian white box dapat dilakukan secara manual karena ...",
+  "opts": [
+   "manual hanya dapat dipakai untuk black box karena white box membutuhkan tools",
+   "dimensi Automation dan Code Transparency saling independen, sehingga bisa digabung bebas",
+   "white box selalu otomatis karena kode hanya dapat dibaca oleh tools",
+   "white box tidak membutuhkan tester karena dijalankan oleh compiler"
+  ],
+  "ans": 1,
+  "e": "Misalnya tester membaca kode lalu menjalankan tiap jalur sendiri."
+ },
+ {
+  "id": "S130",
+  "topik": "Lintas Dimensi",
+  "level": 2,
+  "q": "Pernyataan yang SALAH tentang hubungan regression dengan dimensi lain adalah ...",
+  "opts": [
+   "regression dapat dirancang secara white box oleh developer",
+   "regression dapat dikerjakan oleh tim internal maupun perwakilan user",
+   "regression dapat dijalankan manual oleh tester",
+   "regression selalu otomatis dan selalu black box"
+  ],
+  "ans": 3,
+  "e": "Change-Related tidak mengunci label Automation, Code Transparency, maupun Testers."
+ },
+ {
+  "id": "S131",
+  "topik": "Automation",
+  "level": 3,
+  "q": "Sebuah tim punya 400 skrip Selenium yang terikat pada tampilan. Setelah redesign antarmuka, 380 skrip gagal, padahal aplikasi bekerja normal bagi manusia. Manajer menyimpulkan bahwa \"automation gagal\". Analisis yang paling dapat dipertahankan adalah ...",
+  "opts": [
+   "kegagalan massal membuktikan bahwa redesign memunculkan 380 defect baru yang harus dilaporkan ke developer",
+   "kegagalan massal berarti tester belum menjalankan pengujian manual sebelum membuat skrip, sehingga skrip salah dirancang",
+   "kegagalan massal menunjukkan biaya pemeliharaan script yang terikat UI, bukan bukti defect aplikasi atau kegagalan automation",
+   "kegagalan massal membuktikan bahwa Selenium tidak cocok untuk aplikasi web, sehingga seluruh skrip harus dibuang"
+  ],
+  "ans": 2,
+  "e": "Script yang terikat tampilan memang harus diperbarui ketika UI berubah. Itu kekurangan automated yang diketahui, bukan bukti defect."
+ },
+ {
+  "id": "S132",
+  "topik": "Automation",
+  "level": 3,
+  "q": "Perhatikan empat pernyataan.\n\nI. Automated testing menghilangkan kebutuhan akan test case.\nII. Tester yang mengikuti test case tertulis langkah demi langkah tetap melakukan manual testing.\nIII. Hasil eksekusi automation script tetap perlu ditafsirkan oleh tester.\nIV. Script yang memeriksa dashboard setelah login otomatis termasuk white box karena berbentuk kode.\n\nPernyataan yang benar adalah ...",
+  "opts": [
+   "III dan IV saja",
+   "I dan III saja",
+   "II dan III saja",
+   "II dan IV saja"
+  ],
+  "ans": 2,
+  "e": "Script tetap lahir dari test case (I salah). Yang menentukan manual atau automated adalah siapa yang menjalankan langkah, bukan ada tidaknya dokumen (II benar). Script tidak otomatis white box karena label itu bergantung pada pengetahuan tester tentang struktur internal (IV salah)."
+ },
+ {
+  "id": "S133",
+  "topik": "Automation",
+  "level": 3,
+  "q": "Sebuah tim memutuskan tidak mengotomatiskan penilaian apakah layar checkout \"enak digunakan\", dan memilih mengamati langsung beberapa pengguna mencobanya. Keputusan ini paling selaras dengan ...",
+  "opts": [
+   "aturan bahwa automated testing hanya boleh dipakai setelah rilis, karena sebelum rilis fitur pasti belum stabil",
+   "penilaian subjektif yang butuh manusia, sejalan dengan prinsip Agile tentang individuals and interactions",
+   "kebutuhan regression testing pada setiap build baru karena layar checkout berubah tiap hari",
+   "aturan bahwa manual testing wajib dipakai untuk semua pengujian antarmuka tanpa pengecualian apa pun, termasuk pengujian yang berulang setiap hari"
+  ],
+  "ans": 1,
+  "e": "Kenyamanan adalah penilaian subjektif. Prinsip Agile yang disinggung di slide menempatkan orang dan interaksinya di atas alat."
+ },
+ {
+  "id": "S134",
+  "topik": "Automation",
+  "level": 3,
+  "q": "Menjalankan sebuah test case secara manual membutuhkan 2 jam per eksekusi. Membuat script-nya memakan 30 jam, dan tiap eksekusi otomatis hanya membutuhkan 0,25 jam waktu tester (menjalankan dan memeriksa hasil). Jumlah eksekusi terkecil agar total biaya automated lebih murah daripada manual adalah ...",
+  "opts": [
+   "17",
+   "18",
+   "15",
+   "30"
+  ],
+  "ans": 1,
+  "e": "Manual 2n, automated 30 + 0,25n. Pada n = 17: 34 vs 34,25 (manual masih lebih murah). Pada n = 18: 36 vs 34,5 (automated lebih murah)."
+ },
+ {
+  "id": "S135",
+  "topik": "Automation",
+  "level": 3,
+  "q": "Sebuah skrip regression yang dijalankan 10 kali pada build yang sama tanpa perubahan apa pun lulus 7 kali dan gagal 3 kali. Kesimpulan yang paling tepat adalah ...",
+  "opts": [
+   "aplikasi memiliki defect yang muncul 30 persen dari waktu dan langsung dilaporkan ke developer",
+   "script atau lingkungan ujinya tidak andal, sehingga hasilnya belum layak dipakai sebagai sinyal defect",
+   "hasilnya normal untuk automated testing sehingga tidak perlu dianalisis karena fluktuasi 30 persen masih dalam batas wajar",
+   "skrip harus dihapus dan diganti dengan manual testing seluruhnya karena automated terbukti tidak berguna"
+  ],
+  "ans": 1,
+  "e": "Build tidak berubah tetapi hasil berubah-ubah, sehingga ada masalah pada script, data uji, atau lingkungan. Perlu diselidiki sebelum hasilnya dipakai."
+ },
+ {
+  "id": "S136",
+  "topik": "Automation",
+  "level": 3,
+  "q": "Di antara situasi berikut, yang BUKAN alasan yang masuk akal untuk mempertahankan sebuah pengujian sebagai manual adalah ...",
+  "opts": [
+   "pengujian menilai kenyamanan alur bagi pengguna baru yang baru pertama kali memakai aplikasi",
+   "pengujian berisi 30 langkah stabil yang dijalankan setiap minggu dan hasilnya objektif",
+   "pengujian berupa penjelajahan bebas tanpa skenario tetap yang hasilnya bergantung pada kejelian tester",
+   "pengujian hanya akan dijalankan sekali pada fitur yang akan dihapus bulan depan"
+  ],
+  "ans": 1,
+  "e": "Langkah stabil, objektif, dan berulang adalah profil ideal untuk automation. Tiga lainnya adalah kasus yang memang cocok manual."
+ },
+ {
+  "id": "S137",
+  "topik": "Automation",
+  "level": 3,
+  "q": "Tabel perbandingan di catatan memuat pasangan sifat manual dan automated. Pasangan yang TERTUKAR (salah) adalah ...",
+  "opts": [
+   "manual tidak harus membuat script, automated membutuhkan script",
+   "manual cocok untuk pengujian berulang, automated cocok untuk exploratory testing",
+   "manual bergantung pada pelaksanaan tester, automated bergantung pada script dan tools",
+   "manual cenderung lebih lambat untuk pengujian berulang, automated lebih cepat"
+  ],
+  "ans": 1,
+  "e": "Yang benar: manual cocok untuk exploratory, automated cocok untuk pengujian berulang. Pilihan itu menukarkannya."
+ },
+ {
+  "id": "S138",
+  "topik": "Automation",
+  "level": 3,
+  "q": "Sebuah skrip otomatis melaporkan 100 persen lulus untuk modul transfer dana. Risiko yang tetap ada adalah ...",
+  "opts": [
+   "hasil otomatis tidak dapat dipercaya sama sekali sehingga harus selalu diulang manual",
+   "hasil 100 persen lulus pasti berarti script itu rusak karena modul transfer selalu punya defect",
+   "skrip hanya memeriksa yang diprogramkan, sehingga kondisi yang tidak diperiksa bisa tetap cacat",
+   "modul transfer dana tidak pernah membutuhkan manual testing setelah script otomatis tersedia"
+  ],
+  "ans": 2,
+  "e": "Lulus berarti pemeriksaan yang ada terpenuhi, bukan bahwa tidak ada defect. Cakupan script menentukan apa yang diketahui."
+ },
+ {
+  "id": "S139",
+  "topik": "Automation",
+  "level": 3,
+  "q": "Seorang manajer mengusulkan: \"Otomatisasi semuanya, lalu kita tidak perlu tester lagi.\" Kelemahan usulan ini yang paling mendasar adalah ...",
+  "opts": [
+   "manusia tetap menentukan test case, memelihara script, dan menafsirkan hasil pengujian",
+   "hasil automated selalu lebih lambat dari manual pada pengujian berulang sekalipun",
+   "script hanya dapat dijalankan oleh pengguna akhir, bukan oleh tim pengujian internal",
+   "tools tidak pernah mampu menjalankan lebih dari satu test case dalam satu waktu sehingga suite besar mustahil dijalankan"
+  ],
+  "ans": 0,
+  "e": "Automation menggantikan eksekusi langkah, bukan peran manusia dalam merancang dan menilai."
+ },
+ {
+  "id": "S140",
+  "topik": "Automation",
+  "level": 3,
+  "q": "Pengujian T1 adalah skrip Selenium yang mengisi form login lalu memeriksa dashboard. Pengujian T2 adalah unit test JUnit yang memanggil method login() langsung dan memeriksa nilai kembaliannya. Perbedaan utama T1 dan T2 terletak pada dimensi ...",
+  "opts": [
+   "Testers, karena T1 alpha dan T2 beta",
+   "Automation, karena T1 manual dan T2 automated",
+   "Code Transparency, karena keduanya sama-sama automated",
+   "Change-Related, karena T1 regression dan T2 confirmation"
+  ],
+  "ans": 2,
+  "e": "Keduanya dijalankan tools. Yang berbeda: T1 hanya melihat input dan output (black box), T2 memanggil method internal (white box)."
+ },
+ {
+  "id": "S141",
+  "topik": "Automation",
+  "level": 3,
+  "q": "Pernyataan yang SALAH tentang pembagian peran pada automated testing adalah ...",
+  "opts": [
+   "tester menentukan test case yang akan diotomatisasi berdasarkan frekuensi dan stabilitasnya",
+   "tester atau automation engineer menulis dan memelihara script agar mengikuti perubahan aplikasi",
+   "tester memeriksa dan menafsirkan hasil eksekusi, termasuk membedakan defect dari script usang",
+   "tools menentukan sendiri test case yang perlu dijalankan, sesuai requirement dan prioritas bisnis"
+  ],
+  "ans": 3,
+  "e": "Tools menjalankan langkah, tetapi test case ditentukan manusia."
+ },
+ {
+  "id": "S142",
+  "topik": "Automation",
+  "level": 3,
+  "q": "Tim punya empat kandidat untuk diotomatisasi lebih dulu.\n\nA. 40 langkah, dijalankan setiap hari, bergantung pada layar yang akan didesain ulang minggu depan.\nB. 6 langkah, dijalankan setiap build (sekitar 20 kali sehari), alurnya stabil dan hasilnya objektif.\nC. 100 langkah, dijalankan sekali tiap kuartal, stabil.\nD. 30 langkah, dijalankan sebulan sekali, menilai kenyamanan visual.\n\nKandidat yang paling layak diotomatisasi lebih dulu adalah ...",
+  "opts": [
+   "A",
+   "D",
+   "C",
+   "B"
+  ],
+  "ans": 3,
+  "e": "B paling sering diulang, stabil, dan objektif, sehingga biaya script cepat terbayar. A akan usang, C jarang dijalankan, D subjektif."
+ },
+ {
+  "id": "S143",
+  "topik": "Automation",
+  "level": 3,
+  "q": "Seorang tester merekam 12 langkah pengisian form dengan alat perekam makro tanpa menulis kode, lalu memutar ulang rekaman itu pada setiap build dan memeriksa hasilnya. Label yang paling tepat pada dimensi Automation adalah ...",
+  "opts": [
+   "manual, karena tester sendiri yang merekam langkah dan tidak menulis kode program",
+   "manual, karena tester tetap memeriksa hasilnya setiap kali rekaman dijalankan ulang",
+   "automated, karena yang menjalankan langkah adalah alat perekam, bukan tester",
+   "tidak termasuk keduanya karena belum memakai framework"
+  ],
+  "ans": 2,
+  "e": "Kriterianya siapa yang menjalankan langkah. Alat yang memutar langkah adalah automation."
+ },
+ {
+  "id": "S144",
+  "topik": "Automation",
+  "level": 3,
+  "q": "Menjalankan sebuah test case secara manual membutuhkan 3 jam per eksekusi. Membuat script-nya 24 jam, dan tiap eksekusi otomatis membutuhkan 0,5 jam waktu tester. Jumlah eksekusi terkecil agar automated lebih murah dari manual adalah ...",
+  "opts": [
+   "8",
+   "9",
+   "12",
+   "10"
+  ],
+  "ans": 3,
+  "e": "Manual 3n, automated 24 + 0,5n. Pada n = 9: 27 vs 28,5 (manual lebih murah). Pada n = 10: 30 vs 29 (automated lebih murah)."
+ },
+ {
+  "id": "S145",
+  "topik": "Automation",
+  "level": 3,
+  "q": "Tim memiliki 240 test regression. Satu perubahan diperkirakan memengaruhi 15 persen suite. Bila tiap test dijalankan manual selama 5 menit, waktu untuk menjalankan bagian yang terdampak saja adalah ...",
+  "opts": [
+   "180 menit",
+   "36 menit",
+   "60 menit",
+   "1.200 menit"
+  ],
+  "ans": 0,
+  "e": "15 persen dari 240 adalah 36 test. 36 x 5 menit = 180 menit. Angka 1.200 menit adalah seluruh suite."
+ },
+ {
+  "id": "S146",
+  "topik": "Code Transparency",
+  "level": 3,
+  "q": "Tester menerima dokumen spesifikasi API (endpoint, format permintaan, format respons) tetapi tidak mendapat source code maupun penjelasan arsitektur internal. Pengujian berdasarkan dokumen itu paling tepat disebut ...",
+  "opts": [
+   "grey box, karena tester mengetahui struktur data respons yang dikirim oleh server",
+   "grey box, karena dokumen menjelaskan bagian dalam API",
+   "white box, karena tester mengetahui bagaimana endpoint dipanggil dan data apa yang dikembalikan",
+   "black box, karena dokumen hanya menjelaskan perilaku dari luar"
+  ],
+  "ans": 3,
+  "e": "Spesifikasi perilaku (kontrak input dan output) bukan struktur internal. Yang menggeser ke grey adalah informasi tentang bagaimana sistem tersusun di dalam."
+ },
+ {
+  "id": "S147",
+  "topik": "Code Transparency",
+  "level": 3,
+  "q": "Seorang tester membaca source code fungsi diskon untuk menentukan nilai input yang menarik, lalu mengetik nilai-nilai itu lewat form di browser. Pengujian ini paling tepat disebut ...",
+  "opts": [
+   "white box, karena rancangan test memakai pengetahuan tentang isi kode fungsi diskon",
+   "grey box, karena sebagian pengujian dilakukan dari luar dan sebagian memakai kode",
+   "black box, karena eksekusi dilakukan lewat antarmuka grafis dan bukan lewat kode",
+   "tidak termasuk dimensi Code Transparency karena pengujian berlangsung lewat browser"
+  ],
+  "ans": 0,
+  "e": "Label ditentukan oleh informasi yang dimiliki tester, bukan oleh pintu masuk eksekusi."
+ },
+ {
+  "id": "S148",
+  "topik": "Code Transparency",
+  "level": 3,
+  "q": "Tester tahu bahwa sesi pengguna disimpan di Redis dan tabel data utama di MySQL, tetapi belum pernah membuka kode. Ia login, logout, lalu memeriksa langsung di Redis apakah sesi benar-benar terhapus. Label yang paling tepat adalah ...",
+  "opts": [
+   "grey box",
+   "confirmation testing",
+   "white box, karena ia membaca data di Redis",
+   "black box, karena ia tidak membuka kode"
+  ],
+  "ans": 0,
+  "e": "Ia memakai pengetahuan sebagian tentang arsitektur internal tanpa memiliki akses ke seluruh kode."
+ },
+ {
+  "id": "S149",
+  "topik": "Code Transparency",
+  "level": 3,
+  "q": "Perhatikan potongan kode.\n\nif (stock > 0) {\n    if (isMember) { price = price * 0.9; }\n} else {\n    notify();\n}\n\nJumlah minimal test case agar setiap hasil true dan false pada kedua if dijalankan paling sedikit sekali adalah ...",
+  "opts": [
+   "4",
+   "6",
+   "2",
+   "3"
+  ],
+  "ans": 3,
+  "e": "Satu test: stock > 0 dan member (outer true, inner true). Satu test: stock > 0 dan bukan member (inner false). Satu test: stock = 0 (outer false). Inner false tidak mungkin dicapai bersamaan dengan outer false."
+ },
+ {
+  "id": "S150",
+  "topik": "Code Transparency",
+  "level": 3,
+  "q": "Perhatikan pernyataan.\n\nI. Grey box mensyaratkan tester mengetahui sebagian struktur internal atau arsitektur.\nII. Tester black box tetap boleh memegang dokumen requirement.\nIII. White box hanya dapat dilakukan pada level unit testing.\nIV. Black box tidak dapat dilakukan dengan tools otomatis.\n\nPernyataan yang benar adalah ...",
+  "opts": [
+   "II dan III saja",
+   "I dan II saja",
+   "III dan IV saja",
+   "I, II, dan IV saja"
+  ],
+  "ans": 1,
+  "e": "Black box tidak berarti tanpa requirement (II benar). White box bergantung pada pengetahuan kode, bukan pada level (III salah). Selenium adalah contoh black box otomatis (IV salah)."
+ },
+ {
+  "id": "S151",
+  "topik": "Code Transparency",
+  "level": 3,
+  "q": "Requirement: \"Diskon diberikan untuk belanja minimal Rp500.000.\" Kode yang ditulis developer: if (total > 500000). Pada input tepat 500.000, program tidak memberi diskon. Pendekatan yang paling mungkin mengenali hal itu sebagai defect adalah ...",
+  "opts": [
+   "tester yang hanya memastikan setiap cabang if pernah dijalankan",
+   "tester yang mengambil expected result dari requirement dan mencoba 500.000",
+   "tester yang mengambil expected result dari kode lalu mencoba nilai 500.001 dan nilai di atasnya",
+   "tester yang hanya memeriksa bahwa tidak ada error saat program berjalan"
+  ],
+  "ans": 1,
+  "e": "Hanya perbandingan dengan requirement yang menunjukkan bahwa 500.000 seharusnya mendapat diskon. Expected result yang diturunkan dari kode mengulang kesalahan kode itu."
+ },
+ {
+  "id": "S152",
+  "topik": "Code Transparency",
+  "level": 3,
+  "q": "Pernyataan yang paling tepat tentang hubungan white box dengan unit testing adalah ...",
+  "opts": [
+   "white box soal pengetahuan tester tentang kode, bukan identik dengan unit testing",
+   "white box hanya ada pada unit testing dan tidak pernah pada tingkat lain",
+   "white box hanya dapat dijalankan oleh pengguna akhir yang memegang source code aplikasi",
+   "unit testing selalu black box karena method diuji dari luar tanpa melihat isinya"
+  ],
+  "ans": 0,
+  "e": "Unit testing adalah tingkat pengujian. White box adalah dimensi informasi. Keduanya dapat bertemu, tetapi tidak identik."
+ },
+ {
+  "id": "S153",
+  "topik": "Code Transparency",
+  "level": 3,
+  "q": "Tester mengetahui bahwa layanan pembayaran memanggil layanan notifikasi, dan ia memastikan notifikasi terkirim dengan memeriksa log layanan notifikasi setelah melakukan pembayaran lewat aplikasi. Ia tidak pernah membaca source code. Label yang paling tepat adalah ...",
+  "opts": [
+   "white box, karena ia membaca log internal",
+   "black box, karena kode tidak dibuka",
+   "grey box",
+   "alpha testing"
+  ],
+  "ans": 2,
+  "e": "Pengetahuan tentang alur antar layanan adalah informasi arsitektural sebagian."
+ },
+ {
+  "id": "S154",
+  "topik": "Code Transparency",
+  "level": 3,
+  "q": "Pernyataan yang SALAH tentang black box testing adalah ...",
+  "opts": [
+   "tester tidak mengetahui struktur kode maupun arsitektur internal",
+   "pengujian dapat dijalankan manual maupun otomatis",
+   "tester wajib tidak mengetahui requirement agar pengujiannya objektif",
+   "hasil pengujian dibandingkan dengan requirement atau hasil yang diharapkan"
+  ],
+  "ans": 2,
+  "e": "Black box justru bergantung pada requirement sebagai acuan expected result."
+ },
+ {
+  "id": "S155",
+  "topik": "Code Transparency",
+  "level": 3,
+  "q": "Requirement mewajibkan validasi format email pada form pendaftaran, tetapi developer tidak pernah menulis kode validasinya. Pendekatan yang paling mungkin menemukan ketiadaan ini adalah ...",
+  "opts": [
+   "pengujian yang hanya menelusuri cabang dari kode yang sudah ada dan mengukur seberapa lengkap cakupannya",
+   "pengujian yang hanya memastikan tiap method yang sudah ditulis memiliki unit test yang lulus",
+   "pengujian yang hanya memeriksa kualitas penamaan variabel dan struktur kelas pada kode",
+   "pengujian yang merancang input dari requirement, karena kode validasinya sendiri tidak ada"
+  ],
+  "ans": 3,
+  "e": "Pengujian yang diturunkan dari kode tidak melihat cabang yang tidak ada. Yang berbasis requirement menanyakan apakah perilaku yang diminta benar-benar ada."
+ },
+ {
+  "id": "S156",
+  "topik": "Code Transparency",
+  "level": 3,
+  "q": "Tester yang sebelumnya manual, black box, regression, dan alpha menerima dokumen skema database dan memakainya untuk merancang pemeriksaan data. Label yang paling tepat setelah itu adalah ...",
+  "opts": [
+   "manual, grey box, confirmation, beta",
+   "manual, white box, regression, alpha",
+   "manual, grey box, regression, alpha",
+   "automated, grey box, regression, alpha"
+  ],
+  "ans": 2,
+  "e": "Hanya informasi internal yang berubah, jadi hanya dimensi Code Transparency yang berubah. Dimensi lain tetap."
+ },
+ {
+  "id": "S157",
+  "topik": "Code Transparency",
+  "level": 3,
+  "q": "Definisi dari slide kuliah yang paling tepat untuk grey box testing adalah ...",
+  "opts": [
+   "pengujian tanpa mengetahui struktur code namun mengetahui arsitektur code",
+   "pengujian dengan mengetahui requirement tetapi tidak boleh melihat tampilan aplikasi",
+   "pengujian dengan membuka sebagian struktur code dan arsitektur code, bukan seluruhnya",
+   "pengujian dengan membuka seluruh source code, tetapi hanya oleh sebagian tester"
+  ],
+  "ans": 2,
+  "e": "Slide mendefinisikan black box sebagai tidak mengetahui struktur maupun arsitektur code. Mengetahui arsitektur saja berarti sudah bukan black box."
+ },
+ {
+  "id": "S158",
+  "topik": "Code Transparency",
+  "level": 3,
+  "q": "Perhatikan empat kegiatan.\n\n1. Membaca kode untuk memilih input lalu mengetiknya di browser.\n2. Merancang input hanya dari dokumen requirement.\n3. Menulis unit test untuk setiap cabang yang terlihat di source code.\n4. Memeriksa tabel database karena diberi tahu aplikasi menyimpan data di sana.\n\nJumlah kegiatan yang tergolong white box adalah ...",
+  "opts": [
+   "2",
+   "3",
+   "1",
+   "4"
+  ],
+  "ans": 0,
+  "e": "Kegiatan 1 dan 3 memakai pengetahuan kode (white box). Kegiatan 2 black box. Kegiatan 4 grey box."
+ },
+ {
+  "id": "S159",
+  "topik": "Code Transparency",
+  "level": 3,
+  "q": "Tiga tester berbeda: P mengetahui skema database dan alur antar layanan, Q hanya memegang dokumen requirement, R membaca seluruh repositori kode. Urutan dari informasi internal paling banyak ke paling sedikit adalah ...",
+  "opts": [
+   "R, P, Q",
+   "R, Q, P",
+   "P, R, Q",
+   "Q, P, R"
+  ],
+  "ans": 0,
+  "e": "R white box, P grey box, Q black box."
+ },
+ {
+  "id": "S160",
+  "topik": "Change-Related",
+  "level": 3,
+  "q": "Bug: ekspor PDF gagal ketika nama pelanggan mengandung tanda petik (O'Brien). Developer memperbaiki.\n\nTester menjalankan: (a) ekspor PDF dengan nama O'Brien, (b) ekspor PDF dengan nama biasa, (c) ekspor Excel, (d) login.\n\nKegiatan yang tergolong regression adalah ...",
+  "opts": [
+   "(a) dan (b) saja; (c) dan (d) tidak diperlukan",
+   "semuanya (a), (b), (c), dan (d)",
+   "(c) dan (d) saja; (a) dan (b) sama-sama confirmation",
+   "(b), (c), dan (d); hanya (a) yang menjadi confirmation"
+  ],
+  "ans": 3,
+  "e": "Hanya test yang menemukan defect yang menjadi confirmation. Pemeriksaan pada fitur yang sama dengan kasus lain, serta fitur lain, memastikan hal yang sebelumnya berjalan tetap berjalan."
+ },
+ {
+  "id": "S161",
+  "topik": "Change-Related",
+  "level": 3,
+  "q": "Sepuluh test dijalankan sebelum dan sesudah sebuah perbaikan. Sebelum: TC-07 gagal, sembilan lainnya lulus. Sesudah: TC-07 lulus, tetapi TC-03 dan TC-09 gagal. Kesimpulan yang paling tepat adalah ...",
+  "opts": [
+   "perbaikan berhasil penuh karena TC-07 lulus dan hanya dua test lain yang gagal, yang dapat diperbaiki nanti",
+   "confirmation terpenuhi untuk TC-07, regression menemukan kegagalan baru pada TC-03 dan TC-09",
+   "TC-03 dan TC-09 adalah confirmation karena gagal setelah perbaikan dilakukan oleh developer",
+   "perbaikan gagal total karena sekarang ada dua test yang gagal, lebih banyak daripada sebelum perbaikan"
+  ],
+  "ans": 1,
+  "e": "TC-03 dan TC-09 sebelumnya lulus dan kini gagal, itu pola regression. TC-07 yang dulu gagal dan kini lulus adalah confirmation."
+ },
+ {
+  "id": "S162",
+  "topik": "Change-Related",
+  "level": 3,
+  "q": "Perhatikan pernyataan.\n\nI. Confirmation testing juga berlaku untuk penambahan fitur baru.\nII. Test case regression umumnya berasal dari pengujian yang sebelumnya lulus.\nIII. Regression testing hanya dilakukan setelah perbaikan bug.\nIV. Bila confirmation lulus, regression tidak perlu dilakukan.\n\nPernyataan yang benar adalah ...",
+  "opts": [
+   "I dan IV saja",
+   "I dan II saja",
+   "III dan IV saja",
+   "II dan III saja"
+  ],
+  "ans": 1,
+  "e": "Regression berlaku untuk semua jenis perubahan (III salah). Lulus confirmation tidak menjamin bagian lain aman (IV salah)."
+ },
+ {
+  "id": "S163",
+  "topik": "Change-Related",
+  "level": 3,
+  "q": "Sebuah perbaikan pada fungsi utilitas yang dipakai lima modul harus diuji, tetapi waktu hanya cukup untuk meregresi tiga modul. Langkah yang paling dapat dipertanggungjawabkan adalah ...",
+  "opts": [
+   "membatalkan perbaikan karena waktu tidak cukup untuk menguji kelima modul sekaligus",
+   "hanya menguji modul yang kodenya diubah developer karena modul lain pasti tidak terdampak",
+   "memilih tiga modul secara acak agar adil dan tidak ada modul yang diistimewakan oleh tim",
+   "memilih tiga modul paling bergantung dan paling kritis, lalu mencatat sisanya sebagai risiko"
+  ],
+  "ans": 3,
+  "e": "Cakupan regression ditentukan oleh keterkaitan dan risiko. Keterbatasan harus dicatat agar keputusan transparan."
+ },
+ {
+  "id": "S164",
+  "topik": "Change-Related",
+  "level": 3,
+  "q": "Re-test pada perbaikan bug pembayaran masih gagal, tetapi seluruh regression pada modul lain lulus. Kesimpulan yang paling tepat adalah ...",
+  "opts": [
+   "perbaikan dianggap berhasil karena modul lain tidak rusak dan itu bukti dampaknya aman",
+   "perbaikan belum menyelesaikan defect dan dikembalikan ke developer, regression bersih tidak mengubahnya",
+   "confirmation dan regression harus diulang dari awal dengan tester berbeda",
+   "defect ditutup dengan catatan perbaikan sebagian karena regression sudah bersih"
+  ],
+  "ans": 1,
+  "e": "Dua jenis pengujian menjawab pertanyaan berbeda. Regression yang bersih tidak menggantikan kegagalan confirmation."
+ },
+ {
+  "id": "S165",
+  "topik": "Change-Related",
+  "level": 3,
+  "q": "Setelah fitur wishlist ditambahkan tanpa mengubah satu baris pun di modul keranjang, tester tetap menjalankan test keranjang yang lama. Kegiatan itu adalah ...",
+  "opts": [
+   "beta testing, karena menguji ulang fitur lama bersama perwakilan pengguna",
+   "tidak diperlukan, karena modul keranjang tidak diubah sehingga pasti tidak terdampak",
+   "regression, karena fitur baru dapat memengaruhi fitur lama lewat data atau alur bersama",
+   "confirmation, karena fitur wishlist adalah perubahan yang harus diuji oleh tester"
+  ],
+  "ans": 2,
+  "e": "Tidak diubahnya kode keranjang tidak menjamin keranjang tidak terdampak."
+ },
+ {
+  "id": "S166",
+  "topik": "Change-Related",
+  "level": 3,
+  "q": "Perubahan: menambah kolom NIK dan memperbaiki salah ketik label \"Alamat\". Enam pemeriksaan dijalankan.\n\n1. Kolom NIK menerima 16 digit.\n2. Kolom NIK menolak kurang dari 16 digit.\n3. Kolom Nama lama tetap tersimpan.\n4. Label \"Alamat\" sudah benar.\n5. Pratinjau cetak tidak berubah.\n6. Login tetap berfungsi.\n\nJumlah pemeriksaan yang tergolong confirmation adalah ...",
+  "opts": [
+   "4",
+   "3",
+   "5",
+   "2"
+  ],
+  "ans": 1,
+  "e": "Pemeriksaan 1, 2, dan 4 mengonfirmasi perubahan. Pemeriksaan 3, 5, dan 6 memastikan bagian lain tidak terdampak (regression)."
+ },
+ {
+  "id": "S167",
+  "topik": "Change-Related",
+  "level": 3,
+  "q": "Pipeline otomatis menjalankan seluruh suite sekaligus: satu test yang gagal kemarin dan 499 test yang lulus kemarin. Pernyataan yang paling tepat adalah ...",
+  "opts": [
+   "seluruhnya regression karena dijalankan sebagai satu suite dalam satu pipeline otomatis",
+   "tidak dapat dilabeli karena dijalankan dalam satu proses yang tidak membedakan test",
+   "seluruhnya confirmation karena menguji perubahan terbaru pada build yang sama",
+   "satu test berperan sebagai confirmation, 499 lainnya regression, walau dijalankan sekaligus"
+  ],
+  "ans": 3,
+  "e": "Peran sebuah test ditentukan oleh hubungannya dengan perubahan dan riwayatnya, bukan oleh cara pengelompokan eksekusi."
+ },
+ {
+  "id": "S168",
+  "topik": "Change-Related",
+  "level": 3,
+  "q": "Perbaikan darurat harus naik produksi dalam 15 menit. Pendekatan yang paling masuk akal adalah ...",
+  "opts": [
+   "melewati semua pengujian karena waktu terbatas dan perbaikan dianggap sederhana",
+   "hanya menjalankan regression pada alur kritis tanpa confirmation perbaikan itu sendiri",
+   "confirmation pada perbaikan, lalu regression terbatas pada alur paling kritis saja",
+   "menjalankan seluruh regression manual sampai selesai walau melewati batas waktu"
+  ],
+  "ans": 2,
+  "e": "Waktu terbatas menuntut prioritas berdasarkan risiko, bukan menghapus pengujian atau melanggar batas waktu tanpa keputusan."
+ },
+ {
+  "id": "S169",
+  "topik": "Change-Related",
+  "level": 3,
+  "q": "Perbaikan bug B ternyata juga membuat bug A yang sudah lama dikenal tidak lagi muncul. Pernyataan yang paling tepat adalah ...",
+  "opts": [
+   "bug A harus dilaporkan sebagai defect baru karena perilakunya berubah tanpa direncanakan",
+   "bukan kegagalan regression, tetapi bug A tetap perlu dikonfirmasi lewat re-test sebelum ditutup",
+   "itu regression yang gagal karena ada perubahan perilaku yang tidak direncanakan",
+   "bug A otomatis dianggap selesai tanpa perlu dikonfirmasi karena sudah tidak muncul lagi"
+  ],
+  "ans": 1,
+  "e": "Regression mencari kerusakan pada hal yang tadinya berjalan. Hilangnya bug tidak boleh diterima tanpa konfirmasi."
+ },
+ {
+  "id": "S170",
+  "topik": "Change-Related",
+  "level": 3,
+  "q": "Syarat yang paling lengkap untuk menutup defect hasil perbaikan bug adalah ...",
+  "opts": [
+   "confirmation lulus dan regression pada area terdampak tidak meninggalkan defect baru",
+   "developer menyatakan perbaikan sudah selesai dan kode sudah digabung ke cabang utama",
+   "confirmation lulus pada lingkungan developer saja tanpa pemeriksaan bagian lain",
+   "seluruh test case di sistem dijalankan ulang secara manual oleh tester yang berbeda"
+  ],
+  "ans": 0,
+  "e": "Defect ditutup bila perbaikan terkonfirmasi dan tidak ada kerusakan baru yang terbuka akibat perubahan."
+ },
+ {
+  "id": "S171",
+  "topik": "Change-Related",
+  "level": 3,
+  "q": "Setelah login diperbaiki, tester menemukan dashboard gagal tampil setelah login. Developer berkata dashboard bukan bagian yang ia ubah. Tanggapan tester yang paling tepat adalah ...",
+  "opts": [
+   "menganggap defect itu milik tim lain dan tidak perlu dilaporkan sebagai bagian dari perbaikan",
+   "mengakui bahwa dashboard bukan masalah karena tidak diubah dan menyerahkannya ke tim lain",
+   "menghapus test dashboard agar suite tidak merah dan jadwal rilis tidak mundur",
+   "menunjukkan bukti dashboard lulus sebelum dan gagal sesudah perubahan, lalu melaporkannya sebagai regression"
+  ],
+  "ans": 3,
+  "e": "Kegagalan pada hal yang sebelumnya lulus adalah ciri regression. Argumentasi yang kuat memakai bukti yang bisa direproduksi."
+ },
+ {
+  "id": "S172",
+  "topik": "Change-Related",
+  "level": 3,
+  "q": "Sebuah perubahan memengaruhi 15 persen dari suite regression berisi 240 test. Bila tiap test otomatis berjalan 20 detik, waktu seluruh bagian terdampak adalah ...",
+  "opts": [
+   "20 menit",
+   "2 menit",
+   "12 menit",
+   "80 menit"
+  ],
+  "ans": 2,
+  "e": "15 persen dari 240 = 36 test. 36 x 20 detik = 720 detik = 12 menit."
+ },
+ {
+  "id": "S173",
+  "topik": "Testers",
+  "level": 3,
+  "q": "Tiga perwakilan pengguna diundang ke kantor developer untuk menguji build terbaru pada komputer kantor. Pernyataan yang paling tepat adalah ...",
+  "opts": [
+   "tidak dapat dilabeli karena unsur alpha dan beta bercampur antara lingkungan internal dan pelaku perwakilan pengguna",
+   "alpha testing, karena pengujian berlangsung di lingkungan internal developer",
+   "tetap beta testing, karena label ditentukan pelakunya walau kondisinya kurang nyata",
+   "alpha testing, karena build belum dirilis ke publik dan masih diuji di komputer kantor"
+  ],
+  "ans": 2,
+  "e": "Dimensi Testers dibedakan oleh siapa yang menguji. Lingkungan hanya karakteristik pendukung dan di sini membuat kondisinya kurang nyata."
+ },
+ {
+  "id": "S174",
+  "topik": "Testers",
+  "level": 3,
+  "q": "Perhatikan pernyataan.\n\nI. Alpha testing dilakukan oleh tester dari tim internal developer.\nII. Dalam Agile, beta testing hanya boleh dilakukan setelah seluruh increment selesai.\nIII. Perwakilan user yang menguji prototipe pada iterasi kedua sedang melakukan beta testing.\nIV. Alpha dan beta dibedakan terutama oleh tools yang dipakai.\n\nPernyataan yang benar adalah ...",
+  "opts": [
+   "II dan III saja",
+   "I dan IV saja",
+   "I, III, dan IV saja",
+   "I dan III saja"
+  ],
+  "ans": 3,
+  "e": "Beta dalam Agile tidak harus di akhir (II salah). Alpha dan beta dibedakan oleh pelaku, bukan tools (IV salah)."
+ },
+ {
+  "id": "S175",
+  "topik": "Testers",
+  "level": 3,
+  "q": "Perbedaan paling tepat antara beta testing dan acceptance testing pada peta model kuliah adalah ...",
+  "opts": [
+   "beta masuk dimensi Testers (siapa yang menguji), acceptance masuk Correctness (tingkat pengujian)",
+   "keduanya sama persis dan hanya berbeda nama menurut organisasi yang memakainya",
+   "beta berada di kelompok Efficiency, sedangkan acceptance di kelompok Usability",
+   "beta adalah tingkat pengujian di kelompok Correctness, sedangkan acceptance adalah dimensi Testers yang menjawab siapa pengujinya"
+  ],
+  "ans": 0,
+  "e": "Peta model memisahkan \"siapa yang menguji\" (alpha/beta) dari \"pada tingkat apa\" (unit, integration, system, acceptance)."
+ },
+ {
+  "id": "S176",
+  "topik": "Testers",
+  "level": 3,
+  "q": "Seorang developer menjalankan unit test untuk method yang baru ia tulis. Pada dimensi Testers pelakunya termasuk ..., sedangkan unit testing di peta model dikelompokkan pada ...",
+  "opts": [
+   "alpha; Correctness (positive testing)",
+   "beta; Correctness (positive testing)",
+   "beta; Reliability (negative testing)",
+   "alpha; Usability"
+  ],
+  "ans": 0,
+  "e": "Developer adalah tim internal sehingga alpha. Unit, integration, system, dan acceptance masuk kelompok Correctness."
+ },
+ {
+  "id": "S177",
+  "topik": "Testers",
+  "level": 3,
+  "q": "Tim QA yang dipekerjakan perusahaan pembuat aplikasi, terpisah dari programmer, menguji build di server uji internal sebelum diserahkan ke klien. Label Testers yang paling tepat adalah ...",
+  "opts": [
+   "alpha, karena mereka bagian tim internal developer walau bukan penulis kode",
+   "beta, karena mereka bukan penulis kode sehingga bertindak seperti pengguna",
+   "tidak dapat dilabeli karena QA berbeda dari developer",
+   "beta, karena mereka menguji dari luar tim programmer"
+  ],
+  "ans": 0,
+  "e": "Alpha berarti tim internal developer, bukan hanya orang yang menulis kodenya."
+ },
+ {
+  "id": "S178",
+  "topik": "Testers",
+  "level": 3,
+  "q": "Pada satu rilis, alpha testing menemukan 5 defect sedangkan beta testing menemukan 40 defect. Kesimpulan yang paling dapat dipertanggungjawabkan adalah ...",
+  "opts": [
+   "jumlah defect membuktikan beta lebih lama dari alpha",
+   "tidak otomatis berarti alpha buruk, karena beta membawa data dan kebiasaan nyata",
+   "beta testing selalu lebih akurat, sehingga alpha tidak perlu dilakukan lagi",
+   "alpha testing terbukti gagal dan sebaiknya ditiadakan"
+  ],
+  "ans": 1,
+  "e": "Pelaku, data, dan konteks pengujiannya berbeda. Perbandingan jumlah saja tidak menilai kualitas salah satunya."
+ },
+ {
+  "id": "S179",
+  "topik": "Testers",
+  "level": 3,
+  "q": "Dua perwakilan user pada beta testing memberi masukan yang saling bertentangan tentang urutan kolom pada layar transaksi. Langkah yang paling tepat adalah ...",
+  "opts": [
+   "mengikuti masukan dari perwakilan yang paling vokal karena dianggap paling mewakili pengguna",
+   "mengabaikan keduanya agar jadwal tidak terganggu dan memutuskan sendiri urutan kolomnya",
+   "membiarkan tester memilih berdasarkan selera pribadi karena tester paling paham aplikasi",
+   "menelaah kedua masukan terhadap tujuan pengguna dan requirement, lalu membawanya ke pemilik produk"
+  ],
+  "ans": 3,
+  "e": "Beta menghasilkan masukan, bukan keputusan. Keputusan diambil dengan dasar kebutuhan pengguna dan prioritas produk."
+ },
+ {
+  "id": "S180",
+  "topik": "Testers",
+  "level": 3,
+  "q": "Pada iterasi kedua, beta tester melaporkan bahwa istilah di menu stok membingungkan. Dibanding menemukannya di akhir proyek, keuntungan utama menemukannya sekarang adalah ...",
+  "opts": [
+   "perubahan dapat dilakukan sebelum banyak fitur dibangun di atasnya, sehingga lebih murah",
+   "tim internal tidak perlu lagi melakukan alpha testing pada iterasi berikutnya",
+   "istilah itu otomatis tidak lagi dianggap sebagai masalah setelah dilaporkan oleh perwakilan user",
+   "tidak perlu ada regression testing setelah perubahan istilah karena hanya teks yang berubah"
+  ],
+  "ans": 0,
+  "e": "Feedback awal mengurangi biaya perubahan. Perubahan apa pun tetap perlu diuji ulang."
+ },
+ {
+  "id": "S181",
+  "topik": "Testers",
+  "level": 3,
+  "q": "Tim QA milik klien, yang mewakili pengguna, menjalankan skrip otomatis lewat antarmuka web pada build iterasi keempat. Label pada dimensi Testers adalah ...",
+  "opts": [
+   "alpha, karena pengujian memakai skrip otomatis",
+   "alpha, karena pengujian dilakukan pada build yang belum dirilis",
+   "beta, karena pelakunya perwakilan user, apa pun alatnya",
+   "tidak ada, karena beta hanya manual"
+  ],
+  "ans": 2,
+  "e": "Dimensi Testers tidak ditentukan oleh tools. Automation dan Testers adalah dimensi berbeda."
+ },
+ {
+  "id": "S182",
+  "topik": "Testers",
+  "level": 3,
+  "q": "Pernyataan yang SALAH adalah ...",
+  "opts": [
+   "alpha testing dapat berupa regression testing otomatis",
+   "beta testing selalu manual karena user tidak memakai script",
+   "beta testing dapat dilakukan pada iterasi awal dalam Agile",
+   "alpha testing dapat dilakukan secara white box oleh developer"
+  ],
+  "ans": 1,
+  "e": "Label Testers tidak mengunci Automation maupun Code Transparency."
+ },
+ {
+  "id": "S183",
+  "topik": "Testers",
+  "level": 3,
+  "q": "Perhatikan empat kegiatan.\n\n1. Staf kasir klien mencoba fitur retur di tokonya sambil mencatat keluhan.\n2. Tim QA developer menjalankan regression suite tiap malam.\n3. Pelanggan pilot yang ditunjuk klien mencoba fitur baru dan memberi masukan.\n4. Developer men-debug fitur sebelum diserahkan.\n\nJumlah kegiatan yang tergolong beta testing adalah ...",
+  "opts": [
+   "3",
+   "4",
+   "1",
+   "2"
+  ],
+  "ans": 3,
+  "e": "Kegiatan 1 dan 3 dilakukan perwakilan user (beta). Kegiatan 2 dan 4 dilakukan tim internal developer (alpha)."
+ },
+ {
+  "id": "S184",
+  "topik": "Testers",
+  "level": 3,
+  "q": "Alpha testing pada sebuah build tidak menemukan defect sama sekali. Pernyataan yang paling tepat adalah ...",
+  "opts": [
+   "beta testing tidak diperlukan lagi karena build dinyatakan bebas defect oleh tim internal",
+   "alpha testing harus diulang sampai ada defect yang ditemukan oleh tim internal",
+   "beta testing tetap diperlukan karena user dapat menemukan masalah dari penggunaan nyata",
+   "beta testing hanya diperlukan bila alpha menemukan banyak defect pada fitur utama"
+  ],
+  "ans": 2,
+  "e": "Tidak menemukan defect tidak membuktikan tidak ada defect, dan beta menjawab pertanyaan kesesuaian dengan kebutuhan pengguna."
+ },
+ {
+  "id": "S185",
+  "topik": "Testers",
+  "level": 3,
+  "q": "Staf gudang klien menjalankan ulang sendiri skenario retur barang setelah bug retur diperbaiki, mengetik data di aplikasi dan mencatat hasilnya, tanpa mengetahui isi sistem. Label empat dimensi yang paling tepat adalah ...",
+  "opts": [
+   "manual, black box, confirmation, beta",
+   "manual, black box, regression, beta",
+   "manual, grey box, confirmation, alpha",
+   "automated, black box, confirmation, beta"
+  ],
+  "ans": 0,
+  "e": "Mengetik sendiri = manual. Tanpa mengetahui isi = black box. Menjalankan ulang skenario yang dulu gagal = confirmation. Staf klien = beta."
+ },
+ {
+  "id": "S186",
+  "topik": "Testers",
+  "level": 3,
+  "q": "Pasangan yang benar tentang fokus alpha dan beta adalah ...",
+  "opts": [
+   "alpha: menemukan masalah internal; beta: memperoleh feedback dari penggunaan",
+   "alpha dan beta: memastikan tidak ada defect pada seluruh sistem",
+   "alpha: memperoleh feedback dari pengguna; beta: menemukan masalah secara internal",
+   "alpha: menilai kepuasan pengguna jangka panjang; beta: menilai kode"
+  ],
+  "ans": 0,
+  "e": "Pasangan lain menukar peran atau menambahkan klaim yang tidak sesuai dengan catatan."
+ },
+ {
+  "id": "S187",
+  "topik": "Lintas Dimensi",
+  "level": 3,
+  "q": "Developer menulis automated test yang gagal sebelum perbaikan dan lulus sesudahnya, dengan memanggil method yang diperbaiki secara langsung. Label empat dimensi yang paling tepat adalah ...",
+  "opts": [
+   "automated, white box, regression, alpha",
+   "automated, white box, confirmation, alpha",
+   "manual, white box, confirmation, alpha",
+   "automated, black box, confirmation, beta"
+  ],
+  "ans": 1,
+  "e": "Skrip = automated. Memanggil method langsung = white box. Test yang dulu gagal dan kini lulus = confirmation. Developer = alpha."
+ },
+ {
+  "id": "S188",
+  "topik": "Lintas Dimensi",
+  "level": 3,
+  "q": "Perhatikan tabel pelabelan berikut.\n\nBaris 1: skrip Selenium mengisi form = automated, black box\nBaris 2: unit test tiap cabang oleh developer = automated, white box\nBaris 3: staf klien mencoba aplikasi = manual, beta\nBaris 4: tester menjalankan ulang test yang gagal setelah diperbaiki = regression, manual\n\nBaris yang pelabelannya keliru adalah ...",
+  "opts": [
+   "baris 1",
+   "baris 4",
+   "baris 2",
+   "baris 3"
+  ],
+  "ans": 1,
+  "e": "Menjalankan ulang test yang dulu gagal adalah confirmation. Regression memeriksa bagian lain yang sebelumnya lulus."
+ },
+ {
+  "id": "S189",
+  "topik": "Lintas Dimensi",
+  "level": 3,
+  "q": "Tim QA klien yang mewakili pengguna, diberi diagram arsitektur sistem, menjalankan sendiri skenario invoice yang dulu lulus setelah perubahan harga. Label empat dimensi yang paling tepat adalah ...",
+  "opts": [
+   "automated, grey box, regression, beta",
+   "manual, grey box, regression, beta",
+   "manual, white box, regression, beta",
+   "manual, grey box, confirmation, alpha"
+  ],
+  "ans": 1,
+  "e": "Menjalankan sendiri = manual. Mengetahui arsitektur tanpa kode = grey. Skenario yang dulu lulus = regression. Mewakili pengguna = beta."
+ },
+ {
+  "id": "S190",
+  "topik": "Lintas Dimensi",
+  "level": 3,
+  "q": "Kalimat: \"Tester menjalankan kembali skenario checkout yang sebelumnya lulus semua, setelah ada pembaruan.\" Dimensi yang dapat ditentukan dari kalimat itu saja adalah ...",
+  "opts": [
+   "hanya Change-Related (regression)",
+   "Automation dan Change-Related",
+   "keempat dimensi",
+   "Code Transparency dan Testers"
+  ],
+  "ans": 0,
+  "e": "Kalimat tidak menyebut siapa yang menjalankan langkah, seberapa banyak tester tahu kode, atau siapa pelaku pengujiannya."
+ },
+ {
+  "id": "S191",
+  "topik": "Lintas Dimensi",
+  "level": 3,
+  "q": "Kombinasi label unik yang mungkin dibentuk dari empat dimensi (Automation 2 pilihan, Code Transparency 3 pilihan, Change-Related 2 pilihan, Testers 2 pilihan) adalah ...",
+  "opts": [
+   "12",
+   "24",
+   "36",
+   "9"
+  ],
+  "ans": 1,
+  "e": "2 x 3 x 2 x 2 = 24."
+ },
+ {
+  "id": "S192",
+  "topik": "Lintas Dimensi",
+  "level": 3,
+  "q": "Perhatikan lima kegiatan.\n\n1. Menyusun prosedur review kode untuk seluruh tim.\n2. Menjalankan test login dan mencatat hasilnya.\n3. Mengaudit kepatuhan proses terhadap standar internal.\n4. Membandingkan actual dan expected result pada TC-15.\n5. Menginspeksi dokumen desain sebelum implementasi.\n\nJumlah kegiatan yang merupakan testing (menjalankan software untuk menilai hasilnya) adalah ...",
+  "opts": [
+   "3",
+   "1",
+   "4",
+   "2"
+  ],
+  "ans": 3,
+  "e": "Kegiatan 2 dan 4 adalah testing. Kegiatan 1 dan 3 adalah QA (proses). Kegiatan 5 adalah QC berupa inspeksi, tetapi tidak menjalankan software."
+ },
+ {
+  "id": "S193",
+  "topik": "Lintas Dimensi",
+  "level": 3,
+  "q": "Pada peta model slide, unit testing, integration testing, system testing, dan acceptance testing dikelompokkan sebagai bagian dari ...",
+  "opts": [
+   "Change-Related",
+   "#2 Reliability (negative testing)",
+   "Testers",
+   "#1 Correctness (positive testing)"
+  ],
+  "ans": 3,
+  "e": "Keempatnya adalah tingkat pengujian pada kelompok Correctness. Testers dan Change-Related adalah dimensi lain."
+ },
+ {
+  "id": "S194",
+  "topik": "Lintas Dimensi",
+  "level": 3,
+  "q": "Setelah menerima build perbaikan, urutan kegiatan yang paling logis adalah ...",
+  "opts": [
+   "melaporkan hasil, confirmation, regression, lalu mencatat defect baru",
+   "mencatat defect baru, melaporkan hasil, confirmation, lalu regression",
+   "confirmation, regression area terdampak, mencatat defect baru, lalu melaporkan hasil",
+   "regression seluruh sistem, melaporkan hasil, confirmation pada defect, lalu mencatat defect baru"
+  ],
+  "ans": 2,
+  "e": "Konfirmasi dulu, baru dampak. Temuan baru dicatat sebelum hasil dilaporkan."
+ },
+ {
+  "id": "S195",
+  "topik": "Lintas Dimensi",
+  "level": 3,
+  "q": "Kalimat yang mengandung kontradiksi label adalah ...",
+  "opts": [
+   "\"Tester white box menjalankan pengujian secara manual lewat browser.\"",
+   "\"Tester grey box tahu aplikasi memakai database, tetapi tidak membuka kodenya.\"",
+   "\"Tester black box menjalankan skrip otomatis melalui antarmuka pengguna.\"",
+   "\"Tester black box membaca source code untuk memilih input pengujian.\""
+  ],
+  "ans": 3,
+  "e": "Black box berarti tidak mengetahui struktur kode. Membaca kode untuk memilih input adalah white box."
+ },
+ {
+  "id": "S196",
+  "topik": "Lintas Dimensi",
+  "level": 3,
+  "q": "Tim berkata: \"Kami tidak melakukan white box testing karena semua pengujian kami otomatis.\" Tanggapan yang paling tepat adalah ...",
+  "opts": [
+   "salah, karena automated selalu white box dan setiap script otomatis membaca kode",
+   "benar, karena white box hanya dapat dilakukan manual oleh tester yang membaca kode",
+   "keduanya bukan lawan: automated soal siapa yang menjalankan, white box soal seberapa banyak tester tahu kode",
+   "benar, karena automated selalu black box sehingga tidak mungkin memakai pengetahuan kode"
+  ],
+  "ans": 2,
+  "e": "Automation dan Code Transparency adalah dimensi yang berbeda. Unit test otomatis adalah contoh automated sekaligus white box."
+ },
+ {
+  "id": "S197",
+  "topik": "Lintas Dimensi",
+  "level": 3,
+  "q": "Pernyataan yang SALAH tentang model empat dimensi adalah ...",
+  "opts": [
+   "Automation menjawab bagaimana langkah pengujian dijalankan: oleh manusia atau tools",
+   "Code Transparency menjawab seberapa banyak tester tahu kode dan struktur internal",
+   "Testers menjawab siapa pelaku pengujian: tim internal atau perwakilan user",
+   "keempat dimensi adalah tingkat pengujian: unit, integration, system, acceptance"
+  ],
+  "ans": 3,
+  "e": "Unit, integration, system, dan acceptance adalah tingkat pada kelompok Correctness, bukan empat dimensi yang dibahas."
+ },
+ {
+  "id": "S198",
+  "topik": "Lintas Dimensi",
+  "level": 3,
+  "q": "Tim QA klien yang mewakili pengguna menjalankan skrip otomatis hanya lewat API publik, tanpa kode, pada build iterasi keempat untuk memastikan fitur lama tetap berjalan. Label empat dimensi yang paling tepat adalah ...",
+  "opts": [
+   "automated, black box, regression, beta",
+   "manual, black box, regression, beta",
+   "automated, black box, confirmation, alpha",
+   "automated, white box, regression, beta"
+  ],
+  "ans": 0,
+  "e": "Skrip = automated. Hanya antarmuka publik = black box. Fitur lama tetap berjalan = regression. Pelaku klien = beta."
+ },
+ {
+  "id": "S199",
+  "topik": "Lintas Dimensi",
+  "level": 3,
+  "q": "Pengujian X: manual, white box, confirmation, alpha. Pengujian Y: automated, white box, regression, alpha. Jumlah dimensi yang labelnya sama antara X dan Y adalah ...",
+  "opts": [
+   "2",
+   "3",
+   "4",
+   "1"
+  ],
+  "ans": 0,
+  "e": "Code Transparency (white box) dan Testers (alpha) sama. Automation dan Change-Related berbeda."
+ },
+ {
+  "id": "S200",
+  "topik": "Lintas Dimensi",
+  "level": 3,
+  "q": "Tiga hari berturut-turut seluruh skrip regression otomatis lulus. Manajer menyimpulkan \"produk pasti bebas defect\". Kesalahan penalaran yang paling mendasar adalah ...",
+  "opts": [
+   "lulus hanya menunjukkan tidak ada defect pada hal yang diuji, bukan ketiadaan defect secara umum",
+   "hasil otomatis tidak boleh dipakai sebagai dasar keputusan apa pun oleh manajer",
+   "regression otomatis tidak pernah dapat lulus tiga hari berturut-turut tanpa ada perubahan pada aplikasi",
+   "produk hanya bebas defect bila seluruh fiturnya diuji manual oleh tim internal"
+  ],
+  "ans": 0,
+  "e": "Pengujian menunjukkan keberadaan defect, bukan ketiadaannya. Cakupan test menentukan apa yang sebenarnya dikonfirmasi."
+ }
+]

@@ -1,0 +1,1684 @@
+[
+ {
+  "id": "E01",
+  "topik": "Code Transparency",
+  "jenis": "Test case",
+  "level": 1,
+  "waktu": 12,
+  "soal": "Sebuah halaman login memiliki aturan berikut:\n\n- Username wajib diisi.\n- Password wajib diisi dan minimal 6 karakter.\n- Kombinasi username dan password yang benar masuk ke dashboard.\n- Setelah 3 kali salah password berturut-turut, akun dikunci 15 menit.\n\nAnda menguji **tanpa mengetahui kode** (black box). Rancang minimal **8 test case** dalam bentuk tabel (ID, kondisi/input, expected result).",
+  "kunci": "Pengujian ini **black box**: test diturunkan dari requirement, bukan dari kode.\n\n| ID | Input / kondisi | Expected result |\n|---|---|---|\n| TC-01 | Username dan password benar | Masuk ke dashboard |\n| TC-02 | Username benar, password salah | Login ditolak, pesan kesalahan, percobaan gagal bertambah satu |\n| TC-03 | Username kosong, password terisi | Pesan validasi \"username wajib diisi\" |\n| TC-04 | Password kosong, username terisi | Pesan validasi \"password wajib diisi\" |\n| TC-05 | Password 5 karakter (di bawah batas) | Pesan \"minimal 6 karakter\" |\n| TC-06 | Password tepat 6 karakter dan benar | Masuk ke dashboard (nilai batas) |\n| TC-07 | Tiga kali password salah berturut-turut | Akun dikunci 15 menit, pesan akun terkunci |\n| TC-08 | Saat akun terkunci, masukkan password yang benar | Tetap ditolak sampai 15 menit berlalu |\n| TC-09 | Dua kali salah, lalu sekali benar | Masuk ke dashboard (hitungan gagal tidak mengunci) |\n| TC-10 | Setelah 15 menit berlalu, login dengan password benar | Masuk ke dashboard |\n\nSetiap test memiliki **expected result yang spesifik**, mencakup input valid, tidak valid, kosong, nilai batas, dan aturan penguncian.",
+  "rubrik": [
+   {
+    "teks": "Tabel berisi ID, input/kondisi, dan expected result untuk tiap test",
+    "poin": 3
+   },
+   {
+    "teks": "Mencakup kasus valid dan tidak valid",
+    "poin": 2
+   },
+   {
+    "teks": "Mencakup input kosong untuk username dan password",
+    "poin": 2
+   },
+   {
+    "teks": "Mencakup nilai batas password 5 dan 6 karakter",
+    "poin": 2
+   },
+   {
+    "teks": "Mencakup aturan penguncian tiga kali salah dan sikap saat terkunci",
+    "poin": 3
+   },
+   {
+    "teks": "Menyatakan bahwa pengujian bersifat black box karena dasarnya requirement",
+    "poin": 1
+   }
+  ]
+ },
+ {
+  "id": "E02",
+  "topik": "Code Transparency",
+  "jenis": "Test case",
+  "level": 2,
+  "waktu": 18,
+  "soal": "Fitur transfer antarbank memiliki aturan:\n\n- Nominal minimal **Rp10.000** dan maksimal **Rp25.000.000** per transaksi.\n- Biaya transfer **Rp2.500** dibebankan ke pengirim.\n- Transfer hanya berhasil bila **saldo >= nominal + biaya**.\n\nRancang test case **black box** yang menguji nilai batas nominal dan kecukupan saldo. Cantumkan data uji dan expected result tiap test. Minimal 10 test case.",
+  "kunci": "Fokus pada **nilai batas** nominal (di bawah, tepat, di atas) dan batas saldo.\n\n| ID | Nominal | Saldo | Expected result |\n|---|---|---|---|\n| TC-01 | 9.999 | 1.000.000 | Ditolak, di bawah minimum |\n| TC-02 | 10.000 | 1.000.000 | Berhasil (batas bawah) |\n| TC-03 | 10.001 | 1.000.000 | Berhasil |\n| TC-04 | 24.999.999 | 30.000.000 | Berhasil |\n| TC-05 | 25.000.000 | 30.000.000 | Berhasil (batas atas) |\n| TC-06 | 25.000.001 | 30.000.000 | Ditolak, di atas maksimum |\n| TC-07 | 100.000 | 102.500 | Berhasil (saldo tepat = nominal + biaya) |\n| TC-08 | 100.000 | 102.499 | Ditolak, saldo kurang Rp1 |\n| TC-09 | 100.000 | 100.000 | Ditolak, saldo tidak mencukupi biaya |\n| TC-10 | 0 | 1.000.000 | Ditolak, di bawah minimum |\n| TC-11 | -50.000 | 1.000.000 | Ditolak, nominal tidak valid |\n| TC-12 | \"abc\" atau kosong | 1.000.000 | Ditolak dengan pesan validasi format |\n\nCatatan: TC-07 dan TC-08 penting karena menguji bahwa **biaya ikut dihitung**. Penguji yang hanya membandingkan saldo dengan nominal akan melewatkan cacat ini.",
+  "rubrik": [
+   {
+    "teks": "Menguji batas bawah dengan tiga nilai: di bawah, tepat, di atas",
+    "poin": 2
+   },
+   {
+    "teks": "Menguji batas atas dengan tiga nilai",
+    "poin": 2
+   },
+   {
+    "teks": "Menguji saldo tepat sama dengan nominal ditambah biaya, dan kurang Rp1",
+    "poin": 3
+   },
+   {
+    "teks": "Menguji nominal tidak valid: nol, negatif, bukan angka",
+    "poin": 2
+   },
+   {
+    "teks": "Tiap test memiliki data uji dan expected result yang jelas",
+    "poin": 1
+   }
+  ]
+ },
+ {
+  "id": "E03",
+  "topik": "Code Transparency",
+  "jenis": "Test case",
+  "level": 2,
+  "waktu": 15,
+  "soal": "Formulir registrasi memiliki aturan:\n\n- Nama: 3 sampai 50 karakter.\n- Email: format valid dan belum terdaftar.\n- Password: 8 sampai 20 karakter, minimal satu angka dan satu huruf kapital.\n\nRancang test case black box (minimal 10) yang membagi input menjadi kelompok **valid** dan **tidak valid**, lalu pilih wakil dari tiap kelompok.",
+  "kunci": "Pecah tiap field menjadi kelompok input, lalu uji satu wakil per kelompok ditambah nilai batas.\n\n| Field | Kelompok valid | Kelompok tidak valid |\n|---|---|---|\n| Nama | 3 sampai 50 karakter | kosong, 1 sampai 2 karakter, lebih dari 50 karakter |\n| Email | format benar dan belum terdaftar | tanpa @, tanpa domain, sudah terdaftar, kosong |\n| Password | 8 sampai 20 karakter, ada angka dan kapital | kurang dari 8, lebih dari 20, tanpa angka, tanpa kapital |\n\nContoh test case:\n\n| ID | Input | Expected |\n|---|---|---|\n| TC-01 | Semua field valid | Registrasi berhasil |\n| TC-02 | Nama 2 karakter | Ditolak, nama terlalu pendek |\n| TC-03 | Nama 3 karakter | Diterima (batas bawah) |\n| TC-04 | Nama 51 karakter | Ditolak (di atas batas) |\n| TC-05 | Email tanpa tanda @ | Ditolak, format email salah |\n| TC-06 | Email yang sudah terdaftar | Ditolak, email sudah dipakai |\n| TC-07 | Password 7 karakter | Ditolak |\n| TC-08 | Password 8 karakter valid | Diterima (batas bawah) |\n| TC-09 | Password 21 karakter | Ditolak |\n| TC-10 | Password tanpa angka | Ditolak |\n| TC-11 | Password tanpa huruf kapital | Ditolak |\n\nPrinsip penting: **uji satu pelanggaran per test** agar penyebab kegagalan jelas. Test yang melanggar dua aturan sekaligus menyulitkan analisis.",
+  "rubrik": [
+   {
+    "teks": "Membagi tiap field menjadi kelompok valid dan tidak valid",
+    "poin": 3
+   },
+   {
+    "teks": "Memuat nilai batas panjang nama dan password",
+    "poin": 3
+   },
+   {
+    "teks": "Memuat kasus email format salah dan email duplikat",
+    "poin": 2
+   },
+   {
+    "teks": "Setiap test hanya melanggar satu aturan",
+    "poin": 1
+   },
+   {
+    "teks": "Expected result jelas pada tiap test",
+    "poin": 1
+   }
+  ]
+ },
+ {
+  "id": "E04",
+  "topik": "Code Transparency",
+  "jenis": "Test case",
+  "level": 2,
+  "waktu": 15,
+  "soal": "Kalkulator ongkir menghitung tarif berdasarkan berat paket:\n\n| Berat | Tarif |\n|---|---|\n| sampai dengan 1 kg | Rp10.000 |\n| lebih dari 1 kg sampai 5 kg | Rp25.000 |\n| lebih dari 5 kg sampai 10 kg | Rp40.000 |\n| lebih dari 10 kg | ditolak (di luar layanan) |\n\nRancang test case black box untuk **nilai batas** tiap rentang. Minimal 10 test case beserta expected result.",
+  "kunci": "Batas yang perlu dicoba: 1, 5, dan 10 kg, masing-masing tepat di batas, sedikit di atas, dan sedikit di bawah.\n\n| ID | Berat | Expected |\n|---|---|---|\n| TC-01 | 0,5 kg | Rp10.000 |\n| TC-02 | 1 kg | Rp10.000 (tepat di batas, termasuk rentang pertama) |\n| TC-03 | 1,01 kg | Rp25.000 (di atas batas) |\n| TC-04 | 5 kg | Rp25.000 |\n| TC-05 | 5,01 kg | Rp40.000 |\n| TC-06 | 10 kg | Rp40.000 |\n| TC-07 | 10,01 kg | Ditolak, di luar layanan |\n| TC-08 | 0 kg | Ditolak atau pesan berat tidak valid |\n| TC-09 | -1 kg | Ditolak, nilai tidak valid |\n| TC-10 | \"dua kilo\" | Ditolak, format tidak valid |\n\nCatatan: kalimat \"sampai dengan\" berarti batas **termasuk** rentang bawah. Salah membaca kalimat ini adalah sumber cacat nilai batas yang paling sering.",
+  "rubrik": [
+   {
+    "teks": "Menguji ketiga batas (1, 5, 10 kg)",
+    "poin": 3
+   },
+   {
+    "teks": "Untuk tiap batas ada nilai tepat dan nilai tepat di atasnya",
+    "poin": 3
+   },
+   {
+    "teks": "Mengerti bahwa batas atas tiap rentang termasuk rentang tersebut",
+    "poin": 2
+   },
+   {
+    "teks": "Menguji nilai tidak valid: nol, negatif, bukan angka",
+    "poin": 1
+   },
+   {
+    "teks": "Expected result spesifik",
+    "poin": 1
+   }
+  ]
+ },
+ {
+  "id": "E05",
+  "topik": "Code Transparency",
+  "jenis": "Test case",
+  "level": 3,
+  "waktu": 20,
+  "soal": "Fitur unggah foto profil memiliki aturan:\n\n- Format yang diterima: **JPG dan PNG**.\n- Ukuran file **maksimal 2 MB**.\n- Resolusi minimal **200 x 200 piksel**.\n- Satu pengguna hanya memiliki satu foto aktif.\n\nRancang minimal **12 test case black box** yang mencakup kasus normal, nilai batas, dan kasus tidak biasa. Jelaskan mengapa tiap kasus tidak biasa penting.",
+  "kunci": "| ID | Kondisi | Expected | Mengapa penting |\n|---|---|---|---|\n| TC-01 | JPG, 500 KB, 400x400 | Berhasil | Jalur normal |\n| TC-02 | PNG, 500 KB, 400x400 | Berhasil | Format kedua yang diterima |\n| TC-03 | GIF, 500 KB | Ditolak, format tidak didukung | Format di luar daftar |\n| TC-04 | Ekstensi huruf besar (.PNG, .JPG) | Berhasil | Pemeriksaan ekstensi tidak sensitif huruf |\n| TC-05 | File PDF yang diganti nama menjadi .jpg | Ditolak | Validasi berdasarkan isi file, bukan hanya nama |\n| TC-06 | Tepat 2 MB (2.097.152 byte) | Berhasil | Batas atas ukuran |\n| TC-07 | 2 MB + 1 byte | Ditolak | Tepat di atas batas |\n| TC-08 | Resolusi 200x200 | Berhasil | Batas bawah resolusi |\n| TC-09 | Resolusi 199x200 | Ditolak | Satu sisi di bawah batas |\n| TC-10 | File 0 byte | Ditolak dengan pesan jelas | Berkas kosong tidak boleh membuat sistem error |\n| TC-11 | Nama file memuat spasi, tanda kutip, atau karakter non-Latin | Berhasil atau ditolak dengan pesan rapi | Penanganan karakter khusus |\n| TC-12 | Unggah foto baru saat sudah ada foto aktif | Foto lama tergantikan, hanya satu foto aktif | Aturan satu foto aktif |\n| TC-13 | Koneksi diputus di tengah unggah | Pesan gagal, foto lama tetap utuh | Kegagalan tidak merusak data lama |\n| TC-14 | Klik tombol unggah dua kali dengan cepat | Hanya satu foto tersimpan | Pengiriman ganda |\n\nPola jawaban yang baik: untuk tiap aturan ada **tepat di batas** dan **sedikit melewati batas**, lalu ditambah kasus yang jarang dipikirkan pengguna biasa.",
+  "rubrik": [
+   {
+    "teks": "Kasus normal untuk kedua format",
+    "poin": 2
+   },
+   {
+    "teks": "Nilai batas ukuran (tepat dan melewati)",
+    "poin": 2
+   },
+   {
+    "teks": "Nilai batas resolusi",
+    "poin": 2
+   },
+   {
+    "teks": "Format tidak valid, termasuk file yang diganti ekstensinya",
+    "poin": 2
+   },
+   {
+    "teks": "Kasus tidak biasa: file kosong, karakter khusus, koneksi putus, klik ganda",
+    "poin": 2
+   },
+   {
+    "teks": "Menjelaskan alasan pentingnya kasus tidak biasa",
+    "poin": 1
+   },
+   {
+    "teks": "Menguji aturan satu foto aktif",
+    "poin": 1
+   }
+  ]
+ },
+ {
+  "id": "E06",
+  "topik": "Code Transparency",
+  "jenis": "Test case",
+  "level": 3,
+  "waktu": 20,
+  "soal": "Fitur lupa password bekerja begini:\n\n1. Pengguna memasukkan email, sistem mengirim **tautan reset**.\n2. Tautan **berlaku 30 menit** dan **hanya dapat dipakai satu kali**.\n3. Password baru **tidak boleh sama dengan 3 password terakhir**.\n4. Bila email tidak terdaftar, sistem **tetap menampilkan pesan umum yang sama** (tidak membocorkan apakah email ada).\n\nRancang minimal **10 test case black box**, termasuk kasus negatif dan kasus keamanan sederhana.",
+  "kunci": "| ID | Skenario | Expected |\n|---|---|---|\n| TC-01 | Email terdaftar | Pesan umum tampil, email berisi tautan |\n| TC-02 | Email tidak terdaftar | Pesan umum yang **sama persis**, tidak ada email terkirim |\n| TC-03 | Email kosong atau format salah | Pesan validasi |\n| TC-04 | Buka tautan pada menit ke-29 | Form password baru tampil |\n| TC-05 | Buka tautan pada menit ke-31 | Ditolak, tautan kedaluwarsa |\n| TC-06 | Pakai tautan yang sama dua kali (setelah sukses) | Pemakaian kedua ditolak |\n| TC-07 | Ubah satu karakter pada token di tautan | Ditolak, token tidak valid |\n| TC-08 | Password baru sama dengan password saat ini | Ditolak |\n| TC-09 | Password baru sama dengan password 3 terakhir | Ditolak |\n| TC-10 | Password baru berbeda dari 3 terakhir dan memenuhi aturan | Berhasil, login dengan password baru berhasil |\n| TC-11 | Login dengan password lama setelah reset | Ditolak |\n| TC-12 | Minta tautan dua kali, pakai tautan pertama | Perilaku sesuai requirement (umumnya tautan lama tidak berlaku) |\n\nPoin penting: TC-02 menguji **keamanan** (tidak boleh membocorkan keberadaan akun) tanpa membutuhkan akses kode, jadi tetap black box.",
+  "rubrik": [
+   {
+    "teks": "Kasus normal permintaan tautan dan pemakaiannya",
+    "poin": 2
+   },
+   {
+    "teks": "Batas waktu 30 menit di dalam dan di luar",
+    "poin": 2
+   },
+   {
+    "teks": "Tautan sekali pakai",
+    "poin": 2
+   },
+   {
+    "teks": "Email tidak terdaftar dengan pesan identik",
+    "poin": 2
+   },
+   {
+    "teks": "Aturan password tidak sama dengan 3 terakhir",
+    "poin": 2
+   },
+   {
+    "teks": "Kasus keamanan: token diubah, login password lama",
+    "poin": 1
+   },
+   {
+    "teks": "Expected result jelas",
+    "poin": 1
+   }
+  ]
+ },
+ {
+  "id": "E07",
+  "topik": "Code Transparency",
+  "jenis": "Test case",
+  "level": 2,
+  "waktu": 15,
+  "soal": "Fitur pemesanan tiket kereta memiliki aturan:\n\n- Jumlah penumpang **1 sampai 6** per pesanan.\n- Tanggal berangkat **paling cepat besok** dan **paling lambat 90 hari dari hari ini**.\n- Pesanan harus dibayar dalam **15 menit**, bila tidak otomatis batal.\n\nRancang test case black box untuk ketiga aturan (minimal 10).",
+  "kunci": "Anggap hari ini adalah tanggal T.\n\n| ID | Skenario | Expected |\n|---|---|---|\n| TC-01 | Penumpang 0 | Ditolak |\n| TC-02 | Penumpang 1 | Diterima (batas bawah) |\n| TC-03 | Penumpang 6 | Diterima (batas atas) |\n| TC-04 | Penumpang 7 | Ditolak (di atas batas) |\n| TC-05 | Tanggal berangkat = T (hari ini) | Ditolak |\n| TC-06 | Tanggal berangkat = T + 1 | Diterima (batas bawah) |\n| TC-07 | Tanggal berangkat = T + 90 | Diterima (batas atas) |\n| TC-08 | Tanggal berangkat = T + 91 | Ditolak |\n| TC-09 | Tanggal berangkat di masa lalu | Ditolak |\n| TC-10 | Bayar pada menit ke-14 | Pesanan berhasil |\n| TC-11 | Tidak bayar sampai menit ke-16 | Pesanan batal otomatis, kursi dilepas |\n| TC-12 | Bayar setelah pesanan batal | Ditolak, pesan pesanan kedaluwarsa |\n\nTambahan: uji juga pemesanan di sekitar **pergantian hari** (misalnya pukul 23.59), karena pengertian \"besok\" bergantung pada zona waktu dan pergantian tanggal.",
+  "rubrik": [
+   {
+    "teks": "Nilai batas jumlah penumpang",
+    "poin": 2
+   },
+   {
+    "teks": "Nilai batas tanggal minimum dan maksimum",
+    "poin": 3
+   },
+   {
+    "teks": "Aturan pembayaran 15 menit, di dalam dan di luar batas",
+    "poin": 2
+   },
+   {
+    "teks": "Kasus negatif: nol, masa lalu, bayar setelah batal",
+    "poin": 2
+   },
+   {
+    "teks": "Expected result jelas",
+    "poin": 1
+   }
+  ]
+ },
+ {
+  "id": "E08",
+  "topik": "Code Transparency",
+  "jenis": "Test case",
+  "level": 3,
+  "waktu": 20,
+  "soal": "Halaman pencarian produk memiliki fitur:\n\n- Kolom kata kunci.\n- Filter harga minimum dan maksimum.\n- Pengurutan (termurah, termahal).\n- Penomoran halaman: **20 produk per halaman**.\n\nRancang minimal 12 test case black box, termasuk kasus filter yang bertentangan dan kasus pagination di sekitar batas 20 produk.",
+  "kunci": "| ID | Skenario | Expected |\n|---|---|---|\n| TC-01 | Kata kunci yang ada hasilnya | Daftar produk relevan |\n| TC-02 | Kata kunci tidak ada hasilnya | Pesan \"tidak ditemukan\", bukan halaman kosong atau error |\n| TC-03 | Kata kunci kosong | Perilaku sesuai requirement (semua produk atau pesan) |\n| TC-04 | Kata kunci berisi karakter khusus `' \" % <` | Tidak error, tidak menampilkan kesalahan sistem |\n| TC-05 | Harga minimum 100.000 dan maksimum 50.000 | Pesan validasi: minimum lebih besar dari maksimum |\n| TC-06 | Minimum = maksimum = 75.000 | Hanya produk bernilai tepat 75.000 |\n| TC-07 | Hanya minimum diisi | Filter hanya batas bawah |\n| TC-08 | Urut termurah | Harga naik dari atas ke bawah |\n| TC-09 | Urut termahal lalu pindah halaman 2 | Urutan tetap konsisten di halaman 2 |\n| TC-10 | Hasil tepat 20 produk | Satu halaman, tidak ada halaman 2 kosong |\n| TC-11 | Hasil 21 produk | Dua halaman, halaman 2 berisi satu produk |\n| TC-12 | Ubah kata kunci saat berada di halaman 3 | Kembali ke halaman 1 hasil baru |\n| TC-13 | Buka halaman 99 yang tidak ada | Pesan rapi atau diarahkan ke halaman terakhir |\n\nPola: kombinasikan **nilai batas** (20 dan 21), **input tidak lazim**, dan **keadaan yang saling bertentangan** (filter min lebih besar dari maks).",
+  "rubrik": [
+   {
+    "teks": "Pencarian dengan hasil, tanpa hasil, dan kata kunci kosong",
+    "poin": 2
+   },
+   {
+    "teks": "Karakter khusus pada kata kunci",
+    "poin": 1
+   },
+   {
+    "teks": "Filter harga yang bertentangan dan kasus batas",
+    "poin": 2
+   },
+   {
+    "teks": "Pengurutan dan konsistensinya antar halaman",
+    "poin": 2
+   },
+   {
+    "teks": "Pagination pada 20 dan 21 produk",
+    "poin": 2
+   },
+   {
+    "teks": "Halaman yang tidak ada dan perubahan kata kunci",
+    "poin": 1
+   },
+   {
+    "teks": "Expected result jelas",
+    "poin": 2
+   }
+  ]
+ },
+ {
+  "id": "E09",
+  "topik": "Code Transparency",
+  "jenis": "Test case",
+  "level": 1,
+  "waktu": 15,
+  "soal": "Perhatikan kode berikut (**white box**: Anda boleh melihat kodenya).\n\n```java\nint hargaTiket(int umur, boolean member) {\n    if (umur < 0) return -1;\n    int harga = 50000;\n    if (umur < 12) harga = 25000;\n    else if (umur >= 60) harga = 30000;\n    if (member) harga = harga - harga * 20 / 100;\n    return harga;\n}\n```\n\na. Sebutkan seluruh keputusan (kondisi if) pada kode.\nb. Tentukan **jumlah minimal test case** agar setiap hasil true dan false dari tiap kondisi dijalankan sekali.\nc. Tulis test case itu beserta expected result.",
+  "kunci": "**a.** Empat keputusan: `umur < 0`, `umur < 12`, `umur >= 60` (cabang else-if), dan `member`.\n\n**b.** Minimal **4 test case**.\n\n**c.**\n\n| ID | umur | member | Cabang yang dijalankan | Expected |\n|---|---|---|---|---|\n| TC-01 | -1 | (apa saja) | `umur < 0` true | -1 |\n| TC-02 | 5 | true | `umur < 0` false, `umur < 12` true, `member` true | 25000 dikurangi 20 persen = 20000 |\n| TC-03 | 30 | false | `umur < 12` false, `umur >= 60` false, `member` false | 50000 |\n| TC-04 | 65 | false | `umur >= 60` true | 30000 |\n\nPemeriksaan: kondisi `umur < 0` bernilai true di TC-01 dan false di TC-02 sampai TC-04. `umur < 12` true di TC-02, false di TC-03 dan TC-04. `umur >= 60` true di TC-04, false di TC-03. `member` true di TC-02, false di TC-03.\n\nContoh tambahan untuk nilai batas: umur 11, 12, 59, 60.",
+  "rubrik": [
+   {
+    "teks": "Menyebut keempat keputusan",
+    "poin": 2
+   },
+   {
+    "teks": "Menjawab 4 sebagai jumlah minimal",
+    "poin": 2
+   },
+   {
+    "teks": "Test case memenuhi setiap hasil true dan false",
+    "poin": 3
+   },
+   {
+    "teks": "Expected result benar, termasuk perhitungan diskon",
+    "poin": 2
+   },
+   {
+    "teks": "Menyinggung nilai batas umur",
+    "poin": 1
+   }
+  ]
+ },
+ {
+  "id": "E10",
+  "topik": "Code Transparency",
+  "jenis": "Test case",
+  "level": 2,
+  "waktu": 18,
+  "soal": "Perhatikan kode seleksi pinjaman berikut (white box).\n\n```java\nString cekPinjaman(int umur, int gaji, boolean punyaTunggakan) {\n    if (umur < 21 || umur > 60) return \"DITOLAK_UMUR\";\n    if (punyaTunggakan) return \"DITOLAK_TUNGGAKAN\";\n    if (gaji >= 10_000_000) return \"DISETUJUI\";\n    if (gaji >= 5_000_000) return \"REVIEW\";\n    return \"DITOLAK_GAJI\";\n}\n```\n\na. Sebutkan seluruh jalur keluaran yang mungkin.\nb. Rancang test case agar **setiap jalur** dijalankan **dan** tiap bagian dari kondisi `umur < 21 || umur > 60` terbukti benar sekali.\nc. Tambahkan test nilai batas untuk gaji dan umur.",
+  "kunci": "**a.** Lima keluaran: `DITOLAK_UMUR`, `DITOLAK_TUNGGAKAN`, `DISETUJUI`, `REVIEW`, `DITOLAK_GAJI`.\n\n**b.** Kondisi dengan `||` memiliki dua bagian. Agar masing-masing terbukti menyebabkan penolakan, perlu satu test dengan `umur < 21` dan satu test dengan `umur > 60`. Maka minimal **6 test case**.\n\n| ID | umur | gaji | tunggakan | Expected | Tujuan |\n|---|---|---|---|---|---|\n| TC-01 | 20 | 12.000.000 | false | DITOLAK_UMUR | bagian `umur < 21` |\n| TC-02 | 61 | 12.000.000 | false | DITOLAK_UMUR | bagian `umur > 60` |\n| TC-03 | 30 | 12.000.000 | true | DITOLAK_TUNGGAKAN | jalur tunggakan |\n| TC-04 | 30 | 12.000.000 | false | DISETUJUI | jalur setuju |\n| TC-05 | 30 | 7.000.000 | false | REVIEW | jalur review |\n| TC-06 | 30 | 3.000.000 | false | DITOLAK_GAJI | jalur gaji rendah |\n\n**c.** Nilai batas:\n\n| ID | umur | gaji | Expected |\n|---|---|---|---|\n| TC-07 | 21 | 10.000.000 | DISETUJUI (batas bawah umur dan gaji setuju) |\n| TC-08 | 60 | 9.999.999 | REVIEW (batas atas umur, gaji tepat di bawah 10 juta) |\n| TC-09 | 30 | 5.000.000 | REVIEW (batas gaji review) |\n| TC-10 | 30 | 4.999.999 | DITOLAK_GAJI |\n\nPerhatikan urutan pemeriksaan: tunggakan diperiksa **setelah** umur. Pemohon berumur 20 yang punya tunggakan menghasilkan DITOLAK_UMUR, bukan DITOLAK_TUNGGAKAN.",
+  "rubrik": [
+   {
+    "teks": "Menyebut lima keluaran",
+    "poin": 2
+   },
+   {
+    "teks": "Test untuk tiap jalur keluaran",
+    "poin": 3
+   },
+   {
+    "teks": "Memisahkan test untuk kedua bagian kondisi `||`",
+    "poin": 3
+   },
+   {
+    "teks": "Test nilai batas umur dan gaji",
+    "poin": 3
+   },
+   {
+    "teks": "Memperhatikan urutan pemeriksaan",
+    "poin": 1
+   }
+  ]
+ },
+ {
+  "id": "E11",
+  "topik": "Code Transparency",
+  "jenis": "Test case",
+  "level": 2,
+  "waktu": 15,
+  "soal": "Perhatikan kode berikut (white box).\n\n```java\nint cariPertama(int[] a, int target) {\n    for (int i = 0; i < a.length; i++) {\n        if (a[i] == target) return i;\n    }\n    return -1;\n}\n```\n\nRancang test case yang menguji perilaku **perulangan**: tidak dijalankan sama sekali, dijalankan sekali, dan dijalankan beberapa kali, serta kasus nilai yang muncul lebih dari sekali. Tuliskan expected result.",
+  "kunci": "| ID | Array | Target | Expected | Yang diuji |\n|---|---|---|---|---|\n| TC-01 | `[]` | 5 | -1 | Perulangan nol kali |\n| TC-02 | `[5]` | 5 | 0 | Satu iterasi, ketemu |\n| TC-03 | `[3]` | 5 | -1 | Satu iterasi, tidak ketemu |\n| TC-04 | `[5, 7, 9]` | 5 | 0 | Ketemu di elemen pertama |\n| TC-05 | `[3, 5, 9]` | 5 | 1 | Ketemu di tengah |\n| TC-06 | `[3, 7, 5]` | 5 | 2 | Ketemu di elemen terakhir |\n| TC-07 | `[3, 7, 9]` | 5 | -1 | Seluruh iterasi, tidak ketemu |\n| TC-08 | `[5, 7, 5]` | 5 | 0 | Duplikat: yang dikembalikan indeks **pertama** |\n\nKode tidak menangani `a == null`. Bila diberi `null`, program melempar `NullPointerException`. Itu temuan white box yang perlu dilaporkan sebagai risiko, atau dijadikan test (TC-09: array `null`, expected sesuai requirement).",
+  "rubrik": [
+   {
+    "teks": "Menguji nol, satu, dan banyak iterasi",
+    "poin": 3
+   },
+   {
+    "teks": "Menguji posisi awal, tengah, akhir",
+    "poin": 2
+   },
+   {
+    "teks": "Menguji tidak ketemu",
+    "poin": 1
+   },
+   {
+    "teks": "Menguji duplikat dan memahami indeks pertama",
+    "poin": 2
+   },
+   {
+    "teks": "Menemukan bahwa array `null` tidak ditangani",
+    "poin": 2
+   }
+  ]
+ },
+ {
+  "id": "E12",
+  "topik": "Code Transparency",
+  "jenis": "Test case",
+  "level": 3,
+  "waktu": 20,
+  "soal": "Perhatikan kode berikut (white box).\n\n```java\nboolean bolehLogin(String user, String pass, boolean captchaOk) {\n    return user != null && !user.isBlank() && pass.length() >= 6 && captchaOk;\n}\n```\n\na. Temukan **potensi defect** pada kode.\nb. Rancang test case sehingga **setiap syarat** pernah menjadi satu-satunya penyebab hasil `false`.\nc. Jelaskan pengaruh evaluasi hubung singkat (*short-circuit*) pada rancangan test Anda.",
+  "kunci": "**a. Defect:** `pass` tidak diperiksa `null`. Bila `user` valid tetapi `pass == null`, pemanggilan `pass.length()` melempar `NullPointerException`.\n\n**b.** Agar tiap syarat menjadi penyebab tunggal `false`, buat test di mana syarat lain bernilai true.\n\n| ID | user | pass | captchaOk | Expected | Syarat yang diuji |\n|---|---|---|---|---|---|\n| TC-01 | `\"budi\"` | `\"abcdef\"` | true | true | semua true |\n| TC-02 | `null` | `\"abcdef\"` | true | false | `user != null` |\n| TC-03 | `\"  \"` | `\"abcdef\"` | true | false | `!user.isBlank()` |\n| TC-04 | `\"budi\"` | `\"abcde\"` | true | false | `pass.length() >= 6` |\n| TC-05 | `\"budi\"` | `\"abcdef\"` | false | false | `captchaOk` |\n| TC-06 | `\"budi\"` | `null` | true | false (diharapkan) | memperlihatkan defect: actual melempar NPE |\n\n**c.** Operator `&&` berhenti pada syarat pertama yang false. Karena itu:\n\n- Pada TC-02, `pass.length()` tidak pernah dievaluasi. Syarat berikutnya tidak teruji bila test hanya membuat syarat awal false.\n- Syarat belakang baru teruji bila **semua syarat sebelumnya true**. Itu sebabnya setiap test pada tabel membuat syarat lain true.\n- NPE pada `pass` tidak terlihat kecuali ada test yang lolos sampai syarat ketiga dengan `pass == null`.",
+  "rubrik": [
+   {
+    "teks": "Menemukan defect `pass` tidak diperiksa `null`",
+    "poin": 3
+   },
+   {
+    "teks": "Test yang menjadikan tiap syarat penyebab tunggal false",
+    "poin": 4
+   },
+   {
+    "teks": "Test yang memperlihatkan defect",
+    "poin": 2
+   },
+   {
+    "teks": "Penjelasan short-circuit yang benar",
+    "poin": 3
+   }
+  ]
+ },
+ {
+  "id": "E13",
+  "topik": "Code Transparency",
+  "jenis": "Test case",
+  "level": 3,
+  "waktu": 18,
+  "soal": "Perhatikan kode berikut (white box).\n\n```java\ndouble ongkir(String kota, double kg) {\n    double tarif = 0;\n    switch (kota) {\n        case \"JKT\": tarif = 9000;\n        case \"SBY\": tarif = 12000; break;\n        case \"MLG\": tarif = 15000; break;\n    }\n    return tarif * kg;\n}\n```\n\nRequirement: JKT Rp9.000 per kg, SBY Rp12.000, MLG Rp15.000, kota lain harus menghasilkan kesalahan.\n\na. Temukan semua defect.\nb. Rancang test case yang memperlihatkannya.",
+  "kunci": "**a. Defect:**\n\n1. Pada `case \"JKT\"` tidak ada `break`, sehingga eksekusi **jatuh ke bawah (*fall-through*)** ke `case \"SBY\"` dan tarif JKT menjadi 12000, bukan 9000.\n2. Tidak ada `default`. Kota lain menghasilkan `tarif = 0` sehingga ongkir 0, bukan kesalahan. Ini defect diam-diam yang berbahaya karena pelanggan dapat memperoleh ongkir gratis.\n\n**b.**\n\n| ID | kota | kg | Expected | Actual | Hasil |\n|---|---|---|---|---|---|\n| TC-01 | \"JKT\" | 1 | 9000 | 12000 | **Gagal** (defect 1) |\n| TC-02 | \"SBY\" | 1 | 12000 | 12000 | Lulus |\n| TC-03 | \"MLG\" | 2 | 30000 | 30000 | Lulus |\n| TC-04 | \"BDG\" | 1 | kesalahan | 0 | **Gagal** (defect 2) |\n| TC-05 | \"\" atau `null` | 1 | kesalahan | 0 atau NPE | **Gagal** |\n\nCatatan: tester **black box** yang hanya mencoba SBY dan MLG tidak akan menemukan defect pertama. Tester yang melihat kode langsung mencurigai `case` tanpa `break`.",
+  "rubrik": [
+   {
+    "teks": "Menemukan fall-through pada JKT",
+    "poin": 3
+   },
+   {
+    "teks": "Menemukan tidak adanya penanganan kota lain",
+    "poin": 3
+   },
+   {
+    "teks": "Test case yang memperlihatkan tiap defect dengan expected dan actual",
+    "poin": 4
+   },
+   {
+    "teks": "Test untuk SBY dan MLG sebagai pembanding lulus",
+    "poin": 1
+   },
+   {
+    "teks": "Menjelaskan mengapa white box lebih efektif untuk menemukan defect ini",
+    "poin": 1
+   }
+  ]
+ },
+ {
+  "id": "E14",
+  "topik": "Code Transparency",
+  "jenis": "Test case",
+  "level": 2,
+  "waktu": 18,
+  "soal": "Anda tester dan mengetahui bahwa login memakai database dengan tabel `users(username, password_hash, failed_attempts, locked_until)`. Anda **tidak** membaca source code. Aturan: tiga kali password salah mengunci akun 15 menit.\n\na. Sebutkan jenis pengujian pada dimensi Code Transparency dan alasannya.\nb. Rancang minimal 6 test case yang **memanfaatkan pengetahuan tentang tabel** itu.",
+  "kunci": "**a.** **Grey box**: tester mengetahui sebagian struktur internal (skema database), tetapi tidak seluruh kode.\n\n**b.** Pemeriksaan dilakukan dari layar, lalu hasilnya dikonfirmasi pada database.\n\n| ID | Langkah dari layar | Pemeriksaan pada database | Expected |\n|---|---|---|---|\n| TC-01 | Login dengan password salah satu kali | `failed_attempts` | Bertambah menjadi 1 |\n| TC-02 | Login salah tiga kali berturut-turut | `locked_until` | Terisi sekitar 15 menit ke depan |\n| TC-03 | Dua kali salah, lalu sekali benar | `failed_attempts` | Kembali ke 0 |\n| TC-04 | Akun terkunci, login dengan password benar | `failed_attempts` dan `locked_until` | Tetap ditolak, `locked_until` tidak berubah |\n| TC-05 | Setelah akun dibuat | kolom `password_hash` | Berisi hash, bukan password asli |\n| TC-06 | Login memakai `' OR '1'='1` sebagai username | tabel `users` | Ditolak, tidak ada baris berubah, tidak ada pesan kesalahan SQL |\n| TC-07 | Ubah `locked_until` ke masa lalu langsung di database | halaman login | Login dengan password benar kini berhasil |\n\nPerhatikan bahwa TC-07 memerlukan pengetahuan grey box (mengubah data langsung) dan tidak mungkin dilakukan tester black box murni.",
+  "rubrik": [
+   {
+    "teks": "Menyebut grey box dengan alasan yang benar",
+    "poin": 2
+   },
+   {
+    "teks": "Test yang memeriksa penambahan `failed_attempts` dan penguncian",
+    "poin": 3
+   },
+   {
+    "teks": "Test yang memeriksa reset hitungan setelah login sukses",
+    "poin": 2
+   },
+   {
+    "teks": "Test yang memeriksa password tersimpan sebagai hash",
+    "poin": 2
+   },
+   {
+    "teks": "Test yang memanfaatkan manipulasi data langsung",
+    "poin": 1
+   }
+  ]
+ },
+ {
+  "id": "E15",
+  "topik": "Code Transparency",
+  "jenis": "Test case",
+  "level": 3,
+  "waktu": 20,
+  "soal": "Arsitektur aplikasi pemesanan: **layanan pesanan** memanggil **layanan pembayaran**, yang setelah sukses mengirim pesan ke **antrean** untuk diproses **layanan notifikasi** (mengirim email konfirmasi). Anda mengetahui alur ini dari diagram arsitektur, tetapi tidak memiliki source code.\n\na. Tentukan label Code Transparency.\nb. Rancang minimal 6 test case yang menguji kerja sama layanan tersebut, termasuk kegagalan.",
+  "kunci": "**a. Grey box**: tester memegang pengetahuan arsitektur (alur antar layanan dan antrean), tanpa kode.\n\n**b.**\n\n| ID | Skenario | Pemeriksaan | Expected |\n|---|---|---|---|\n| TC-01 | Pesan dan bayar dengan benar | Status pesanan, log pembayaran, antrean, email | Pesanan lunas, satu pesan masuk antrean, satu email terkirim |\n| TC-02 | Pembayaran ditolak (kartu tidak valid) | Antrean dan email | Tidak ada pesan di antrean, tidak ada email konfirmasi, pesanan tidak berstatus lunas |\n| TC-03 | Klik \"Bayar\" dua kali cepat | Log pembayaran dan antrean | Hanya satu pembayaran dan satu pesan (tidak ganda) |\n| TC-04 | Layanan notifikasi dimatikan saat pembayaran dilakukan | Status pesanan dan antrean | Pembayaran tetap sukses, pesan menunggu di antrean, email terkirim setelah layanan hidup lagi |\n| TC-05 | Layanan pembayaran lambat (timeout) | Status pesanan | Pesanan tidak berstatus lunas ganda, pengguna melihat pesan jelas, status akhir konsisten |\n| TC-06 | Email konfirmasi gagal terkirim | Status pesanan | Pesanan tetap lunas, kegagalan dicatat untuk dicoba ulang |\n| TC-07 | Format isi email | Email | Nomor pesanan dan total sesuai pesanan |\n\nPengetahuan arsitektur memungkinkan kita menguji **bagian tengah alur** (antrean, log), bukan hanya layar akhir. Kegagalan sebagian (TC-04, TC-05) adalah inti pengujian grey box pada sistem terdistribusi.",
+  "rubrik": [
+   {
+    "teks": "Menyebut grey box dengan alasan",
+    "poin": 2
+   },
+   {
+    "teks": "Skenario normal yang memeriksa pembayaran, antrean, dan email",
+    "poin": 3
+   },
+   {
+    "teks": "Skenario pembayaran gagal",
+    "poin": 2
+   },
+   {
+    "teks": "Skenario kegagalan layanan notifikasi dan timeout",
+    "poin": 3
+   },
+   {
+    "teks": "Skenario klik ganda atau pengiriman duplikat",
+    "poin": 2
+   },
+   {
+    "teks": "Memeriksa bagian tengah alur, bukan hanya layar",
+    "poin": 1
+   }
+  ]
+ },
+ {
+  "id": "E16",
+  "topik": "Code Transparency",
+  "jenis": "Test case",
+  "level": 2,
+  "waktu": 15,
+  "soal": "Harga produk disimpan dalam cache (Redis) selama 10 menit supaya halaman cepat. Admin dapat mengubah harga. Anda tahu mekanisme cache itu, tetapi tidak membaca kode.\n\na. Apa risiko yang perlu diuji?\nb. Rancang minimal 5 test case grey box.",
+  "kunci": "**a. Risiko:** harga lama (basi) tetap tampil setelah admin mengubah harga, sehingga pelanggan melihat atau membayar harga yang salah.\n\n**b.**\n\n| ID | Skenario | Expected |\n|---|---|---|\n| TC-01 | Buka halaman produk (harga tersimpan di cache), cek kunci cache | Kunci ada dengan nilai sama dengan harga di database |\n| TC-02 | Admin mengubah harga, buka halaman produk segera | Harga baru tampil (cache dibersihkan atau diperbarui) |\n| TC-03 | Admin mengubah harga, cek kunci cache | Kunci dihapus atau berisi harga baru |\n| TC-04 | Cek masa berlaku kunci | TTL sekitar 10 menit |\n| TC-05 | Tunggu masa berlaku habis, buka halaman | Data diambil kembali dari database, kunci dibuat ulang |\n| TC-06 | Matikan cache, buka halaman | Halaman tetap berfungsi dengan data dari database |\n| TC-07 | Harga di keranjang dan di checkout | Harga checkout memakai harga terbaru, bukan cache lama |",
+  "rubrik": [
+   {
+    "teks": "Mengidentifikasi risiko data basi",
+    "poin": 2
+   },
+   {
+    "teks": "Test perubahan harga oleh admin terhadap cache",
+    "poin": 3
+   },
+   {
+    "teks": "Test masa berlaku cache",
+    "poin": 2
+   },
+   {
+    "teks": "Test ketika cache tidak tersedia",
+    "poin": 2
+   },
+   {
+    "teks": "Test dampak ke keranjang atau checkout",
+    "poin": 1
+   }
+  ]
+ },
+ {
+  "id": "E17",
+  "topik": "Lintas Dimensi",
+  "jenis": "Klasifikasi",
+  "level": 1,
+  "waktu": 12,
+  "soal": "Berilah label untuk empat dimensi (Automation, Code Transparency, Change-Related, Testers) pada skenario berikut, beserta alasan satu kalimat:\n\n(a) Tim QA di perusahaan pembuat aplikasi mengetik data uji login di browser setelah fitur login selesai dibuat, tanpa membuka kode.\n\n(b) Developer menulis unit test dengan JUnit untuk memeriksa tiap cabang if sebuah method.",
+  "kunci": "**(a) Manual, black box, confirmation, alpha.**\n\n- Manual: tester mengetik sendiri.\n- Black box: kode tidak dibuka, hanya input dan output.\n- Confirmation: fitur baru diuji apakah berjalan sesuai harapan.\n- Alpha: pelaku tim internal developer.\n\n**(b) Automated, white box, (tidak ditentukan), alpha.**\n\n- Automated: JUnit menjalankan langkah.\n- White box: tiap cabang kode diuji berdasarkan struktur kode.\n- Change-Related: kalimat tidak menyebut perubahan, sehingga dimensi ini **tidak dapat ditentukan** dari informasi yang ada.\n- Alpha: developer adalah tim internal.\n\nJawaban yang menyatakan \"tidak ditentukan\" untuk dimensi yang tidak diberi informasi lebih baik daripada menebak.",
+  "rubrik": [
+   {
+    "teks": "Empat label pada (a) benar",
+    "poin": 4
+   },
+   {
+    "teks": "Tiga label pasti pada (b) benar",
+    "poin": 3
+   },
+   {
+    "teks": "Menyatakan Change-Related pada (b) tidak dapat ditentukan",
+    "poin": 2
+   },
+   {
+    "teks": "Setiap label disertai alasan",
+    "poin": 2
+   }
+  ]
+ },
+ {
+  "id": "E18",
+  "topik": "Lintas Dimensi",
+  "jenis": "Klasifikasi",
+  "level": 2,
+  "waktu": 18,
+  "soal": "Klasifikasikan tiap skenario pada empat dimensi. Bila informasi tidak cukup, tulis bahwa dimensi itu tidak dapat ditentukan.\n\n1. Staf gudang klien mengetik transaksi barang masuk di aplikasi sambil mencatat hal yang membingungkan.\n2. Skrip Selenium dijalankan tiap malam untuk mengulang 120 skenario yang sebelumnya lulus.\n3. Tester menjalankan kembali satu test case yang gagal kemarin setelah developer menyatakan bug diperbaiki.\n4. Tester mengetahui tabel database yang dipakai dan memeriksa isinya setelah mengisi form dari layar.",
+  "kunci": "| # | Automation | Code Transparency | Change-Related | Testers |\n|---|---|---|---|---|\n| 1 | Manual (mengetik sendiri) | Black box (tidak disebut ada pengetahuan internal) | Tidak dapat ditentukan | Beta (perwakilan user) |\n| 2 | Automated (skrip) | Tidak dapat ditentukan (skrip Selenium umumnya black box, tetapi kalimat tidak menyebut pengetahuan kode) | Regression (skenario yang sebelumnya lulus) | Tidak dapat ditentukan |\n| 3 | Tidak dapat ditentukan | Tidak dapat ditentukan | Confirmation (test yang gagal dijalankan ulang) | Tidak dapat ditentukan |\n| 4 | Manual (mengisi form sendiri) | Grey box (tahu tabel database) | Tidak dapat ditentukan | Tidak dapat ditentukan |\n\nCatatan: untuk nomor 1, \"black box\" dapat dijawab karena tidak ada indikasi pengetahuan internal dan konteksnya pengguna. Untuk nomor 2, menjawab \"black box\" dapat diterima bila disertai alasan bahwa Selenium berinteraksi lewat antarmuka, tetapi jawaban paling hati-hati menyebutkan keterbatasan informasi.",
+  "rubrik": [
+   {
+    "teks": "Nomor 1 benar",
+    "poin": 3
+   },
+   {
+    "teks": "Nomor 2 benar",
+    "poin": 3
+   },
+   {
+    "teks": "Nomor 3 benar",
+    "poin": 3
+   },
+   {
+    "teks": "Nomor 4 benar",
+    "poin": 3
+   },
+   {
+    "teks": "Menyatakan \"tidak dapat ditentukan\" bila informasi tidak ada, tidak menebak",
+    "poin": 3
+   },
+   {
+    "teks": "Alasan tiap label",
+    "poin": 3
+   }
+  ]
+ },
+ {
+  "id": "E19",
+  "topik": "Lintas Dimensi",
+  "jenis": "Klasifikasi",
+  "level": 2,
+  "waktu": 12,
+  "soal": "Seorang teman berkata: \"Pengujian otomatis tidak mungkin white box, karena white box itu manual.\" Tanggapi pernyataan itu. Jelaskan dengan memakai dimensi yang tepat dan berikan satu contoh yang membantah.",
+  "kunci": "Pernyataan itu **keliru** karena mencampur dua dimensi berbeda.\n\n- **Automation** menjawab *siapa yang menjalankan langkah* (manusia atau tools).\n- **Code Transparency** menjawab *seberapa banyak tester tahu kode* (white, grey, black).\n\nKeduanya independen, sehingga semua kombinasi mungkin:\n\n| | Black box | White box |\n|---|---|---|\n| Manual | Mengetik form login dan melihat hasil | Membaca kode lalu menjalankan tiap jalur sendiri |\n| Automated | Skrip Selenium mengisi form login | Unit test JUnit untuk tiap cabang method |\n\n**Contoh bantahan:** unit test JUnit yang memeriksa tiap cabang `if` sebuah method dijalankan oleh tools (**automated**), dirancang dengan melihat kode (**white box**).",
+  "rubrik": [
+   {
+    "teks": "Menyatakan bahwa pernyataan keliru",
+    "poin": 1
+   },
+   {
+    "teks": "Menjelaskan dimensi Automation dengan benar",
+    "poin": 2
+   },
+   {
+    "teks": "Menjelaskan dimensi Code Transparency dengan benar",
+    "poin": 2
+   },
+   {
+    "teks": "Menyatakan bahwa keduanya independen",
+    "poin": 2
+   },
+   {
+    "teks": "Contoh yang tepat: otomatis dan white box",
+    "poin": 3
+   }
+  ]
+ },
+ {
+  "id": "E20",
+  "topik": "Code Transparency",
+  "jenis": "Klasifikasi",
+  "level": 2,
+  "waktu": 18,
+  "soal": "Fitur \"tambah ke keranjang\" akan diuji tiga orang: P (membaca seluruh kode), Q (hanya memegang dokumen requirement), R (tahu arsitektur dan skema database, tanpa kode).\n\na. Tentukan jenis pengujian masing-masing.\nb. Berikan contoh test case yang mungkin dirancang tiap orang.\nc. Jelaskan satu kelebihan dan satu keterbatasan tiap pendekatan.",
+  "kunci": "| Penguji | Jenis | Contoh test yang dirancang |\n|---|---|---|\n| P | White box | Menguji tiap cabang `if` pada perhitungan subtotal, termasuk cabang stok habis dan kuantitas nol |\n| Q | Black box | Tambah 1 produk, tambah produk sama dua kali (kuantitas bertambah), tambah melebihi stok, tambah tanpa login |\n| R | Grey box | Setelah menambah dari layar, periksa tabel `cart_items` berisi baris yang benar dan stok belum berkurang |\n\n| | Kelebihan | Keterbatasan |\n|---|---|---|\n| White box | Menjangkau setiap cabang dan logika | Terikat implementasi, dan bila expected diturunkan dari kode, kesalahan kode bisa terulang |\n| Black box | Mirip pengguna, tidak bergantung bahasa pemrograman, berbasis requirement | Cabang kode tertentu bisa tidak tersentuh |\n| Grey box | Menggabungkan sudut pandang pengguna dengan pemeriksaan bagian dalam | Informasi sebagian bisa menimbulkan asumsi keliru tentang bagian yang tidak diketahui |",
+  "rubrik": [
+   {
+    "teks": "Tiga jenis benar",
+    "poin": 3
+   },
+   {
+    "teks": "Contoh test sesuai jenis tiap penguji",
+    "poin": 3
+   },
+   {
+    "teks": "Kelebihan tiap pendekatan",
+    "poin": 3
+   },
+   {
+    "teks": "Keterbatasan tiap pendekatan",
+    "poin": 3
+   }
+  ]
+ },
+ {
+  "id": "E21",
+  "topik": "Lintas Dimensi",
+  "jenis": "Klasifikasi",
+  "level": 3,
+  "waktu": 25,
+  "soal": "Pada Sprint 3 sebuah tim Agile membangun fitur \"retur barang\". Berikut kegiatan pengujiannya. Berilah label empat dimensi pada tiap kegiatan, dan tulis \"tidak dapat ditentukan\" bila informasinya kurang.\n\n1. Developer menulis tes JUnit yang gagal untuk kasus retur melewati batas hari, lalu memperbaikinya sampai tes itu lulus.\n2. Tim QA internal menjalankan skrip Selenium atas 200 skenario lama (login, keranjang, checkout) setelah fitur retur digabung.\n3. Hari ke-8 sprint, dua staf gudang klien mencoba fitur retur di lingkungan uji, mengetik data sendiri, dan menyampaikan keluhan tentang istilah yang digunakan.\n4. Tester mengetahui retur menulis ke tabel `returns` dan memeriksa isinya setelah mengisi form dari layar.\n5. Tester menjalankan ulang kasus \"retur ditolak walau masih dalam batas hari\" yang dilaporkan sebagai bug kemarin, memakai browser, tanpa membuka kode.",
+  "kunci": "| # | Automation | Code Transparency | Change-Related | Testers |\n|---|---|---|---|---|\n| 1 | Automated | White box | Confirmation (test gagal, lalu lulus setelah perbaikan) | Alpha (developer) |\n| 2 | Automated | Tidak dapat ditentukan (Selenium umumnya lewat antarmuka, tetapi pengetahuan kode tidak disebut) | Regression (skenario lama, setelah fitur baru digabung) | Alpha (QA internal) |\n| 3 | Manual | Black box (tidak ada informasi internal) | Confirmation untuk fitur baru (apakah retur berjalan) | Beta (perwakilan user) |\n| 4 | Manual | Grey box | Tidak dapat ditentukan | Tidak dapat ditentukan |\n| 5 | Manual (memakai browser dan mengetik sendiri) | Black box | Confirmation (re-test bug yang dilaporkan) | Tidak dapat ditentukan |\n\nCatatan penting untuk jawaban yang kuat:\n\n- Kegiatan 3 menunjukkan **beta di tengah sprint**, sesuai prinsip bahwa beta dalam Agile tidak harus di akhir.\n- Kegiatan 2 adalah regression karena memeriksa fitur lama setelah ada perubahan.\n- Kegiatan 1 dan 5 sama-sama confirmation tetapi berbeda label pada dimensi lain, menunjukkan dimensi saling independen.",
+  "rubrik": [
+   {
+    "teks": "Tiap baris 1 sampai 5 memiliki empat label yang benar atau \"tidak dapat ditentukan\" yang tepat",
+    "poin": 10
+   },
+   {
+    "teks": "Alasan singkat tiap label",
+    "poin": 5
+   },
+   {
+    "teks": "Menyadari beta pada tengah sprint",
+    "poin": 3
+   },
+   {
+    "teks": "Tidak menebak dimensi yang informasinya tidak ada",
+    "poin": 4
+   },
+   {
+    "teks": "Menyebut bahwa dimensi saling independen",
+    "poin": 3
+   }
+  ]
+ },
+ {
+  "id": "E22",
+  "topik": "Lintas Dimensi",
+  "jenis": "Klasifikasi",
+  "level": 3,
+  "waktu": 22,
+  "soal": "Seorang mahasiswa melabeli kegiatan berikut. Temukan **kesalahan** pada tiap pelabelan, lalu betulkan dan jelaskan.\n\n1. \"Tester internal menjalankan skrip Selenium yang hanya mengisi form: **white box**, karena menggunakan kode.\"\n2. \"Tester memperbaiki bug login lalu menguji register, dashboard, dan logout: **confirmation testing**.\"\n3. \"Staf gudang klien mencoba aplikasi pada iterasi 2: **alpha testing**, karena produk belum final.\"\n4. \"Tester membaca source code lalu mengetik input di form: **black box**, karena eksekusi lewat antarmuka.\"\n5. \"Tester tahu aplikasi memakai database, tetapi tidak membaca kodenya: **white box**.\"",
+  "kunci": "| # | Kesalahan | Label yang benar |\n|---|---|---|\n| 1 | \"Menggunakan kode\" adalah **skrip** (tools), bukan pengetahuan tentang kode aplikasi. Skrip yang hanya mengisi form dan membaca layar tidak memakai struktur internal. | **Automated + black box** |\n| 2 | Menguji register, dashboard, dan logout adalah memeriksa **bagian lain**. Itu bukan confirmation. (Catatan: tester juga tidak \"memperbaiki\" bug, itu pekerjaan developer.) | **Regression** |\n| 3 | Label alpha atau beta ditentukan oleh **pelaku**, bukan oleh tingkat kematangan produk. Staf gudang klien mewakili user. | **Beta** (dan Agile mengizinkannya pada iterasi 2) |\n| 4 | Yang menentukan Code Transparency adalah **informasi yang dimiliki tester**, bukan pintu eksekusi. Karena tester memakai pengetahuan kode untuk memilih input, ini white box. | **White box** |\n| 5 | Mengetahui sebagian arsitektur tanpa seluruh kode adalah **grey box**. White box menuntut akses ke seluruh struktur dan kode. | **Grey box** |\n\nKesamaan pola kesalahan: mencampur dimensi (1 dan 4), mencampur tujuan pengujian (2), dan memakai kriteria yang salah (3).",
+  "rubrik": [
+   {
+    "teks": "Kesalahan 1 diidentifikasi dan dibetulkan",
+    "poin": 3
+   },
+   {
+    "teks": "Kesalahan 2 diidentifikasi dan dibetulkan",
+    "poin": 3
+   },
+   {
+    "teks": "Kesalahan 3 diidentifikasi dan dibetulkan",
+    "poin": 3
+   },
+   {
+    "teks": "Kesalahan 4 diidentifikasi dan dibetulkan",
+    "poin": 3
+   },
+   {
+    "teks": "Kesalahan 5 diidentifikasi dan dibetulkan",
+    "poin": 3
+   },
+   {
+    "teks": "Menjelaskan pola kesalahan secara umum",
+    "poin": 3
+   },
+   {
+    "teks": "Alasan tiap koreksi berdasarkan definisi",
+    "poin": 4
+   }
+  ]
+ },
+ {
+  "id": "E23",
+  "topik": "Automation",
+  "jenis": "Klasifikasi",
+  "level": 1,
+  "waktu": 10,
+  "soal": "Jelaskan perbedaan **manual testing** dan **automated testing**. Sertakan satu contoh untuk tiap jenis, dua kelebihan, dan dua kekurangan masing-masing.",
+  "kunci": "**Manual testing:** langkah pengujian dijalankan langsung oleh tester tanpa otomatisasi. **Automated testing:** langkah dijalankan oleh tools atau script, dan hasilnya tetap diperiksa tester.\n\n| | Manual | Automated |\n|---|---|---|\n| Contoh | Tester mengetik username dan password lalu melihat apakah dashboard muncul | Skrip Selenium membuka halaman login, mengisi form, dan memeriksa dashboard |\n| Kelebihan | Mudah dilakukan tanpa script; cocok untuk exploratory testing; tester menilai tampilan dan pengalaman pengguna langsung | Hemat waktu untuk pengujian berulang; mengurangi human error; konsisten pada banyak test case; cocok untuk regression |\n| Kekurangan | Lama bila test case banyak; melelahkan bila diulang; rawan human error | Butuh waktu membuat dan memelihara script; butuh kemampuan teknis; script perlu diperbarui saat UI berubah |\n\nKunci mengingat: **manual = manusia menjalankan langkah, automation = tools menjalankan langkah.**",
+  "rubrik": [
+   {
+    "teks": "Definisi manual yang benar",
+    "poin": 1
+   },
+   {
+    "teks": "Definisi automated yang benar",
+    "poin": 1
+   },
+   {
+    "teks": "Contoh yang tepat untuk keduanya",
+    "poin": 2
+   },
+   {
+    "teks": "Dua kelebihan manual dan dua kelebihan automated",
+    "poin": 2
+   },
+   {
+    "teks": "Dua kekurangan manual dan dua kekurangan automated",
+    "poin": 2
+   },
+   {
+    "teks": "Menyebut bahwa hasil automated tetap diperiksa tester",
+    "poin": 2
+   }
+  ]
+ },
+ {
+  "id": "E24",
+  "topik": "Testers",
+  "jenis": "Klasifikasi",
+  "level": 1,
+  "waktu": 10,
+  "soal": "Jelaskan perbedaan **alpha testing** dan **beta testing**. Berikan satu contoh kegiatan untuk tiap jenis dan jelaskan catatan penting beta testing dalam Agile.",
+  "kunci": "| | Alpha | Beta |\n|---|---|---|\n| Pelaku | Tim internal developer | Tim yang mewakili user |\n| Lingkungan | Internal | Kondisi penggunaan yang lebih nyata |\n| Waktu relatif | Sebelum pengujian oleh perwakilan user | Melibatkan perspektif pengguna |\n| Fokus | Menemukan masalah secara internal | Memperoleh feedback dan menemukan masalah dari penggunaan |\n\n**Contoh alpha:** tim developer aplikasi inventaris menguji fitur login, tambah, edit, dan hapus produk sebelum aplikasi diberikan ke calon pengguna.\n\n**Contoh beta:** beberapa staf gudang mencoba aplikasi untuk menambah produk, memeriksa stok, dan melakukan transaksi barang, lalu memberi feedback.\n\n**Catatan Agile:** beta testing **tidak harus dilakukan di akhir** seluruh development. Perwakilan user dapat menguji selama pengembangan, melalui iterasi atau increment.\n\nKunci mengingat: **alpha = orang dalam, beta = perwakilan pengguna.**",
+  "rubrik": [
+   {
+    "teks": "Pelaku alpha dan beta benar",
+    "poin": 2
+   },
+   {
+    "teks": "Contoh alpha yang tepat",
+    "poin": 2
+   },
+   {
+    "teks": "Contoh beta yang tepat",
+    "poin": 2
+   },
+   {
+    "teks": "Perbedaan tujuan atau fokus",
+    "poin": 2
+   },
+   {
+    "teks": "Catatan Agile bahwa beta tidak harus di akhir",
+    "poin": 2
+   }
+  ]
+ },
+ {
+  "id": "E25",
+  "topik": "Change-Related",
+  "jenis": "Analisis",
+  "level": 1,
+  "waktu": 12,
+  "soal": "Developer memperbaiki bug: \"pengguna tidak bisa login walaupun password benar\". Aplikasi memiliki fitur Login, Register, Dashboard, dan Logout.\n\na. Sebutkan pengujian **confirmation** yang harus dilakukan.\nb. Sebutkan pengujian **regression** yang harus dilakukan.\nc. Jelaskan perbedaan tujuan keduanya.",
+  "kunci": "**a. Confirmation:** jalankan kembali test case yang dulu gagal: login dengan username dan password benar. Bila kini berhasil masuk, perbaikan terkonfirmasi. Dapat ditambah variasi login dengan akun lain.\n\n**b. Regression:** periksa bahwa fitur lain tetap berjalan:\n\n- Register: akun baru dapat dibuat, lalu dapat login.\n- Dashboard: tampil benar setelah login.\n- Logout: sesi berakhir dan halaman terlindungi tidak dapat diakses lagi.\n- Login dengan password salah tetap ditolak (perilaku lama tidak rusak).\n\n**c. Perbedaan:**\n\n| | Confirmation | Regression |\n|---|---|---|\n| Tujuan | Memastikan perubahan **berhasil** | Memastikan perubahan **tidak merusak** bagian lain |\n| Fokus | Bagian yang diperbaiki | Bagian lain yang mungkin terdampak |",
+  "rubrik": [
+   {
+    "teks": "Test confirmation berupa login benar yang dulu gagal",
+    "poin": 3
+   },
+   {
+    "teks": "Test regression pada register, dashboard, logout",
+    "poin": 3
+   },
+   {
+    "teks": "Menyebut login salah tetap ditolak sebagai regression",
+    "poin": 1
+   },
+   {
+    "teks": "Perbedaan tujuan yang benar",
+    "poin": 3
+   },
+   {
+    "teks": "Fokus masing-masing",
+    "poin": 2
+   }
+  ]
+ },
+ {
+  "id": "E26",
+  "topik": "Change-Related",
+  "jenis": "Analisis",
+  "level": 2,
+  "waktu": 20,
+  "soal": "Tim menambahkan metode pembayaran **QRIS** pada checkout. Fitur aplikasi: katalog, keranjang, checkout (kartu kredit dan transfer bank), invoice, refund, laporan penjualan, dan akun pengguna.\n\na. Susun daftar pengujian **confirmation**.\nb. Susun daftar pengujian **regression** dan berikan prioritas (tinggi/sedang/rendah) dengan alasan.\nc. Sebutkan bagian yang dapat diberi prioritas rendah.",
+  "kunci": "**a. Confirmation** (fitur baru berjalan):\n\n- Memilih QRIS di checkout, kode QR tampil dengan nominal benar.\n- Pembayaran QRIS berhasil mengubah status pesanan menjadi lunas.\n- Pembayaran QRIS gagal atau kedaluwarsa menghasilkan pesan dan status yang benar.\n- Invoice untuk pembayaran QRIS memuat metode pembayaran QRIS.\n\n**b. Regression**:\n\n| Bagian | Prioritas | Alasan |\n|---|---|---|\n| Checkout dengan kartu kredit dan transfer | Tinggi | Berbagi halaman dan logika checkout yang diubah |\n| Invoice (kartu, transfer) | Tinggi | Template invoice menampung metode baru |\n| Refund | Tinggi | Refund bergantung pada metode pembayaran, termasuk metode baru |\n| Laporan penjualan | Sedang | Mengelompokkan transaksi per metode, bisa terpengaruh |\n| Keranjang | Sedang | Menjadi tahap sebelum checkout |\n| Katalog | Rendah | Tidak berbagi logika dengan pembayaran |\n| Akun pengguna | Rendah | Tidak terhubung dengan perubahan |\n\n**c. Prioritas rendah:** katalog dan akun pengguna, sehingga cukup diuji sampling atau lewat pengujian otomatis rutin.\n\nPoin penting: regression tidak berarti menguji seluruh sistem, melainkan memilih bagian yang **berbagi kode, data, atau alur** dengan perubahan.",
+  "rubrik": [
+   {
+    "teks": "Confirmation mencakup tampil QR, sukses, gagal",
+    "poin": 3
+   },
+   {
+    "teks": "Confirmation invoice QRIS",
+    "poin": 1
+   },
+   {
+    "teks": "Regression untuk checkout metode lama",
+    "poin": 3
+   },
+   {
+    "teks": "Regression untuk invoice dan refund",
+    "poin": 3
+   },
+   {
+    "teks": "Prioritas disertai alasan keterkaitan",
+    "poin": 4
+   },
+   {
+    "teks": "Menyebut bagian prioritas rendah dengan alasan",
+    "poin": 3
+   },
+   {
+    "teks": "Memahami bahwa cakupan regression ditentukan oleh keterkaitan dan risiko",
+    "poin": 3
+   }
+  ]
+ },
+ {
+  "id": "E27",
+  "topik": "Change-Related",
+  "jenis": "Analisis",
+  "level": 2,
+  "waktu": 15,
+  "soal": "Berikut hasil sepuluh test sebelum dan sesudah perbaikan bug pada modul keranjang.\n\n| Test | Sebelum | Sesudah |\n|---|---|---|\n| TC-01 tambah produk | Lulus | Lulus |\n| TC-02 hapus produk | Lulus | Lulus |\n| TC-03 ubah jumlah | Gagal | Lulus |\n| TC-04 hitung subtotal | Lulus | Lulus |\n| TC-05 kupon valid | Lulus | Gagal |\n| TC-06 kupon kedaluwarsa | Lulus | Lulus |\n| TC-07 lanjut ke checkout | Lulus | Lulus |\n| TC-08 keranjang kosong | Lulus | Lulus |\n| TC-09 stok habis | Lulus | Gagal |\n| TC-10 simpan keranjang | Lulus | Lulus |\n\na. Test mana yang merupakan confirmation dan mana regression?\nb. Apa kesimpulan Anda dan langkah selanjutnya?",
+  "kunci": "**a.**\n\n- **Confirmation:** TC-03. Dulu gagal, kini lulus, sehingga perbaikan terkonfirmasi.\n- **Regression:** TC-01, 02, 04 sampai 10, yaitu test yang dulu lulus. Dari jumlah itu, **TC-05 dan TC-09 gagal setelah perbaikan**, sehingga ada dua kegagalan regression.\n\n**b. Kesimpulan:**\n\n- Perbaikan bug ubah jumlah berhasil, tetapi menimbulkan **dua defect baru** pada kupon valid dan stok habis.\n- Perbaikan tidak dapat dinyatakan selesai. Kembalikan ke developer dengan bukti bahwa TC-05 dan TC-09 lulus sebelum dan gagal sesudah perubahan.\n- Catat dua defect baru terpisah, lengkap dengan langkah reproduksi.\n- Setelah developer memperbaiki, lakukan confirmation pada TC-05 dan TC-09 lalu ulangi regression pada modul keranjang.",
+  "rubrik": [
+   {
+    "teks": "TC-03 sebagai confirmation",
+    "poin": 2
+   },
+   {
+    "teks": "Test lain sebagai regression, termasuk dua yang gagal",
+    "poin": 3
+   },
+   {
+    "teks": "Kesimpulan bahwa perbaikan belum selesai",
+    "poin": 3
+   },
+   {
+    "teks": "Mencatat dua defect baru dengan bukti",
+    "poin": 3
+   },
+   {
+    "teks": "Rencana ulang confirmation dan regression",
+    "poin": 2
+   },
+   {
+    "teks": "Alasan yang konsisten",
+    "poin": 2
+   }
+  ]
+ },
+ {
+  "id": "E28",
+  "topik": "Change-Related",
+  "jenis": "Analisis",
+  "level": 3,
+  "waktu": 25,
+  "soal": "Developer memperbaiki rumus pembulatan diskon pada sebuah modul bersama. Modul itu dipakai oleh: keranjang, checkout, invoice, laporan promo, dan API aplikasi mobile. Waktu pengujian hanya **4 jam**, sedangkan regression penuh membutuhkan 10 jam.\n\na. Susun strategi regression yang dapat dipertanggungjawabkan.\nb. Tentukan apa yang diuji lebih dulu dan apa yang ditunda.\nc. Bagaimana Anda mengomunikasikan risiko sisa kepada tim?",
+  "kunci": "**a. Strategi:** gunakan prinsip **keterkaitan dan risiko**.\n\n1. Confirmation pada bug pembulatan: kasus yang dulu salah harus kini benar (15 menit).\n2. Regression pada pemakai modul yang **paling kritis dan paling banyak dipakai**: checkout dan invoice (angka yang dibayar dan dicetak), lalu API mobile (pelanggan besar memakai ini).\n3. Regression laporan promo dan keranjang setelahnya, dengan sampling bila waktu menipis.\n\n**b. Urutan:**\n\n| Urutan | Bagian | Alasan |\n|---|---|---|\n| 1 | Confirmation bug pembulatan | Memastikan perbaikan berhasil |\n| 2 | Checkout | Kesalahan langsung merugikan uang pelanggan |\n| 3 | Invoice | Dokumen resmi, kesalahan berdampak hukum |\n| 4 | API mobile | Banyak pengguna, dan mudah luput dari pengujian layar |\n| 5 | Keranjang | Menampilkan angka, dampak lebih rendah |\n| 6 | Laporan promo | Dipakai internal, kesalahan dapat ditunda dan diperbaiki |\n\nYang **ditunda** adalah bagian bernomor 5 dan 6, atau diuji secara sampling.\n\n**c. Komunikasi risiko:** tulis ringkas, misalnya: \"Regression penuh membutuhkan 10 jam, tersedia 4 jam. Diuji: bug yang diperbaiki, checkout, invoice, API mobile. Tidak diuji penuh: keranjang dan laporan promo. Risiko: selisih pembulatan pada laporan promo bisa belum terdeteksi. Rekomendasi: rilis dengan pemantauan, atau tambah waktu 3 jam untuk dua bagian sisa.\" Keputusan akhir ada pada pemilik produk, tetapi tester menyediakan **informasi yang jujur**.",
+  "rubrik": [
+   {
+    "teks": "Confirmation didahulukan",
+    "poin": 3
+   },
+   {
+    "teks": "Pemilihan cakupan berdasarkan keterkaitan dan risiko",
+    "poin": 5
+   },
+   {
+    "teks": "Urutan prioritas beralasan",
+    "poin": 5
+   },
+   {
+    "teks": "Menyebut bagian yang ditunda atau disampling",
+    "poin": 3
+   },
+   {
+    "teks": "Komunikasi risiko sisa yang jujur dan jelas",
+    "poin": 5
+   },
+   {
+    "teks": "Memahami bahwa keputusan rilis ada pada pihak yang berwenang",
+    "poin": 2
+   },
+   {
+    "teks": "Rencana waktu yang masuk akal terhadap 4 jam",
+    "poin": 2
+   }
+  ]
+ },
+ {
+  "id": "E29",
+  "topik": "Change-Related",
+  "jenis": "Analisis",
+  "level": 3,
+  "waktu": 20,
+  "soal": "Perbaikan bug pembayaran **lulus re-test di staging**, tetapi pelanggan masih melaporkan masalah yang sama di **produksi**. Developer berkata, \"Di staging sudah beres, jadi bukan salah kami.\"\n\na. Jelaskan kemungkinan penyebab.\nb. Susun langkah investigasi.\nc. Bagaimana Anda menanggapi pernyataan developer?",
+  "kunci": "**a. Kemungkinan penyebab:**\n\n- Perbedaan **lingkungan**: konfigurasi, versi layanan, atau sertifikat.\n- Perbedaan **data**: kasus produksi memakai data yang tidak ada di staging (nama panjang, mata uang lain).\n- Perbaikan belum benar-benar **terpasang** di produksi (versi build berbeda).\n- Test di staging tidak mencakup **skenario** yang sama dengan laporan pelanggan.\n\n**b. Langkah investigasi:**\n\n1. Pastikan versi yang berjalan di produksi sama dengan yang diuji di staging.\n2. Reproduksi dengan **skenario dan data persis** seperti laporan pelanggan.\n3. Bandingkan konfigurasi dan data staging dan produksi.\n4. Bila ketemu, tambahkan test untuk skenario itu pada suite regression.\n5. Setelah perbaikan baru, lakukan confirmation di lingkungan yang semirip mungkin dengan produksi.\n\n**c. Tanggapan:** hindari menyalahkan. Sampaikan: \"Re-test kami lulus pada skenario yang kami uji. Laporan pelanggan menunjukkan ada kasus yang belum tercakup atau perbedaan lingkungan. Mari kita reproduksi dengan data pelanggan.\" Fokus pada **bukti dan langkah bersama**.\n\nPelajaran: confirmation hanya membuktikan bahwa **skenario yang diuji** sudah benar, pada lingkungan tempat pengujian itu dilakukan.",
+  "rubrik": [
+   {
+    "teks": "Penyebab: lingkungan, data, versi, cakupan test",
+    "poin": 4
+   },
+   {
+    "teks": "Memastikan versi build sama",
+    "poin": 2
+   },
+   {
+    "teks": "Reproduksi dengan data persis laporan",
+    "poin": 3
+   },
+   {
+    "teks": "Menambah test ke suite regression",
+    "poin": 2
+   },
+   {
+    "teks": "Confirmation ulang di lingkungan yang mirip produksi",
+    "poin": 2
+   },
+   {
+    "teks": "Tanggapan non-konfrontatif berbasis bukti",
+    "poin": 4
+   },
+   {
+    "teks": "Memahami batas makna lulus re-test",
+    "poin": 3
+   }
+  ]
+ },
+ {
+  "id": "E30",
+  "topik": "Change-Related",
+  "jenis": "Analisis",
+  "level": 2,
+  "waktu": 12,
+  "soal": "Tulis **catatan re-test** untuk defect DEF-48: \"Ekspor PDF gagal bila nama pelanggan mengandung tanda petik (O'Brien)\". Developer sudah menyatakan memperbaikinya di build 2.4.1. Gunakan format yang jelas, dan sebutkan bagian regression yang juga diuji.",
+  "kunci": "**Catatan re-test DEF-48**\n\n- **Build diuji:** 2.4.1 (lingkungan staging).\n- **Langkah:** 1) Login sebagai admin. 2) Buka pelanggan \"O'Brien\". 3) Klik Ekspor PDF.\n- **Hasil sebelum perbaikan (build 2.4.0):** pesan kesalahan \"Gagal membuat PDF\", berkas tidak terbentuk.\n- **Hasil yang diharapkan:** PDF terbentuk dan nama tampil benar \"O'Brien\".\n- **Hasil aktual (build 2.4.1):** PDF terbentuk, nama tampil benar.\n- **Status confirmation:** Lulus. Bukti: tangkapan layar PDF dan berkas terlampir.\n\n**Regression yang diuji:**\n\n| Pemeriksaan | Hasil |\n|---|---|\n| Ekspor PDF pelanggan dengan nama biasa | Lulus |\n| Ekspor PDF dengan nama berisi tanda kutip ganda dan karakter non-Latin | Lulus |\n| Ekspor Excel pelanggan | Lulus |\n| Pencarian pelanggan | Lulus |\n\n**Keputusan:** DEF-48 dapat ditutup.",
+  "rubrik": [
+   {
+    "teks": "Mencantumkan versi build dan lingkungan",
+    "poin": 2
+   },
+   {
+    "teks": "Langkah reproduksi dan data yang sama dengan defect",
+    "poin": 3
+   },
+   {
+    "teks": "Expected, actual, dan status",
+    "poin": 3
+   },
+   {
+    "teks": "Bukti",
+    "poin": 1
+   },
+   {
+    "teks": "Mencantumkan regression yang relevan",
+    "poin": 2
+   },
+   {
+    "teks": "Keputusan penutupan beralasan",
+    "poin": 1
+   }
+  ]
+ },
+ {
+  "id": "E31",
+  "topik": "Change-Related",
+  "jenis": "Analisis",
+  "level": 3,
+  "waktu": 22,
+  "soal": "Suite regression otomatis berisi **300 test**. Setiap malam rata-rata **40 test gagal secara acak** (kadang lulus pada percobaan ulang), dan tim mulai mengabaikan hasil merah. Sebagian test juga sudah tidak sesuai fitur.\n\nSusun rencana perbaikan suite: apa masalahnya, apa langkahnya, dan bagaimana memastikan kepercayaan pada hasil kembali.",
+  "kunci": "**Masalah:**\n\n1. Test yang **tidak stabil (*flaky*)**: hasil berubah tanpa perubahan aplikasi.\n2. Test yang **usang** karena fitur berubah.\n3. Akibatnya tim mengabaikan hasil, sehingga **regression yang sungguhan gagal ikut terabaikan**.\n\n**Langkah:**\n\n1. **Triase:** kelompokkan 40 kegagalan menjadi (a) defect aplikasi, (b) script usang, (c) tidak stabil. Jangan menganggap semua merah itu defect.\n2. **Karantina** test yang tidak stabil dari suite utama agar hasil utama bersih, lalu perbaiki satu per satu.\n3. **Perbaiki penyebab** ketidakstabilan: menunggu elemen yang benar, data uji yang independen tiap test, lingkungan yang terisolasi.\n4. **Perbarui atau hapus** test usang sesuai fitur saat ini.\n5. **Tambahkan** test baru untuk tiap defect yang ditemukan agar tidak terulang.\n6. **Tetapkan aturan:** hasil merah wajib diperiksa dalam batas waktu tertentu, dan pemilik tiap test jelas.\n\n**Ukuran keberhasilan:** persentase kegagalan acak mendekati nol, dan hasil merah kembali berarti ada sesuatu yang perlu ditindak.\n\n**Pelajaran:** automated testing membutuhkan **pemeliharaan**. Hasil otomatis tetap harus ditafsirkan oleh manusia.",
+  "rubrik": [
+   {
+    "teks": "Mengidentifikasi test tidak stabil dan usang",
+    "poin": 3
+   },
+   {
+    "teks": "Triase kegagalan menjadi tiga kategori",
+    "poin": 3
+   },
+   {
+    "teks": "Karantina dan perbaikan penyebab",
+    "poin": 4
+   },
+   {
+    "teks": "Memperbarui atau menghapus test usang",
+    "poin": 2
+   },
+   {
+    "teks": "Menambah test dari defect baru",
+    "poin": 2
+   },
+   {
+    "teks": "Aturan dan kepemilikan",
+    "poin": 3
+   },
+   {
+    "teks": "Ukuran keberhasilan dan pemahaman bahwa hasil harus ditafsirkan manusia",
+    "poin": 5
+   }
+  ]
+ },
+ {
+  "id": "E32",
+  "topik": "Change-Related",
+  "jenis": "Analisis",
+  "level": 2,
+  "waktu": 15,
+  "soal": "Developer berkata: \"Perubahan ini cuma satu baris, mengubah pembulatan pajak. Tidak perlu regression.\" Pajak dipakai oleh invoice dan laporan keuangan. Tulis tanggapan Anda sebagai tester: argumen dan pengujian minimal yang Anda usulkan.",
+  "kunci": "**Tanggapan yang sopan dan berbasis alasan:**\n\n\"Ukuran perubahan tidak menentukan besar dampaknya. Pajak dipakai invoice dan laporan keuangan. Bila hasilnya berubah satu sen saja, angka yang dicetak dan dilaporkan bisa tidak cocok. Saya usulkan regression yang terbatas, bukan seluruh sistem.\"\n\n**Pengujian minimal:**\n\n1. **Confirmation:** kasus pembulatan yang dulu salah, kini benar.\n2. **Regression terbatas pada pemakai pajak:**\n   - Invoice dengan beberapa nilai pajak (termasuk yang pecahannya tepat 0,5).\n   - Laporan keuangan: total pajak per periode sama dengan jumlah pajak invoice.\n   - Invoice lama yang sudah terbit tidak berubah nilainya bila dibuka ulang.\n3. **Tidak perlu diuji:** modul yang tidak memakai pajak (misalnya katalog), sehingga biayanya wajar.\n\n**Prinsip:** cakupan regression ditentukan oleh **keterkaitan dan risiko**, bukan oleh jumlah baris kode yang diubah.",
+  "rubrik": [
+   {
+    "teks": "Menyatakan ukuran perubahan tidak menentukan dampak",
+    "poin": 3
+   },
+   {
+    "teks": "Menyebut pemakai pajak: invoice dan laporan",
+    "poin": 3
+   },
+   {
+    "teks": "Confirmation pembulatan",
+    "poin": 2
+   },
+   {
+    "teks": "Regression terbatas pada pemakai pajak",
+    "poin": 3
+   },
+   {
+    "teks": "Menyebut bagian yang tidak perlu diuji",
+    "poin": 2
+   },
+   {
+    "teks": "Nada profesional dan berbasis alasan",
+    "poin": 2
+   }
+  ]
+ },
+ {
+  "id": "E33",
+  "topik": "Testers",
+  "jenis": "Analisis",
+  "level": 2,
+  "waktu": 20,
+  "soal": "Tim Agile membangun aplikasi inventaris untuk sebuah gudang, dengan sprint dua minggu. Susun **rencana beta testing** yang berjalan sepanjang pengembangan: siapa pesertanya, kapan dilakukan, apa yang diuji, bagaimana feedback dikumpulkan, dan bagaimana feedback ditindaklanjuti.",
+  "kunci": "**Prinsip:** beta testing dalam Agile **tidak dilakukan di akhir proyek**, tetapi di tiap iterasi atau increment.\n\n| Aspek | Rencana |\n|---|---|\n| Peserta | 2 sampai 3 staf gudang yang benar-benar akan memakai aplikasi (perwakilan user), dengan peran berbeda: petugas penerimaan barang dan petugas pengeluaran |\n| Waktu | Hari ke-8 sampai 9 tiap sprint, setelah alpha testing tim internal memastikan fungsi utama berjalan |\n| Yang diuji | Increment sprint itu: misalnya sprint 2 menguji tambah produk dan cek stok, sprint 3 menguji transaksi keluar |\n| Cara | Sesi 45 menit tiap staf mengerjakan tugas nyata (bukan skrip), ditemani tester untuk mengamati tanpa mengarahkan |\n| Pengumpulan feedback | Catatan pengamatan, daftar kesulitan, dan satu pertanyaan penutup: \"Apa yang paling mengganggu?\" |\n| Tindak lanjut | Sprint review: feedback dikelompokkan (defect, kebutuhan baru, preferensi), diprioritaskan pemilik produk, dimasukkan ke backlog sprint berikutnya |\n| Kriteria selesai | Tidak ada defect berprioritas tinggi terbuka dan staf dapat menyelesaikan tugas inti tanpa bantuan |\n\n**Alpha sebelum beta:** tim internal melakukan alpha lebih dulu supaya waktu perwakilan user tidak terbuang pada masalah mendasar.",
+  "rubrik": [
+   {
+    "teks": "Peserta adalah perwakilan user yang relevan",
+    "poin": 3
+   },
+   {
+    "teks": "Beta dilakukan per iterasi, bukan hanya di akhir",
+    "poin": 4
+   },
+   {
+    "teks": "Alpha mendahului beta",
+    "poin": 2
+   },
+   {
+    "teks": "Cara pelaksanaan yang realistis dengan tugas nyata",
+    "poin": 3
+   },
+   {
+    "teks": "Mekanisme pengumpulan feedback",
+    "poin": 3
+   },
+   {
+    "teks": "Tindak lanjut ke backlog",
+    "poin": 3
+   },
+   {
+    "teks": "Kriteria selesai",
+    "poin": 2
+   }
+  ]
+ },
+ {
+  "id": "E34",
+  "topik": "Testers",
+  "jenis": "Analisis",
+  "level": 2,
+  "waktu": 15,
+  "soal": "Sebelum increment diserahkan kepada staf gudang untuk beta testing, tim internal harus menyelesaikan **alpha testing**. Susun **checklist alpha** yang berisi minimal 8 butir, dengan tujuan memastikan perwakilan user tidak mengalami masalah mendasar.",
+  "kunci": "Tujuan alpha: **menemukan defect sebelum diuji user** dan memastikan fungsi utama berjalan.\n\nChecklist contoh:\n\n1. Seluruh fitur dalam increment dapat dijalankan dari awal sampai akhir (alur utama).\n2. Login dan logout berjalan dengan benar.\n3. Validasi input utama bekerja: field kosong, format salah, nilai batas.\n4. Tidak ada kesalahan sistem yang tampil mentah (tumpukan pesan teknis) di layar.\n5. Data yang dibuat tersimpan dan tampil sama setelah memuat ulang halaman.\n6. Regression: fitur dari sprint sebelumnya masih berjalan.\n7. Pesan kesalahan dan label memakai bahasa yang dipahami pengguna.\n8. Lingkungan uji berisi data contoh yang realistis agar staf tidak mulai dari layar kosong.\n9. Tidak ada defect berprioritas tinggi yang masih terbuka.\n10. Catatan rilis singkat: apa yang baru, apa yang belum selesai, dan cara melaporkan masalah.\n\nButir 6 menunjukkan bahwa alpha mencakup **regression**. Butir 8 dan 10 membantu **kualitas sesi beta**.",
+  "rubrik": [
+   {
+    "teks": "Minimal 8 butir",
+    "poin": 2
+   },
+   {
+    "teks": "Mencakup alur utama dan fungsi inti",
+    "poin": 3
+   },
+   {
+    "teks": "Mencakup validasi dan penanganan kesalahan",
+    "poin": 2
+   },
+   {
+    "teks": "Mencakup regression fitur lama",
+    "poin": 3
+   },
+   {
+    "teks": "Mempertimbangkan kesiapan sesi beta (data dan catatan rilis)",
+    "poin": 3
+   },
+   {
+    "teks": "Tidak ada defect prioritas tinggi terbuka",
+    "poin": 2
+   }
+  ]
+ },
+ {
+  "id": "E35",
+  "topik": "Testers",
+  "jenis": "Analisis",
+  "level": 3,
+  "waktu": 20,
+  "soal": "Klien berkata, \"Kami baru mau mencoba aplikasinya setelah semuanya selesai di bulan keenam. Sebelum itu tim Anda saja yang menguji.\" Sebagai tester, bagaimana Anda meyakinkan klien untuk terlibat lebih awal? Sertakan argumen, risiko bila menunggu, dan kompromi yang realistis.",
+  "kunci": "**Argumen:**\n\n1. Tim internal melakukan alpha dan dapat memastikan aplikasi **berfungsi sesuai spesifikasi**, tetapi hanya perwakilan user yang dapat menilai apakah aplikasi **sesuai kebutuhan nyata**.\n2. Dalam Agile, perwakilan user dapat menguji **melalui iterasi atau increment**, bukan menunggu akhir.\n\n**Risiko menunggu sampai bulan keenam:**\n\n- Salah paham kebutuhan baru ketahuan setelah banyak fitur dibangun di atasnya, sehingga **biaya perubahan membesar**.\n- Istilah, alur kerja, dan data nyata tidak teruji sebelum rilis.\n- Keputusan penerimaan menumpuk di akhir dengan waktu yang sempit.\n\n**Kompromi:**\n\n| Usulan | Beban klien |\n|---|---|\n| Demo tiap sprint (30 menit) | Rendah |\n| Dua staf perwakilan menguji increment sprint tertentu (45 menit per sprint) | Rendah sampai sedang |\n| Sesi beta penuh di bulan ke-3 dan ke-5 | Sedang |\n\nBahasa yang meyakinkan: fokus pada **manfaat bagi klien** (\"kami tidak ingin Anda menerima aplikasi yang tidak cocok dengan kerja gudang Anda\"), bukan pada kewajiban.",
+  "rubrik": [
+   {
+    "teks": "Perbedaan alpha dan beta serta nilai perspektif user",
+    "poin": 4
+   },
+   {
+    "teks": "Menyebut bahwa beta dalam Agile tidak harus di akhir",
+    "poin": 3
+   },
+   {
+    "teks": "Risiko menunggu: biaya perubahan membesar",
+    "poin": 4
+   },
+   {
+    "teks": "Kompromi realistis dengan beban klien yang rendah",
+    "poin": 4
+   },
+   {
+    "teks": "Komunikasi yang berorientasi manfaat",
+    "poin": 3
+   },
+   {
+    "teks": "Tidak memaksakan atau menyalahkan klien",
+    "poin": 2
+   }
+  ]
+ },
+ {
+  "id": "E36",
+  "topik": "Testers",
+  "jenis": "Analisis",
+  "level": 3,
+  "waktu": 22,
+  "soal": "Tiga perwakilan user pada beta testing memberikan masukan berikut. Kelompokkan tiap masukan (**defect**, **kebutuhan baru**, **preferensi/istilah**), tentukan prioritas, dan tulis tindakan yang Anda sarankan.\n\n1. \"Tombol Simpan tidak bereaksi di Safari.\"\n2. \"Kami butuh kolom catatan di setiap transaksi.\"\n3. \"Istilah SKU membingungkan, kami biasa menyebut kode barang.\"\n4. \"Total di struk berbeda Rp100 dengan total di layar.\"\n5. \"Warnanya kurang enak dilihat.\"\n6. \"Tolong tambah fitur cetak laporan bulanan.\"",
+  "kunci": "| # | Jenis | Prioritas | Tindakan |\n|---|---|---|---|\n| 1 | Defect | Tinggi (fungsi inti gagal di satu peramban) | Reproduksi di Safari, catat versi, perbaiki, lakukan confirmation lalu regression pada peramban lain |\n| 2 | Kebutuhan baru | Sedang | Masukkan ke backlog, minta contoh pemakaian nyata, pemilik produk menentukan sprint |\n| 3 | Preferensi/istilah | Sedang (murah dan mengurangi kebingungan) | Ganti label menjadi \"kode barang\", konfirmasikan ke perwakilan lain |\n| 4 | Defect | Tinggi (menyangkut uang) | Bandingkan perhitungan layar dan struk, cari pembulatan, perbaiki, regression pada invoice dan laporan |\n| 5 | Preferensi | Rendah | Catat, kumpulkan pendapat user lain sebelum mengubah |\n| 6 | Kebutuhan baru | Sedang | Backlog, diskusikan ruang lingkup dengan pemilik produk |\n\n**Prinsip:** beta menghasilkan **masukan**, bukan keputusan otomatis. Defect dikerjakan karena melanggar requirement, sedangkan kebutuhan dan preferensi diputuskan pemilik produk berdasarkan nilai dan prioritas.",
+  "rubrik": [
+   {
+    "teks": "Klasifikasi enam masukan benar",
+    "poin": 6
+   },
+   {
+    "teks": "Prioritas masuk akal dengan alasan",
+    "poin": 6
+   },
+   {
+    "teks": "Tindakan sesuai jenis masukan",
+    "poin": 5
+   },
+   {
+    "teks": "Menyebut confirmation dan regression untuk defect",
+    "poin": 2
+   },
+   {
+    "teks": "Memahami bahwa kebutuhan dan preferensi diputuskan pemilik produk",
+    "poin": 3
+   }
+  ]
+ },
+ {
+  "id": "E37",
+  "topik": "Testers",
+  "jenis": "Analisis",
+  "level": 2,
+  "waktu": 15,
+  "soal": "Bandingkan **waktu pelaksanaan alpha dan beta** pada proyek berpendekatan air terjun (*waterfall*) dan proyek Agile, untuk aplikasi yang sama dan lama proyek enam bulan. Jelaskan dampaknya terhadap biaya perubahan.",
+  "kunci": "| | Waterfall | Agile |\n|---|---|---|\n| Alpha | Setelah tahap implementasi selesai (bulan ke-5) | Di tiap iterasi, sebelum perwakilan user menguji increment |\n| Beta | Setelah alpha, mendekati akhir (bulan ke-6) | Dapat berulang di tiap iterasi (misalnya tiap dua minggu) |\n| Kontak dengan user | Sedikit sebelum akhir | Sering selama pengembangan |\n| Temuan feedback | Terlambat, ketika hampir seluruh fitur sudah jadi | Awal, ketika sedikit fitur bergantung padanya |\n\n**Dampak pada biaya perubahan:** perubahan yang ditemukan di akhir waterfall menyentuh banyak komponen yang sudah terbangun, sehingga mahal. Pada Agile, feedback datang saat perubahan masih kecil, sehingga lebih murah.\n\nCatatan: alpha dan beta dibedakan oleh **pelaku**, bukan oleh model proses. Model proses hanya memengaruhi **kapan dan seberapa sering** keduanya dilakukan.",
+  "rubrik": [
+   {
+    "teks": "Waktu alpha dan beta pada waterfall",
+    "poin": 3
+   },
+   {
+    "teks": "Waktu alpha dan beta pada Agile, termasuk pengulangan",
+    "poin": 4
+   },
+   {
+    "teks": "Dampak pada biaya perubahan",
+    "poin": 4
+   },
+   {
+    "teks": "Menegaskan bahwa label ditentukan oleh pelaku",
+    "poin": 2
+   },
+   {
+    "teks": "Contoh konkret",
+    "poin": 2
+   }
+  ]
+ },
+ {
+  "id": "E38",
+  "topik": "Automation",
+  "jenis": "Analisis",
+  "level": 2,
+  "waktu": 20,
+  "soal": "Sebuah toko online berumur enam bulan, dengan tiga tester dan rilis tiap dua minggu. Fitur: pencarian, keranjang, checkout, akun, laporan admin, dan halaman promosi yang sering berganti tampilan. Tentukan **bagian mana yang sebaiknya diotomatisasi dan mana yang tetap manual**, beserta alasannya.",
+  "kunci": "| Bagian | Keputusan | Alasan |\n|---|---|---|\n| Checkout (kartu, transfer, kupon) | **Automated** | Alur stabil, uang terlibat, dijalankan tiap rilis (regression) |\n| Keranjang | **Automated** | Aturan jelas dan berulang |\n| Login dan akun | **Automated** | Sering diuji dan hasil objektif |\n| Pencarian dan filter | **Automated sebagian**, manual untuk relevansi | Hasil terstruktur dapat dicek otomatis, tetapi relevansi hasil butuh penilaian manusia |\n| Laporan admin | Manual, otomatisasi bertahap | Jarang berubah tetapi jarang dijalankan; otomatiskan setelah stabil |\n| Halaman promosi | **Manual** | Tampilan berganti sering sehingga script cepat usang, penilaian visual subjektif |\n| Penjelajahan fitur baru | **Manual (exploratory)** | Membutuhkan kejelian tester |\n\n**Alasan umum:** otomatisasi paling menguntungkan untuk pengujian yang **berulang, stabil, dan objektif**. Pengujian yang berubah-ubah atau subjektif sebaiknya manual.\n\n**Strategi:** mulai dari checkout, ukur waktu yang dihemat, lalu perluas. Hasil automated tetap diperiksa dan script perlu dipelihara.",
+  "rubrik": [
+   {
+    "teks": "Keputusan beralasan untuk checkout, keranjang, dan akun",
+    "poin": 4
+   },
+   {
+    "teks": "Memilih manual untuk halaman promosi dengan alasan UI berubah",
+    "poin": 3
+   },
+   {
+    "teks": "Menyebut exploratory sebagai manual",
+    "poin": 2
+   },
+   {
+    "teks": "Prinsip: berulang, stabil, objektif",
+    "poin": 4
+   },
+   {
+    "teks": "Menyadari biaya pemeliharaan script",
+    "poin": 3
+   },
+   {
+    "teks": "Strategi bertahap",
+    "poin": 2
+   },
+   {
+    "teks": "Hasil automated tetap diperiksa",
+    "poin": 2
+   }
+  ]
+ },
+ {
+  "id": "E39",
+  "topik": "Automation",
+  "jenis": "Analisis",
+  "level": 3,
+  "waktu": 25,
+  "soal": "Tim punya **40 test case regression**. Satu rilis terjadi tiap **2 minggu**, selama **6 bulan** (anggap 13 rilis).\n\n- Manual: tiap test 6 menit.\n- Automated: membuat script 1 jam per test case; tiap rilis butuh 0,5 jam untuk menjalankan dan memeriksa hasil, ditambah 2 jam pemeliharaan script.\n\na. Hitung total jam manual dan automated selama 13 rilis.\nb. Apakah automation layak dalam 6 bulan?\nc. Setelah berapa rilis automation mulai lebih murah?\nd. Faktor non-angka apa yang perlu dipertimbangkan?",
+  "kunci": "**a.**\n\n- Manual per rilis: 40 x 6 menit = 240 menit = **4 jam**. Total 13 rilis: **52 jam**.\n- Automated: pembuatan 40 x 1 jam = **40 jam**. Per rilis 0,5 + 2 = 2,5 jam. Total 13 rilis: 32,5 jam. Jumlah: **72,5 jam**.\n\n**b.** Dalam 6 bulan, automation **belum layak secara biaya** (72,5 jam dibanding 52 jam).\n\n**c.** Impas saat 4n = 40 + 2,5n, sehingga 1,5n = 40 dan n sekitar 26,7. Jadi automation mulai lebih murah setelah **rilis ke-27**, atau sekitar **13 bulan**.\n\n**d. Faktor lain:**\n\n- Test dapat dijalankan lebih sering (misalnya tiap build), sehingga pengulangan lebih banyak daripada 13.\n- Automated lebih konsisten dan mengurangi human error.\n- Waktu tester manual dapat dipakai untuk **exploratory testing**.\n- Risiko: script perlu dipelihara dan UI yang berubah dapat menaikkan biaya.\n- Bila test cenderung stabil dan akan dijalankan setiap hari, keputusan bisa berbeda.\n\nKesimpulan: keputusan automation harus berdasarkan **jumlah pengulangan**, bukan keyakinan bahwa otomatis selalu lebih baik.",
+  "rubrik": [
+   {
+    "teks": "Perhitungan manual benar",
+    "poin": 4
+   },
+   {
+    "teks": "Perhitungan automated benar",
+    "poin": 5
+   },
+   {
+    "teks": "Kesimpulan 6 bulan benar",
+    "poin": 3
+   },
+   {
+    "teks": "Titik impas dihitung dengan benar",
+    "poin": 5
+   },
+   {
+    "teks": "Faktor non-angka yang relevan",
+    "poin": 5
+   },
+   {
+    "teks": "Kesimpulan yang seimbang",
+    "poin": 3
+   }
+  ]
+ },
+ {
+  "id": "E40",
+  "topik": "Automation",
+  "jenis": "Analisis",
+  "level": 3,
+  "waktu": 20,
+  "soal": "Skrip otomatis untuk fitur checkout kadang lulus dan kadang gagal pada build yang sama. Gejala: kadang tombol Bayar belum muncul saat script mengkliknya, kadang data pesanan dari test sebelumnya mengganggu test berikutnya.\n\na. Mengapa ini masalah serius?\nb. Jelaskan penyebab yang mungkin.\nc. Susun langkah perbaikan.",
+  "kunci": "**a. Masalah serius:** hasil tidak dapat dipercaya. Kegagalan acak membuat tim mengabaikan hasil, sehingga **kegagalan sungguhan ikut terabaikan**. Kegagalan palsu juga menyita waktu investigasi.\n\n**b. Penyebab:**\n\n1. **Sinkronisasi:** script mengeklik sebelum elemen siap. Penundaan tetap seperti \"tunggu 2 detik\" tidak andal.\n2. **Ketergantungan antar test:** test memakai data dari test sebelumnya sehingga urutan eksekusi memengaruhi hasil.\n3. **Data uji tidak terisolasi:** beberapa test memakai akun atau keranjang yang sama.\n4. **Lingkungan** yang tidak stabil (layanan lambat).\n\n**c. Perbaikan:**\n\n1. Gunakan **menunggu berbasis kondisi** (tunggu sampai tombol dapat diklik), bukan jeda tetap.\n2. Setiap test **menyiapkan dan membersihkan datanya sendiri** sehingga berdiri sendiri.\n3. Pakai akun dan data unik tiap eksekusi.\n4. Jalankan test beberapa kali untuk memastikan stabil sebelum dimasukkan kembali.\n5. Sementara itu, **karantina** test itu dari suite utama agar hasil utama bersih.\n\nHasil automated tetap perlu ditafsirkan manusia: kegagalan tidak otomatis berarti defect aplikasi.",
+  "rubrik": [
+   {
+    "teks": "Menjelaskan bahaya hasil tidak andal",
+    "poin": 3
+   },
+   {
+    "teks": "Penyebab sinkronisasi",
+    "poin": 3
+   },
+   {
+    "teks": "Penyebab ketergantungan antar test dan data",
+    "poin": 4
+   },
+   {
+    "teks": "Perbaikan: menunggu berbasis kondisi",
+    "poin": 3
+   },
+   {
+    "teks": "Perbaikan: data per test yang mandiri",
+    "poin": 3
+   },
+   {
+    "teks": "Karantina sementara dan verifikasi stabilitas",
+    "poin": 3
+   },
+   {
+    "teks": "Menyadari bahwa kegagalan belum tentu defect",
+    "poin": 1
+   }
+  ]
+ },
+ {
+  "id": "E41",
+  "topik": "Automation",
+  "jenis": "Analisis",
+  "level": 2,
+  "waktu": 15,
+  "soal": "Tuliskan **rancangan skrip otomatis** (cukup langkah-langkah, bukan kode sungguhan) untuk menguji fitur login dengan Selenium. Sertakan data uji, titik pemeriksaan, dan satu risiko pemeliharaan. Jelaskan label empat dimensi skrip itu.",
+  "kunci": "**Rancangan skrip (satu skenario berparameter):**\n\n1. Buka halaman login.\n2. Isi username dan password dari tabel data uji.\n3. Klik tombol Login.\n4. Tunggu sampai halaman berubah atau pesan muncul.\n5. Periksa hasil sesuai expected.\n6. Tutup peramban.\n\n**Data uji:**\n\n| Username | Password | Expected |\n|---|---|---|\n| budi | benar123 | Dashboard tampil |\n| budi | salah | Pesan \"login gagal\" |\n| (kosong) | benar123 | Pesan validasi username |\n| budi | (kosong) | Pesan validasi password |\n\n**Titik pemeriksaan:** judul halaman dashboard, nama pengguna tampil, atau teks pesan kesalahan sesuai expected.\n\n**Risiko pemeliharaan:** bila pengembang mengganti ID atau teks tombol, script gagal walaupun fitur normal. Mitigasi: pakai penanda yang stabil dan perbarui script bersamaan dengan perubahan UI.\n\n**Label dimensi:**\n\n- **Automated**: langkah dijalankan script.\n- **Black box**: hanya mengisi form dan membaca layar, tanpa kode aplikasi.\n- **Change-Related**: tergantung konteks. Dijalankan tiap rilis, ia berperan sebagai regression.\n- **Testers**: umumnya alpha bila dijalankan tim internal.",
+  "rubrik": [
+   {
+    "teks": "Langkah script yang runtut",
+    "poin": 3
+   },
+   {
+    "teks": "Data uji dengan expected result",
+    "poin": 3
+   },
+   {
+    "teks": "Titik pemeriksaan yang jelas",
+    "poin": 2
+   },
+   {
+    "teks": "Risiko pemeliharaan dan mitigasi",
+    "poin": 3
+   },
+   {
+    "teks": "Label dimensi dengan alasan",
+    "poin": 4
+   }
+  ]
+ },
+ {
+  "id": "E42",
+  "topik": "Automation",
+  "jenis": "Analisis",
+  "level": 1,
+  "waktu": 10,
+  "soal": "Slide kuliah menempatkan prinsip Agile \"*Individuals and Interactions over Processes and Tools*\" pada bagian Automation. Jelaskan maksud penempatan itu dan berikan satu contoh dalam kerja tim pengujian.",
+  "kunci": "**Maksud:** tools seperti Selenium membantu menjalankan pengujian, tetapi **bukan pengganti orang dan komunikasi**. Prinsip ini tidak melarang tools. Ia menegaskan bahwa orang dan interaksinya lebih diutamakan daripada proses dan alat.\n\n**Contoh:**\n\n- Tim memiliki skrip regression otomatis, tetapi suatu pagi 12 test gagal. Alih-alih hanya melihat laporan merah, tester **berbicara langsung dengan developer** untuk memahami perubahan yang terjadi. Percakapan itu menunjukkan bahwa 10 test gagal karena UI berubah dan 2 menunjukkan defect sungguhan.\n- Contoh lain: penilaian kenyamanan layar tidak diotomatisasi, tetapi dilakukan dengan mengamati pengguna secara langsung.\n\n**Kesimpulan:** automation melayani tim. Keputusan, penafsiran hasil, dan komunikasi tetap dilakukan manusia.",
+  "rubrik": [
+   {
+    "teks": "Menjelaskan bahwa tools tidak menggantikan orang",
+    "poin": 3
+   },
+   {
+    "teks": "Menegaskan bahwa prinsip tidak melarang tools",
+    "poin": 2
+   },
+   {
+    "teks": "Contoh yang relevan",
+    "poin": 3
+   },
+   {
+    "teks": "Kesimpulan yang tepat",
+    "poin": 2
+   }
+  ]
+ },
+ {
+  "id": "E43",
+  "topik": "Automation",
+  "jenis": "Analisis",
+  "level": 3,
+  "waktu": 20,
+  "soal": "Seorang manajer berkata: \"Dalam dua tahun semua pengujian akan diotomatisasi, jadi kita tidak perlu merekrut tester manual lagi.\" Tulis tanggapan seimbang yang menjelaskan apa yang dapat dan tidak dapat diotomatisasi, serta peran manusia yang tetap diperlukan.",
+  "kunci": "**Yang dapat dibantu automation:**\n\n- Pengujian berulang dan regression.\n- Banyak kombinasi data.\n- Pengujian yang dijalankan sering (tiap build).\n\n**Yang sulit atau tidak sesuai diotomatisasi:**\n\n- Exploratory testing yang bergantung pada kejelian dan keputusan sesaat tester.\n- Penilaian subjektif seperti kenyamanan dan kemudahan.\n- Fitur yang masih sering berubah.\n- Pengujian yang hanya sekali dijalankan.\n\n**Peran manusia yang tetap perlu:**\n\n1. Menentukan **test case** yang akan diotomatisasi.\n2. **Menulis dan memelihara** script.\n3. **Menafsirkan hasil**: membedakan defect dari script usang.\n4. Menilai pengalaman pengguna dan berkomunikasi dengan tim.\n\n**Tanggapan:** \"Automation akan mengurangi pekerjaan berulang, tetapi tidak menghapus kebutuhan akan tester. Peran tester bergeser: dari menjalankan langkah ke merancang pengujian, memelihara script, dan melakukan eksplorasi. Sesuai prinsip Agile, orang dan interaksinya tetap diutamakan atas alat.\"",
+  "rubrik": [
+   {
+    "teks": "Hal yang cocok diotomatisasi",
+    "poin": 3
+   },
+   {
+    "teks": "Hal yang tidak cocok diotomatisasi",
+    "poin": 4
+   },
+   {
+    "teks": "Peran manusia yang tetap diperlukan",
+    "poin": 5
+   },
+   {
+    "teks": "Menyebut pemeliharaan script",
+    "poin": 2
+   },
+   {
+    "teks": "Menyebut prinsip Agile",
+    "poin": 2
+   },
+   {
+    "teks": "Nada profesional dan seimbang",
+    "poin": 4
+   }
+  ]
+ },
+ {
+  "id": "E44",
+  "topik": "Non-Teknis",
+  "jenis": "Non-teknis",
+  "level": 1,
+  "waktu": 12,
+  "soal": "Anda menemukan bahwa tombol **Simpan** pada formulir pelanggan tidak bereaksi di peramban Firefox, tetapi berfungsi di Chrome. Tulis **laporan defect** yang lengkap.",
+  "kunci": "**Judul:** Tombol Simpan pada form pelanggan tidak bereaksi di Firefox 124.\n\n**Lingkungan:** aplikasi versi 2.4.1, staging, Firefox 124 di Windows 11. Tidak terjadi di Chrome 123.\n\n**Langkah mereproduksi:**\n\n1. Login sebagai admin.\n2. Buka menu Pelanggan, lalu klik Tambah Pelanggan.\n3. Isi nama \"Budi\" dan email \"budi@contoh.id\".\n4. Klik tombol Simpan.\n\n**Hasil yang diharapkan:** data tersimpan dan muncul pesan sukses.\n\n**Hasil aktual:** tidak terjadi apa-apa, tidak ada pesan, data tidak tersimpan. Konsol peramban menampilkan satu kesalahan JavaScript (terlampir).\n\n**Frekuensi:** selalu (5 dari 5 percobaan).\n\n**Dampak:** pengguna Firefox tidak dapat menambah pelanggan.\n\n**Severity dan prioritas:** tinggi, karena fungsi inti gagal untuk satu peramban.\n\n**Lampiran:** tangkapan layar, video pendek, dan log konsol.\n\nLaporan yang baik bersifat **dapat direproduksi, spesifik, netral, dan satu masalah per laporan**.",
+  "rubrik": [
+   {
+    "teks": "Judul yang spesifik",
+    "poin": 1
+   },
+   {
+    "teks": "Lingkungan lengkap",
+    "poin": 2
+   },
+   {
+    "teks": "Langkah reproduksi bernomor",
+    "poin": 3
+   },
+   {
+    "teks": "Expected dan actual terpisah",
+    "poin": 2
+   },
+   {
+    "teks": "Frekuensi dan dampak",
+    "poin": 2
+   },
+   {
+    "teks": "Bukti terlampir",
+    "poin": 1
+   },
+   {
+    "teks": "Bahasa netral, tidak menyalahkan",
+    "poin": 1
+   }
+  ]
+ },
+ {
+  "id": "E45",
+  "topik": "Non-Teknis",
+  "jenis": "Non-teknis",
+  "level": 2,
+  "waktu": 15,
+  "soal": "Anda melaporkan defect: kupon diskon 10 persen tidak berlaku untuk pembelian di atas Rp1.000.000. Developer menjawab, \"Itu bukan bug, memang begitu desainnya.\" Bagaimana Anda menanggapinya secara profesional?",
+  "kunci": "**Langkah:**\n\n1. **Tahan emosi, fokus pada bukti.** Tanyakan sumber aturan itu: \"Terima kasih. Boleh saya tahu dokumen atau requirement mana yang menyebut batas Rp1.000.000?\"\n2. **Periksa requirement.** Bandingkan dengan acuan: dokumen kebutuhan, user story, atau kriteria penerimaan.\n3. **Jika requirement mendukung developer:** laporan itu bukan defect, melainkan perilaku sesuai spesifikasi. Tutup dengan catatan, dan sampaikan ke pemilik produk bila perilaku itu dirasa membingungkan pengguna (usulan perubahan, bukan bug).\n4. **Jika requirement bertentangan atau tidak jelas:** bawa ke **pemilik produk** untuk keputusan. Tanpa acuan jelas, tester dan developer tidak boleh memutuskan sendiri.\n5. **Dokumentasikan keputusan** pada laporan agar tidak diperdebatkan ulang.\n\n**Contoh kalimat:** \"Saya lihat di user story US-31 tidak ada batas nominal. Bisa kita cek bersama dengan pemilik produk supaya kita sepaham?\"\n\nPrinsip: menilai benar atau salahnya hasil harus dengan **requirement**, bukan pendapat pribadi. Bersikap kolaboratif, bukan menang-menangan.",
+  "rubrik": [
+   {
+    "teks": "Menjaga nada profesional",
+    "poin": 3
+   },
+   {
+    "teks": "Meminta dan memeriksa acuan requirement",
+    "poin": 4
+   },
+   {
+    "teks": "Menangani dua kemungkinan hasil: sesuai atau tidak sesuai",
+    "poin": 4
+   },
+   {
+    "teks": "Melibatkan pemilik produk bila ambigu",
+    "poin": 2
+   },
+   {
+    "teks": "Mendokumentasikan keputusan",
+    "poin": 2
+   }
+  ]
+ },
+ {
+  "id": "E46",
+  "topik": "Non-Teknis",
+  "jenis": "Non-teknis",
+  "level": 2,
+  "waktu": 15,
+  "soal": "Anda harus melaporkan hasil pengujian kepada manajer yang tidak teknis. Data: 120 test dijalankan, 108 lulus, 12 gagal. Dari 12 yang gagal: 2 pada pembayaran (tinggi), 4 pada laporan (sedang), 6 pada tampilan (rendah). Rilis dijadwalkan lusa. Tulis ringkasan 5 sampai 6 kalimat berisi status, risiko, dan rekomendasi.",
+  "kunci": "**Contoh ringkasan:**\n\n\"Dari 120 pengujian, 108 berhasil (90 persen) dan 12 masih gagal. Dua kegagalan berada pada **pembayaran**: pelanggan tidak dapat menyelesaikan transaksi dengan metode tertentu, sehingga ini berdampak langsung pada pendapatan dan bersifat tinggi. Empat kegagalan pada laporan akan mengganggu tim keuangan tetapi tidak menghalangi pelanggan, dan enam sisanya hanya tampilan. **Rekomendasi:** tunda rilis sampai dua masalah pembayaran diperbaiki dan diuji ulang, yang diperkirakan memakan satu hari. Masalah laporan dan tampilan dapat dirilis berikutnya dengan catatan yang jelas. Saya akan mengabari Anda setelah pengujian ulang selesai.\"\n\nCiri ringkasan yang baik:\n\n- Menyampaikan **dampak bisnis**, bukan istilah teknis.\n- Tidak hanya menyebut persentase lulus, tetapi **bagian mana yang gagal dan seberapa penting**.\n- Memberi **rekomendasi** yang jelas dan alternatif.\n- Jujur: tidak menyembunyikan masalah demi jadwal.",
+  "rubrik": [
+   {
+    "teks": "Status ringkas dengan angka",
+    "poin": 2
+   },
+   {
+    "teks": "Menyoroti risiko pembayaran dengan dampak bisnis",
+    "poin": 4
+   },
+   {
+    "teks": "Bahasa non-teknis",
+    "poin": 3
+   },
+   {
+    "teks": "Rekomendasi yang jelas",
+    "poin": 3
+   },
+   {
+    "teks": "Jujur dan netral",
+    "poin": 2
+   },
+   {
+    "teks": "Panjang sesuai permintaan",
+    "poin": 1
+   }
+  ]
+ },
+ {
+  "id": "E47",
+  "topik": "Non-Teknis",
+  "jenis": "Non-teknis",
+  "level": 3,
+  "waktu": 20,
+  "soal": "Manajer proyek mendesak, \"Rilis besok harus jalan. Tiga defect berprioritas tinggi itu tolong dianggap rendah saja supaya bisa rilis.\" Anda mengetahui defect tersebut dapat menyebabkan transaksi pelanggan gagal.\n\nBagaimana sikap dan langkah Anda? Jelaskan pertimbangan etis dan profesional.",
+  "kunci": "**Sikap:** tester **tidak mengubah tingkat keparahan demi jadwal**. Menurunkan severity tanpa dasar menyembunyikan risiko dan menyesatkan keputusan.\n\n**Langkah:**\n\n1. **Pisahkan fakta dan keputusan.** Severity ditentukan oleh dampak, bukan oleh jadwal. Keputusan merilis atau tidak adalah keputusan bisnis yang tetap berada pada pihak berwenang.\n2. **Sajikan data dampak:** berapa banyak pelanggan terpengaruh, uang yang mungkin hilang, dan citra yang rusak.\n3. **Tawarkan pilihan:**\n\n| Opsi | Konsekuensi |\n|---|---|\n| Tunda rilis 2 hari untuk memperbaiki | Jadwal mundur, risiko terkendali |\n| Rilis bertahap ke sebagian kecil pengguna, dengan pemantauan | Risiko terbatas, butuh rencana pemulihan |\n| Rilis sesuai jadwal dengan risiko diterima tertulis | Pihak berwenang memikul keputusan, risiko dicatat |\n\n4. **Dokumentasikan** keputusan dan pihak yang menyetujui.\n5. Tetap bekerja sama: tawarkan bantuan mempercepat pengujian ulang.\n\n**Etika:** jujur dalam pelaporan, tidak menyembunyikan defect, dan menjaga kepercayaan. Tekanan jadwal wajar, tetapi tidak boleh mengorbankan kebenaran laporan.",
+  "rubrik": [
+   {
+    "teks": "Menolak mengubah severity tanpa dasar",
+    "poin": 4
+   },
+   {
+    "teks": "Memisahkan fakta defect dan keputusan rilis",
+    "poin": 3
+   },
+   {
+    "teks": "Menyajikan dampak bisnis",
+    "poin": 3
+   },
+   {
+    "teks": "Menawarkan opsi dan konsekuensi",
+    "poin": 4
+   },
+   {
+    "teks": "Mendokumentasikan keputusan",
+    "poin": 2
+   },
+   {
+    "teks": "Pertimbangan etis dan sikap kolaboratif",
+    "poin": 4
+   }
+  ]
+ },
+ {
+  "id": "E48",
+  "topik": "Non-Teknis",
+  "jenis": "Non-teknis",
+  "level": 2,
+  "waktu": 15,
+  "soal": "Saat menguji aplikasi klien, Anda tidak sengaja menemukan bahwa data pelanggan (nama dan nomor telepon) dapat dibuka siapa saja dengan mengubah angka di alamat halaman, tanpa login. Apa yang Anda lakukan, dan apa yang tidak boleh dilakukan?",
+  "kunci": "**Yang dilakukan:**\n\n1. **Berhenti memperluas akses.** Jangan membuka data lebih banyak dari yang diperlukan untuk memastikan temuan.\n2. **Dokumentasikan secukupnya:** alamat halaman, langkah, waktu, dan bukti tanpa menyalin data pribadi pelanggan (sensor nama dan nomor).\n3. **Laporkan segera** melalui jalur yang ditetapkan (pemimpin tim atau kanal keamanan), tandai sebagai **keparahan tinggi** karena menyangkut kerahasiaan data.\n4. **Rahasiakan** temuan: jangan membicarakannya di kanal umum atau media sosial sebelum diperbaiki.\n5. Setelah diperbaiki, lakukan **confirmation** dan **regression** pada halaman terkait.\n\n**Yang tidak boleh:**\n\n- Mengunduh atau menyimpan data pelanggan.\n- Memberi tahu pihak luar.\n- Mencoba kerentanan itu pada sistem lain yang tidak diizinkan.\n- Mengabaikan temuan karena \"bukan area pengujian saya\".\n\n**Prinsip:** tester memegang akses dan informasi sensitif, sehingga kejujuran dan **kerahasiaan** menjadi bagian dari pekerjaannya.",
+  "rubrik": [
+   {
+    "teks": "Tidak memperluas akses atau menyimpan data",
+    "poin": 3
+   },
+   {
+    "teks": "Dokumentasi tanpa data pribadi",
+    "poin": 2
+   },
+   {
+    "teks": "Melaporkan segera dengan severity tinggi",
+    "poin": 3
+   },
+   {
+    "teks": "Menjaga kerahasiaan",
+    "poin": 3
+   },
+   {
+    "teks": "Confirmation dan regression setelah perbaikan",
+    "poin": 2
+   },
+   {
+    "teks": "Menyebut hal yang tidak boleh dilakukan",
+    "poin": 2
+   }
+  ]
+ },
+ {
+  "id": "E49",
+  "topik": "Non-Teknis",
+  "jenis": "Non-teknis",
+  "level": 3,
+  "waktu": 22,
+  "soal": "Dalam tim Agile, tester sering dilibatkan sejak awal iterasi. Jelaskan **kontribusi tester** pada tiap kegiatan berikut: perencanaan sprint, pertemuan harian, sprint review, dan retrospektif. Hubungkan jawaban dengan alpha dan beta testing serta confirmation dan regression.",
+  "kunci": "| Kegiatan | Kontribusi tester |\n|---|---|\n| **Perencanaan sprint** | Mengajukan pertanyaan pada user story supaya kriteria penerimaan jelas dan dapat diuji. Memperkirakan waktu pengujian, termasuk confirmation dan regression. Menyiapkan test case lebih awal. |\n| **Pertemuan harian** | Melaporkan status pengujian dan hambatan. Mengomunikasikan defect secara langsung kepada developer. Menyelaraskan apa yang siap diuji. |\n| **Selama sprint** | Alpha testing terhadap increment, confirmation pada perbaikan, dan regression pada fitur lama yang terdampak. |\n| **Sprint review** | Mendemonstrasikan atau mendukung demo kepada perwakilan user, yang sekaligus menjadi kesempatan **beta testing** pada increment. Mencatat feedback. |\n| **Retrospektif** | Menyampaikan apa yang menghambat kualitas: test tidak stabil, requirement ambigu, atau alur serah-terima. Mengusulkan perbaikan proses. |\n\n**Hubungan dengan prinsip Agile:** komunikasi langsung dan kerja sama (*individuals and interactions*) lebih utama daripada sekadar dokumen dan alat. Tester yang hanya muncul di akhir sprint menumpuk pekerjaan dan menunda feedback.\n\n**Hubungan dengan dimensi pengujian:** alpha dilakukan tim internal di dalam sprint, beta dapat terjadi pada review atau sesi khusus, confirmation dan regression dijalankan tiap kali ada perubahan, dan automation membantu regression yang berulang tiap sprint.",
+  "rubrik": [
+   {
+    "teks": "Kontribusi pada keempat kegiatan",
+    "poin": 8
+   },
+   {
+    "teks": "Menghubungkan dengan alpha dan beta",
+    "poin": 4
+   },
+   {
+    "teks": "Menghubungkan dengan confirmation dan regression",
+    "poin": 4
+   },
+   {
+    "teks": "Menyebut prinsip komunikasi langsung",
+    "poin": 3
+   },
+   {
+    "teks": "Menyebut automation untuk regression berulang",
+    "poin": 1
+   },
+   {
+    "teks": "Contoh konkret",
+    "poin": 2
+   }
+  ]
+ },
+ {
+  "id": "E50",
+  "topik": "Non-Teknis",
+  "jenis": "Non-teknis",
+  "level": 1,
+  "waktu": 10,
+  "soal": "Sebutkan lima sifat atau keterampilan non-teknis yang dibutuhkan seorang tester, lalu jelaskan mengapa pengujian sebaiknya tidak hanya dilakukan oleh developer yang menulis kodenya sendiri.",
+  "kunci": "**Lima sifat non-teknis:**\n\n1. **Teliti:** memperhatikan detail seperti angka, teks, dan urutan.\n2. **Komunikatif:** menulis laporan yang jelas dan berbicara dengan developer dan pengguna.\n3. **Rasa ingin tahu dan skeptis:** menanyakan \"bagaimana bila...?\" pada skenario yang tidak biasa.\n4. **Jujur dan berintegritas:** melaporkan apa adanya, termasuk saat ada tekanan jadwal.\n5. **Kolaboratif dan empatik:** bekerja sebagai bagian tim, serta memahami sudut pandang pengguna.\n\n**Mengapa tidak hanya developer:**\n\n- Penulis kode memiliki **asumsi dan titik buta** tentang kodenya sendiri, sehingga cenderung menguji apa yang ia kira benar.\n- Developer menguji bagian dalam (misalnya unit test, white box), tetapi masih diperlukan sudut pandang lain: tim QA internal yang menguji sistem, dan **perwakilan user** yang menguji dari perspektif penggunaan nyata (beta).\n- Pemisahan peran memberi pemeriksaan silang yang meningkatkan mutu.\n\nCatatan: developer menguji kodenya sendiri tetap merupakan **alpha**, dan itu bagus. Yang dikatakan di sini adalah bahwa itu **belum cukup**.",
+  "rubrik": [
+   {
+    "teks": "Lima sifat dengan alasan singkat",
+    "poin": 5
+   },
+   {
+    "teks": "Menjelaskan asumsi dan titik buta penulis kode",
+    "poin": 3
+   },
+   {
+    "teks": "Menyebut perlunya sudut pandang lain: QA dan perwakilan user",
+    "poin": 2
+   }
+  ]
+ }
+]
