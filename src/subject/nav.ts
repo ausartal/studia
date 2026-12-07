@@ -17,6 +17,7 @@ const ALL: NavItem[] = [
   { feature: "kasus", to: "kasus", label: "Kasus", group: "Praktik" },
   { feature: "pg", to: "latihan/pg", label: "Pilihan ganda", group: "Latihan" },
   { feature: "isian", to: "latihan/isian", label: "Isian", group: "Latihan" },
+  { feature: "esai", to: "latihan/esai", label: "Esai", group: "Latihan" },
   { feature: "coding", to: "latihan/coding", label: "Ngoding", group: "Latihan" },
   { feature: "refactor", to: "latihan/refactor", label: "Refactoring", group: "Latihan" },
   { feature: "diagram", to: "latihan/diagram", label: "Class diagram", group: "Latihan" },
@@ -46,6 +47,7 @@ export function navCount(feature: Feature, p: SubjectProgress, entry: CatalogEnt
     case "kasus": return { done: Object.keys(p.kasus).length, total: entry.stats.kasus };
     case "pg": return { done: ok(p.pg), total: n.pg };
     case "isian": return { done: ok(p.isian), total: n.isian };
+    case "esai": return { done: ok(p.esai), total: n.esai };
     case "coding": return { done: Object.keys(p.coding).length, total: n.coding };
     case "refactor": return { done: Object.keys(p.refactor).length, total: n.refactor };
     case "diagram": return { done: Object.keys(p.diagram).length, total: n.diagram };
