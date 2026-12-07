@@ -5,10 +5,10 @@
   "level": 1,
   "q": "DevOps paling tepat dipahami sebagai ...",
   "opts": [
-   "kumpulan alat CI/CD yang dipasang pada server",
-   "nama tim yang berada di antara developer dan operator",
+   "kumpulan alat CI/CD yang dipasang pada server build",
+   "tim khusus yang berada di antara developer dan operator",
    "sistem sosio-teknis yang mencakup manusia, proses, arsitektur, dan alat",
-   "metode yang menggantikan Agile sepenuhnya"
+   "metode kerja yang menggantikan Agile sepenuhnya"
   ],
   "ans": 2,
   "e": "DevOps dibentuk oleh interaksi manusia, proses, dan alat. Pipeline hanya salah satu bagiannya."
@@ -19,9 +19,9 @@
   "level": 1,
   "q": "Siklus DevOps digambarkan berbentuk tak berujung karena ...",
   "opts": [
-   "setiap proyek selalu gagal lalu diulang dari awal",
-   "tahap monitor selalu dikerjakan sebelum tahap code",
-   "tim tidak pernah merilis ke produksi",
+   "setiap proyek pasti gagal sehingga perlu diulang dari awal",
+   "tahap monitor harus selalu dikerjakan sebelum tahap code",
+   "tim berhenti merilis setelah produk sampai ke produksi",
    "produksi menjadi sumber umpan balik untuk perencanaan berikutnya"
   ],
   "ans": 3,
@@ -33,10 +33,10 @@
   "level": 1,
   "q": "Apa arti shift-left?",
   "opts": [
-   "menunda pengujian sampai setelah rilis",
+   "menunda seluruh pengujian sampai setelah produk dirilis",
    "memindahkan pemeriksaan keamanan ke tahap awal siklus",
-   "memindahkan server ke sisi kiri jaringan",
-   "mengurangi jumlah pengujian otomatis"
+   "memindahkan server ke sisi kiri topologi jaringan",
+   "mengurangi jumlah pengujian otomatis pada pipeline"
   ],
   "ans": 1,
   "e": "Cacat yang ditemukan lebih awal lebih murah dikoreksi."
@@ -62,9 +62,9 @@
   "q": "Mengapa audit keamanan manual di akhir proyek tidak cocok untuk pipeline yang merilis puluhan perubahan per hari?",
   "opts": [
    "audit tidak dapat mengimbangi laju rilis sehingga kontrol harus otomatis di tiap tahap",
-   "karena auditor tidak boleh mengakses pipeline",
-   "karena keamanan hanya dibutuhkan pada tahap deploy",
-   "karena rilis sering tidak memiliki kode"
+   "auditor tidak diizinkan mengakses pipeline sehingga kontrol harus dilakukan manual",
+   "keamanan baru dibutuhkan pada tahap deploy akhir sehingga tahap lain bebas",
+   "rilis yang sering membuat kode tidak perlu lagi diperiksa sebelum dirilis"
   ],
   "ans": 0,
   "e": "DevSecOps membawa kontrol ke dalam lifecycle yang sama dengan delivery."
@@ -89,10 +89,10 @@
   "level": 2,
   "q": "Yang membedakan DevSecOps dari DevOps pada sisi artefak adalah ...",
   "opts": [
-   "artefak tidak lagi berupa image",
-   "artefak dibuat tanpa pipeline",
+   "artefak tidak lagi berbentuk image tetapi berkas ZIP",
+   "artefak dibuat manual tanpa melalui pipeline sama sekali",
    "artefak disertai SBOM, signature, provenance, dan hasil verifikasi",
-   "artefak hanya disimpan di laptop developer"
+   "artefak hanya disimpan di laptop milik developer"
   ],
   "ans": 2,
   "e": "Pada DevSecOps artefak membawa bukti, bukan hanya binary atau image."
@@ -103,10 +103,10 @@
   "level": 2,
   "q": "Waiver dalam konteks security gate yang sehat memiliki ciri ...",
   "opts": [
-   "permanen agar pipeline tidak terganggu",
+   "permanen agar pipeline tidak pernah terganggu lagi",
    "terdokumentasi, berbatas waktu, dan punya pemilik risiko",
-   "cukup disetujui lisan oleh developer",
-   "tidak perlu alasan tertulis"
+   "cukup disetujui lisan oleh developer yang bersangkutan",
+   "tidak memerlukan alasan tertulis atau pemilik risiko"
   ],
   "ans": 1,
   "e": "Pengecualian tanpa batas waktu dan pemilik berubah menjadi bypass."
@@ -118,9 +118,9 @@
   "q": "Tim memiliki scanner modern tetapi temuan tidak punya pemilik, pipeline sering dilewati, dan insiden tidak menghasilkan perbaikan. Kesimpulan paling tepat?",
   "opts": [
    "kematangan DevSecOps masih rendah meski alatnya lengkap",
-   "kematangan tinggi karena alatnya modern",
-   "kematangan tidak dapat dinilai",
-   "kematangan ditentukan oleh jumlah scanner"
+   "kematangan tinggi karena alat yang dipakai sudah modern",
+   "kematangan tidak dapat dinilai dari proses dan budaya",
+   "kematangan ditentukan oleh jumlah scanner yang dipasang"
   ],
   "ans": 0,
   "e": "Kematangan menilai teknologi, proses, manusia, dan budaya sekaligus."
@@ -131,10 +131,10 @@
   "level": 3,
   "q": "Klaim 'kontrol sudah berjalan' baru dapat dianggap terverifikasi bila ...",
   "opts": [
-   "kontrol tercantum di dokumen kebijakan",
+   "kontrol sudah tercantum rapi di dokumen kebijakan resmi",
    "ada evidence yang menunjukkan kontrol bekerja pada konfigurasi nyata",
-   "alatnya sudah terpasang di pipeline",
-   "tim keamanan menyatakannya secara lisan"
+   "alatnya sudah terpasang dan menyala di pipeline",
+   "tim keamanan menyatakannya secara lisan saat rapat"
   ],
   "ans": 1,
   "e": "Evidence membedakan klaim dari kontrol yang benar-benar terbukti."
@@ -145,10 +145,10 @@
   "level": 1,
   "q": "Container pada Linux pada dasarnya adalah ...",
   "opts": [
-   "mesin virtual dengan kernel sendiri",
-   "emulator hardware lengkap",
+   "mesin virtual lengkap yang membawa kernel sendiri",
+   "emulator hardware yang meniru seluruh perangkat keras",
    "proses biasa di host dengan pandangan resource yang dipisahkan",
-   "sistem operasi tamu penuh"
+   "sistem operasi tamu penuh di atas hypervisor"
   ],
   "ans": 2,
   "e": "Container berbagi kernel dengan host."
@@ -215,10 +215,10 @@
   "level": 2,
   "q": "Mengapa tag latest tidak dianjurkan untuk deployment yang harus reproducible?",
   "opts": [
-   "karena latest selalu berukuran besar",
+   "latest selalu berukuran jauh lebih besar dari tag lain",
    "isinya dapat berubah sehingga hasil deploy tidak konsisten",
-   "karena latest tidak didukung registry",
-   "karena latest tidak memiliki layer"
+   "latest tidak didukung oleh registry mana pun",
+   "latest tidak memiliki layer sehingga tidak dapat dijalankan"
   ],
   "ans": 1,
   "e": "Tag adalah penunjuk yang bisa berpindah; gunakan versi tertentu atau digest."
@@ -229,10 +229,10 @@
   "level": 2,
   "q": "Multi-stage build bermanfaat karena ...",
   "opts": [
-   "membuat build berjalan tanpa Dockerfile",
-   "menghapus kebutuhan registry",
+   "build berjalan tanpa Dockerfile sehingga tidak perlu menulis instruksi apa pun",
+   "kebutuhan registry hilang sehingga image tidak perlu disimpan di mana pun",
    "alat build dipisah dari image runtime sehingga lebih kecil dan minim attack surface",
-   "menjalankan beberapa container sekaligus"
+   "beberapa container dijalankan sekaligus dari satu perintah build tunggal"
   ],
   "ans": 2,
   "e": "Compiler dan alat build tidak ikut ke image akhir."
@@ -243,9 +243,9 @@
   "level": 2,
   "q": "Memasukkan user ke group docker secara praktik berarti ...",
   "opts": [
-   "user hanya dapat melihat log",
-   "user otomatis dibatasi cgroup",
-   "user hanya dapat menarik image",
+   "user hanya dapat melihat log container milik sendiri",
+   "user otomatis dibatasi oleh cgroup yang ketat",
+   "user hanya dapat menarik image dari registry",
    "user tersebut berpotensi setara administrator host"
   ],
   "ans": 3,
@@ -257,10 +257,10 @@
   "level": 3,
   "q": "Pernyataan yang paling tepat tentang isolasi container dibanding VM adalah ...",
   "opts": [
-   "container lebih terisolasi karena tanpa hypervisor",
+   "container lebih terisolasi karena tidak memakai hypervisor",
    "container berbagi kernel host sehingga batas isolasinya lebih tipis dari VM",
-   "container dan VM memiliki batas isolasi yang sama",
-   "container tidak memakai namespace"
+   "container dan VM memiliki kekuatan isolasi yang sama persis",
+   "container tidak memakai namespace sama sekali"
   ],
   "ans": 1,
   "e": "Karena kernel bersama, konfigurasi keamanan container tetap harus diperhatikan."
@@ -272,9 +272,9 @@
   "q": "Instruksi mana yang paling baik untuk memanfaatkan cache build pada aplikasi dengan dependensi?",
   "opts": [
    "salin manifest dependensi dan pasang dependensi dulu, baru salin source",
-   "salin seluruh source dulu, lalu pasang dependensi",
-   "pasang dependensi pada tiap instruksi RUN terpisah",
-   "pindahkan semua instruksi ke ENTRYPOINT"
+   "salin seluruh source dulu, baru pasang dependensi sesudahnya",
+   "pasang dependensi pada banyak instruksi RUN terpisah",
+   "pindahkan seluruh instruksi build ke ENTRYPOINT"
   ],
   "ans": 0,
   "e": "Layer dependensi hanya dibangun ulang bila manifest berubah."
@@ -285,10 +285,10 @@
   "level": 1,
   "q": "Keunggulan user-defined bridge dibanding default bridge adalah ...",
   "opts": [
-   "tidak memerlukan network namespace",
-   "otomatis mengenkripsi seluruh trafik",
+   "tidak memerlukan network namespace tersendiri",
+   "seluruh trafik otomatis terenkripsi tanpa konfigurasi",
    "adanya DNS otomatis berdasarkan nama container atau service",
-   "membuka semua port ke internet"
+   "semua port container otomatis terbuka ke internet"
   ],
   "ans": 2,
   "e": "Nama service lebih stabil daripada alamat IP."
@@ -341,9 +341,9 @@
   "level": 2,
   "q": "Mengapa database sebaiknya tidak ikut network frontend dan tidak mempublikasikan port?",
   "opts": [
-   "karena database tidak bisa memakai network",
-   "karena port database selalu dilarang Docker",
-   "karena frontend tidak butuh database",
+   "database tidak dapat bergabung dengan network Docker mana pun",
+   "port database selalu dilarang oleh Docker Engine",
+   "frontend tidak pernah membutuhkan data dari database",
    "untuk memperkecil jalur serangan dan memperjelas dependensi komunikasi"
   ],
   "ans": 3,
@@ -355,10 +355,10 @@
   "level": 2,
   "q": "depends_on tanpa healthcheck hanya menjamin ...",
   "opts": [
-   "database sudah menerima koneksi",
+   "database sudah menerima koneksi dan siap dipakai",
    "urutan pembuatan service, bukan kesiapannya",
-   "migrasi sudah selesai",
-   "service sudah sehat"
+   "migrasi skema sudah selesai dijalankan seluruhnya",
+   "service dependency sudah dinyatakan sehat"
   ],
   "ans": 1,
   "e": "Gunakan condition service_healthy agar menunggu kesiapan."
@@ -383,10 +383,10 @@
   "level": 2,
   "q": "Tempat yang tepat untuk menyimpan password database pada Compose adalah ...",
   "opts": [
-   "Dockerfile",
-   "berkas README",
+   "Dockerfile yang disalin ke dalam image akhir",
+   "berkas README yang ada di akar repository",
    "secrets yang dipasang sebagai berkas di /run/secrets",
-   "label container"
+   "label container yang terlihat lewat docker inspect"
   ],
   "ans": 2,
   "e": "Secrets hanya diberikan pada service yang membutuhkan."
@@ -398,9 +398,9 @@
   "q": "Perbedaan liveness dan readiness yang benar adalah ...",
   "opts": [
    "liveness menanyakan perlu restart atau tidak, readiness menanyakan siap menerima trafik atau tidak",
-   "liveness untuk database, readiness untuk web",
-   "keduanya identik",
-   "readiness dicek hanya sekali saat build"
+   "liveness khusus dipakai untuk database sedangkan readiness khusus dipakai untuk web",
+   "keduanya identik sehingga salah satunya dapat dipakai menggantikan yang lain",
+   "readiness hanya dicek satu kali saat build dan tidak diperiksa lagi sesudahnya"
   ],
   "ans": 0,
   "e": "Proses hidup belum tentu siap melayani request."
@@ -411,9 +411,9 @@
   "level": 3,
   "q": "Cara paling tepat menguji kontrol keamanan pada stack Compose adalah ...",
   "opts": [
-   "membaca potongan YAML saja",
-   "melihat nama berkas",
-   "memeriksa ukuran image",
+   "membaca potongan YAML mentah satu per satu",
+   "melihat nama berkas Compose dan ukurannya",
+   "memeriksa ukuran image hasil build saja",
    "memeriksa konfigurasi yang sudah di-resolve (docker compose config)"
   ],
   "ans": 3,
@@ -425,10 +425,10 @@
   "level": 1,
   "q": "Fungsi utama reverse proxy adalah ...",
   "opts": [
-   "menyimpan database aplikasi",
+   "menyimpan database aplikasi pada disk yang sama",
    "menerima request client lalu meneruskannya ke service internal",
-   "membangun image Docker",
-   "menggantikan autentikasi aplikasi"
+   "membangun image Docker dari source aplikasi",
+   "menggantikan autentikasi yang ada di aplikasi"
   ],
   "ans": 1,
   "e": "Proxy memusatkan kebijakan di pintu depan."
@@ -468,9 +468,9 @@
   "q": "Header X-Forwarded-For hanya dapat dipercaya bila ...",
   "opts": [
    "backend memastikan request berasal dari proxy yang sah",
-   "header selalu dikirim browser",
-   "backend dapat diakses langsung dari luar",
-   "header ditulis huruf kapital"
+   "header tersebut selalu dikirim langsung oleh browser",
+   "backend dapat diakses langsung dari internet luar",
+   "nama header ditulis dengan huruf kapital semua"
   ],
   "ans": 0,
   "e": "Penyerang bisa memalsukan header bila backend terbuka."
@@ -481,10 +481,10 @@
   "level": 2,
   "q": "Perbedaan TLS termination dan end-to-end TLS adalah ...",
   "opts": [
-   "end-to-end TLS tidak memakai sertifikat",
-   "termination hanya dipakai di Apache",
+   "end-to-end TLS tidak memakai sertifikat sama sekali",
+   "termination hanya dapat dipakai pada Apache",
    "pada termination, koneksi proxy ke backend tidak terenkripsi",
-   "keduanya mengenkripsi disk"
+   "keduanya sama-sama mengenkripsi data di disk"
   ],
   "ans": 2,
   "e": "End-to-end TLS menjaga enkripsi sampai backend."
@@ -495,9 +495,9 @@
   "level": 2,
   "q": "Timeout proxy yang terlalu panjang berisiko ...",
   "opts": [
-   "menolak semua request valid",
-   "mematikan TLS",
-   "menghapus access log",
+   "menolak semua request yang sebenarnya valid",
+   "mematikan TLS pada koneksi aktif",
+   "menghapus access log yang sudah tersimpan",
    "menahan worker dan memperbesar kemungkinan kehabisan resource"
   ],
   "ans": 3,
@@ -509,9 +509,9 @@
   "level": 2,
   "q": "Cara terbaik mengisolasi backend agar tidak diakses langsung dari host adalah ...",
   "opts": [
-   "menyembunyikan nama container",
-   "mengganti nama service",
-   "menutup port 22",
+   "menyembunyikan nama container dari daftar proses",
+   "mengganti nama service pada berkas Compose",
+   "menutup port 22 pada firewall host",
    "tidak mempublikasikan portnya dan menempatkannya di network internal"
   ],
   "ans": 3,
@@ -523,10 +523,10 @@
   "level": 3,
   "q": "Konsekuensi menyimpan private key TLS pada bind mount adalah ...",
   "opts": [
-   "kunci otomatis terenkripsi",
+   "kunci otomatis terenkripsi oleh Docker Engine sehingga izin berkas tidak penting",
    "izin berkas host menentukan siapa yang dapat membacanya, sehingga permukaan risiko membesar",
-   "kunci hanya terbaca oleh container",
-   "kunci tidak perlu dirotasi"
+   "kunci hanya dapat dibaca oleh container itu sendiri sehingga tidak berisiko",
+   "kunci tidak pernah perlu dirotasi setelah dipasang karena sudah di dalam container"
   ],
   "ans": 1,
   "e": "Kontrol izin dan lokasi penyimpanan harus ditetapkan."
@@ -538,9 +538,9 @@
   "q": "Status container running belum membuktikan ...",
   "opts": [
    "aplikasi di dalamnya siap menerima trafik",
-   "container memiliki proses",
-   "image berhasil di-pull",
-   "network dibuat"
+   "container sudah memiliki proses yang berjalan",
+   "image sudah berhasil ditarik dari registry",
+   "network container sudah berhasil dibuat"
   ],
   "ans": 0,
   "e": "Gunakan healthcheck untuk readiness."
@@ -551,10 +551,10 @@
   "level": 3,
   "q": "Mengapa konfigurasi reverse proxy diperlakukan sebagai kode?",
   "opts": [
-   "agar tidak perlu diuji",
-   "agar tidak memakai Git",
+   "agar konfigurasi tidak perlu diuji dan dapat langsung dipakai di produksi",
+   "agar konfigurasi tidak perlu disimpan di Git dan cukup berada di server",
    "agar perubahan route, header, dan sertifikat dapat direview, diuji, dan di-rollback",
-   "agar hanya satu orang yang tahu"
+   "agar hanya satu orang yang memahami konfigurasi dan perubahan lebih cepat"
   ],
   "ans": 2,
   "e": "Perubahan web layer memengaruhi banyak tim."
@@ -565,9 +565,9 @@
   "level": 1,
   "q": "Mengapa data database di container perlu volume?",
   "opts": [
-   "agar container berjalan lebih cepat",
-   "agar tidak perlu memakai SQL",
-   "agar image lebih kecil",
+   "agar container berjalan jauh lebih cepat",
+   "agar aplikasi tidak perlu memakai bahasa SQL",
+   "agar ukuran image menjadi lebih kecil",
    "agar data tidak hilang ketika container diganti"
   ],
   "ans": 3,
@@ -593,10 +593,10 @@
   "level": 1,
   "q": "Huruf A pada ACID berarti ...",
   "opts": [
-   "availability",
+   "availability: layanan selalu tersedia tanpa henti",
    "atomicity: perubahan berhasil seluruhnya atau dibatalkan seluruhnya",
-   "authentication",
-   "authorization"
+   "authentication: identitas pengguna selalu terverifikasi",
+   "authorization: hak akses selalu diperiksa ulang"
   ],
   "ans": 1,
   "e": "Atomicity menjaga transaksi sebagai satu unit."
@@ -607,10 +607,10 @@
   "level": 1,
   "q": "Berkas SQL di docker-entrypoint-initdb.d dijalankan ...",
   "opts": [
-   "setiap container restart",
-   "setiap query masuk",
+   "setiap kali container dimulai ulang",
+   "setiap kali ada query masuk ke database",
    "hanya saat direktori data masih kosong",
-   "setiap hari pukul nol"
+   "setiap hari pada pukul nol malam"
   ],
   "ans": 2,
   "e": "Mengubah skrip tidak berpengaruh bila volume lama dipakai."
@@ -621,9 +621,9 @@
   "level": 2,
   "q": "Apa dampak docker compose down -v pada database di volume?",
   "opts": [
-   "data otomatis dibackup",
-   "hanya log yang terhapus",
-   "tidak ada dampak",
+   "data otomatis dibackup ke registry sebelum dihapus",
+   "hanya log yang terhapus sedangkan data tetap utuh",
+   "tidak ada dampak karena data berada di image",
    "volume ikut terhapus sehingga data hilang"
   ],
   "ans": 3,
@@ -635,10 +635,10 @@
   "level": 2,
   "q": "Prinsip least privilege pada database berarti ...",
   "opts": [
-   "semua aplikasi memakai superuser",
+   "semua aplikasi memakai akun superuser yang sama",
    "akun aplikasi hanya diberi hak yang diperlukan, bukan akun administrasi",
    "password dibuat sama di semua environment",
-   "hak diberikan lalu tidak pernah ditinjau"
+   "hak diberikan lalu tidak pernah ditinjau lagi"
   ],
   "ans": 1,
   "e": "Pisahkan role migrasi, runtime, backup, dan observability."
@@ -650,9 +650,9 @@
   "q": "RPO adalah ...",
   "opts": [
    "kehilangan data maksimum yang dapat diterima",
-   "waktu pemulihan maksimum",
-   "jumlah koneksi maksimum",
-   "ukuran backup maksimum"
+   "waktu pemulihan maksimum yang dapat diterima",
+   "jumlah koneksi maksimum yang dapat dilayani",
+   "ukuran backup maksimum yang dapat disimpan"
   ],
   "ans": 0,
   "e": "RTO adalah waktu pemulihan maksimum."
@@ -663,10 +663,10 @@
   "level": 2,
   "q": "Mengapa constraint database bukan sekadar dokumentasi?",
   "opts": [
-   "ia mempercepat semua query",
-   "ia mengenkripsi data",
+   "ia mempercepat semua query yang dijalankan",
+   "ia mengenkripsi seluruh data pada disk",
    "ia menolak state tidak valid walau aplikasi memiliki bug",
-   "ia menggantikan backup"
+   "ia menggantikan kebutuhan akan backup berkala"
   ],
   "ans": 2,
   "e": "Constraint adalah kontrol yang berlaku untuk semua jalur tulis."
@@ -691,9 +691,9 @@
   "level": 3,
   "q": "Mengganti tag image PostgreSQL begitu saja berisiko karena ...",
   "opts": [
-   "image PostgreSQL tidak memiliki tag",
-   "semua versi memakai password berbeda",
-   "volume selalu terhapus",
+   "image PostgreSQL tidak memiliki tag versi sama sekali",
+   "setiap versi memakai kata sandi bawaan yang berbeda",
+   "volume otomatis terhapus saat tag diganti",
    "perbedaan major version dapat mengubah format data"
   ],
   "ans": 3,
@@ -705,10 +705,10 @@
   "level": 1,
   "q": "Mengapa log container perlu dipusatkan?",
   "opts": [
-   "karena container tidak menghasilkan log",
+   "container tidak menghasilkan log sama sekali",
    "karena container ephemeral sehingga log lokal ikut hilang",
-   "karena log tidak dapat dibaca manusia",
-   "karena log selalu bersifat rahasia"
+   "log tidak dapat dibaca oleh manusia",
+   "log selalu bersifat rahasia sehingga tidak boleh dibaca"
   ],
   "ans": 1,
   "e": "Centralized logging memudahkan pencarian dan audit."
@@ -733,9 +733,9 @@
   "level": 1,
   "q": "Urutan pipeline Fluent Bit yang benar adalah ...",
   "opts": [
-   "output, filter, parser, input",
-   "buffer, input, output, parser",
-   "parser, output, input, filter",
+   "output, filter, parser, input, buffer",
+   "buffer, input, output, parser, filter",
+   "parser, output, input, filter, buffer",
    "input, parser, filter, buffer, output"
   ],
   "ans": 3,
@@ -761,10 +761,10 @@
   "level": 2,
   "q": "Correlation ID berguna untuk ...",
   "opts": [
-   "mengenkripsi log",
+   "mengenkripsi seluruh isi log sebelum disimpan",
    "menelusuri satu transaksi melalui proxy, API, dan database",
-   "mengurangi ukuran log",
-   "menghapus log lama"
+   "mengurangi ukuran log sebelum dikirim",
+   "menghapus log lama secara otomatis tiap malam"
   ],
   "ans": 1,
   "e": "ID harus dibawa di setiap komponen yang dilalui request."
@@ -803,10 +803,10 @@
   "level": 2,
   "q": "Mengapa kegagalan parsing tidak boleh diam-diam menghasilkan data tanpa struktur?",
   "opts": [
-   "parsing selalu menaikkan biaya",
-   "JSON tidak boleh gagal",
+   "parsing selalu menaikkan biaya penyimpanan log",
+   "JSON tidak pernah boleh gagal diparse",
    "penurunan kualitas data tidak akan terdeteksi",
-   "parser hanya untuk debugging"
+   "parser hanya dipakai pada saat debugging"
   ],
   "ans": 2,
   "e": "Record gagal perlu diberi tag, dikirim ke dead-letter, atau dihitung."
@@ -817,10 +817,10 @@
   "level": 3,
   "q": "PostgreSQL kurang cocok sebagai backend utama log ketika ...",
   "opts": [
-   "log hanya sedikit",
+   "log hanya sedikit dan jarang dibaca",
    "volume ingest tinggi, retensi panjang, dan pencarian teks berat",
-   "tabel diberi indeks waktu",
-   "kolom bertipe JSONB"
+   "tabel sudah diberi indeks pada kolom waktu",
+   "kolom log disimpan dengan tipe JSONB"
   ],
   "ans": 1,
   "e": "Sistem khusus log lebih efisien untuk skala besar."
@@ -832,9 +832,9 @@
   "q": "Perbedaan log untuk observability dan log untuk forensik adalah ...",
   "opts": [
    "forensik menuntut keutuhan, urutan waktu, dan bukti tak berubah",
-   "forensik tidak memakai timestamp",
-   "observability tidak pernah memakai log",
-   "keduanya identik"
+   "forensik tidak memerlukan timestamp sama sekali karena hanya membaca isi pesan",
+   "observability tidak pernah memakai log karena hanya memakai metrik",
+   "keduanya identik sehingga kebutuhan integritas dan retensinya tidak berbeda"
   ],
   "ans": 0,
   "e": "Tujuan menentukan kebutuhan integritas dan retensi."
@@ -846,9 +846,9 @@
   "q": "Monitoring metrik menjawab pertanyaan ...",
   "opts": [
    "apa yang sedang terjadi lewat angka time-series",
-   "mengapa terjadi lewat pesan detail",
-   "siapa pembuat kode",
-   "di mana kode disimpan"
+   "mengapa itu terjadi lewat pesan detail per event",
+   "siapa yang menulis kode aplikasi tersebut",
+   "di mana kode aplikasi tersimpan di repository"
   ],
   "ans": 0,
   "e": "Log menjelaskan mengapa; metrik menunjukkan apa dan seberapa."
@@ -859,10 +859,10 @@
   "level": 1,
   "q": "Prometheus mengumpulkan metrik dengan cara ...",
   "opts": [
-   "menerima email dari aplikasi",
+   "menerima email notifikasi dari aplikasi",
    "men-scrape endpoint /metrics secara berkala (pull)",
-   "membaca source code",
-   "menunggu push dari user"
+   "membaca source code aplikasi secara langsung",
+   "menunggu pengguna mengirim data secara manual"
   ],
   "ans": 1,
   "e": "Target tidak perlu mengirim sendiri."
@@ -915,10 +915,10 @@
   "level": 2,
   "q": "Empat golden signals adalah ...",
   "opts": [
-   "CPU, RAM, disk, network",
+   "CPU, RAM, disk, dan network dari tiap host",
    "latency, traffic, errors, saturation",
-   "build, test, release, deploy",
-   "plan, code, build, run"
+   "build, test, release, dan deploy dari pipeline",
+   "plan, code, build, dan run dari siklus DevOps"
   ],
   "ans": 1,
   "e": "Sinyal berorientasi layanan, bukan hanya resource."
@@ -929,10 +929,10 @@
   "level": 2,
   "q": "SLO adalah ...",
   "opts": [
-   "alat untuk scrape",
-   "jenis metrik histogram",
+   "alat khusus untuk men-scrape endpoint metrik",
+   "jenis metrik histogram dengan bucket tertentu",
    "target pada SLI untuk periode tertentu",
-   "nama dashboard"
+   "nama dashboard utama pada Grafana"
   ],
   "ans": 2,
   "e": "SLI adalah ukurannya."
@@ -957,10 +957,10 @@
   "level": 3,
   "q": "Alert yang baik harus ...",
   "opts": [
-   "selalu berbunyi tiap menit",
+   "selalu berbunyi tiap menit agar tidak terlewat",
    "actionable: ada dampak, konteks, owner, dan langkah awal",
-   "memakai ambang sembarang",
-   "tidak punya runbook"
+   "memakai ambang yang ditetapkan secara sembarang",
+   "tidak memiliki runbook agar fleksibel"
   ],
   "ans": 1,
   "e": "Alert fatigue membuat sinyal penting terabaikan."
@@ -971,9 +971,9 @@
   "level": 3,
   "q": "Fungsi klausa for pada alert rule adalah ...",
   "opts": [
-   "mengganti query",
-   "mengenkripsi notifikasi",
-   "menghapus data lama",
+   "mengganti query yang dievaluasi oleh rule",
+   "mengenkripsi pesan notifikasi yang dikirim",
+   "menghapus data lama dari time-series",
    "menahan lonjakan singkat agar tidak langsung memicu alert"
   ],
   "ans": 3,
@@ -985,10 +985,10 @@
   "level": 1,
   "q": "Menjalankan proses container sebagai non-root bertujuan ...",
   "opts": [
-   "mempercepat build",
-   "mengecilkan image",
+   "mempercepat proses build image",
+   "mengecilkan ukuran image yang dihasilkan",
    "mengurangi dampak bila aplikasi dieksploitasi",
-   "menghapus kebutuhan firewall"
+   "menghapus kebutuhan akan firewall host"
   ],
   "ans": 2,
   "e": "Non-root bukan pengganti kontrol lain."
@@ -1013,9 +1013,9 @@
   "level": 1,
   "q": "Secret tidak boleh disimpan di ...",
   "opts": [
-   "secret manager",
-   "berkas di /run/secrets",
-   "variabel runtime sementara",
+   "secret manager dengan kontrol akses dan audit",
+   "berkas di /run/secrets yang dipasang saat runtime",
+   "variabel yang diberikan sementara saat runtime",
    "Dockerfile, layer image, repository, atau log"
   ],
   "ans": 3,
@@ -1042,9 +1042,9 @@
   "q": "Mengapa Docker socket yang di-mount ke container berbahaya?",
   "opts": [
    "akses socket setara akses administratif ke host Docker",
-   "ia memperbesar image",
-   "ia menonaktifkan DNS",
-   "ia hanya membaca log"
+   "ia memperbesar ukuran image secara signifikan",
+   "ia menonaktifkan DNS internal Docker",
+   "ia hanya memberi akses baca pada log"
   ],
   "ans": 0,
   "e": "Pemegang socket bisa membuat container privileged."
@@ -1055,10 +1055,10 @@
   "level": 2,
   "q": "Mengapa digest lebih kuat daripada tag untuk mengidentifikasi image?",
   "opts": [
-   "digest lebih mudah diketik",
+   "digest lebih mudah diketik daripada nama tag",
    "digest mengidentifikasi isi persis dan tidak dapat berpindah",
-   "digest selalu bernama latest",
-   "digest hanya ada di registry publik"
+   "digest selalu bernama latest di semua registry",
+   "digest hanya tersedia pada registry publik"
   ],
   "ans": 1,
   "e": "Tag adalah penunjuk yang dapat diubah."
@@ -1069,10 +1069,10 @@
   "level": 2,
   "q": "Pada defense in depth, image yang bersih CVE ...",
   "opts": [
-   "otomatis aman sepenuhnya",
-   "tidak perlu hardening runtime",
+   "otomatis aman sepenuhnya dari semua jenis serangan yang ada",
+   "tidak memerlukan hardening runtime tambahan pada saat dijalankan",
    "tetap dapat memiliki autentikasi lemah sehingga masih perlu kontrol lain",
-   "tidak perlu monitoring"
+   "tidak memerlukan monitoring atau deteksi setelah dirilis ke produksi"
   ],
   "ans": 2,
   "e": "Kontrol berlapis saling menutup celah."
@@ -1097,10 +1097,10 @@
   "level": 3,
   "q": "Exception kerentanan yang sehat harus memiliki ...",
   "opts": [
-   "hanya persetujuan lisan",
+   "hanya persetujuan lisan dari atasan",
    "owner, alasan, scope, dan tanggal kedaluwarsa",
-   "masa berlaku selamanya",
-   "tidak perlu dicatat"
+   "masa berlaku selamanya agar tidak perlu ditinjau",
+   "tidak perlu dicatat di mana pun"
   ],
   "ans": 1,
   "e": "Tanpa itu, exception berubah menjadi bypass permanen."
@@ -1111,9 +1111,9 @@
   "level": 3,
   "q": "Drift konfigurasi dideteksi dengan ...",
   "opts": [
-   "menunggu pengguna melapor",
-   "membaca README",
-   "menghitung jumlah container",
+   "menunggu pengguna melaporkan adanya perubahan",
+   "membaca berkas README milik proyek",
+   "menghitung jumlah container yang sedang berjalan",
    "membandingkan konfigurasi runtime dengan baseline deklaratif"
   ],
   "ans": 3,
@@ -1167,9 +1167,9 @@
   "level": 2,
   "q": "Pada Authorization Code Flow, aplikasi ...",
   "opts": [
-   "menerima password pengguna langsung",
-   "menyimpan password di cookie",
-   "tidak menggunakan identity provider",
+   "menerima password pengguna langsung lalu memverifikasinya sendiri",
+   "menyimpan password pengguna di cookie browser",
+   "tidak menggunakan identity provider sama sekali",
    "menerima code lalu menukarnya dengan token, tanpa melihat password"
   ],
   "ans": 3,
@@ -1182,9 +1182,9 @@
   "q": "Hal yang wajib diperiksa saat memvalidasi JWT adalah ...",
   "opts": [
    "signature, issuer, audience, dan masa berlaku",
-   "warna token",
-   "panjang string saja",
-   "nama klien"
+   "warna token, ukuran font, dan tampilan halaman login",
+   "panjang string token dan jumlah titik pemisahnya saja",
+   "nama client yang meminta token dan tanggal pembuatannya"
   ],
   "ans": 0,
   "e": "Hanya mendekode payload tanpa verifikasi adalah kesalahan kritis."
@@ -1209,10 +1209,10 @@
   "level": 2,
   "q": "Mengapa pemeriksaan role hanya di antarmuka tidak cukup?",
   "opts": [
-   "UI tidak boleh menampilkan role",
-   "server tidak boleh membaca role",
+   "UI tidak boleh menampilkan informasi role sama sekali",
+   "server tidak diperbolehkan membaca role dari token",
    "client dapat dimodifikasi, sehingga otorisasi harus di server",
-   "role tidak pernah berubah"
+   "role pengguna tidak pernah berubah selama sesi"
   ],
   "ans": 2,
   "e": "Resource server harus menegakkan otorisasi pada setiap request."
@@ -1223,9 +1223,9 @@
   "level": 3,
   "q": "Privilege creep terjadi ketika ...",
   "opts": [
-   "password terlalu panjang",
-   "token kedaluwarsa terlalu cepat",
-   "semua akun dinonaktifkan",
+   "password pengguna menjadi terlalu panjang",
+   "token kedaluwarsa terlalu cepat sehingga sering login",
+   "semua akun dinonaktifkan secara berkala",
    "hak terus bertambah tanpa dicabut saat tanggung jawab berubah"
   ],
   "ans": 3,
@@ -1238,9 +1238,9 @@
   "q": "Risiko SSO yang perlu diantisipasi adalah ...",
   "opts": [
    "konsentrasi risiko identitas pada satu penyedia",
-   "pengguna harus login berkali-kali",
-   "tidak ada cara mencatat login",
-   "token tidak dapat diterbitkan"
+   "pengguna harus login berkali-kali tiap aplikasi",
+   "tidak ada cara mencatat aktivitas login",
+   "token tidak dapat diterbitkan oleh provider"
   ],
   "ans": 0,
   "e": "Gagal tertutup dan MFA untuk admin membantu."
@@ -1251,10 +1251,10 @@
   "level": 3,
   "q": "Access token berbeda dari ID token karena ...",
   "opts": [
-   "keduanya selalu identik",
+   "keduanya selalu identik sehingga dapat saling menggantikan pada API",
    "access token untuk mengakses resource server, ID token untuk client mengetahui hasil autentikasi",
-   "ID token untuk API",
-   "access token hanya untuk browser"
+   "ID token dipakai untuk mengakses API, access token hanya untuk browser",
+   "access token hanya dipakai oleh browser, sedangkan API memakai ID token"
   ],
   "ans": 1,
   "e": "ID token tidak dipakai sebagai pengganti access token pada API."
@@ -1265,9 +1265,9 @@
   "level": 1,
   "q": "Continuous Integration berfokus pada ...",
   "opts": [
-   "memindahkan database ke cloud",
-   "menghapus tahap pengujian",
-   "menyetujui rilis secara lisan",
+   "memindahkan database aplikasi ke layanan cloud",
+   "menghapus seluruh tahap pengujian dari alur kerja",
+   "menyetujui rilis secara lisan oleh manajer",
    "menggabungkan perubahan sering dan memverifikasinya otomatis"
   ],
   "ans": 3,
@@ -1279,10 +1279,10 @@
   "level": 1,
   "q": "Pada continuous delivery, keputusan rilis ke produksi ...",
   "opts": [
-   "selalu otomatis tanpa gate",
-   "dilakukan sebelum build",
+   "selalu otomatis tanpa gate dan tanpa persetujuan",
+   "dilakukan sebelum tahap build dimulai",
    "masih dapat memerlukan persetujuan manual",
-   "tidak pernah ada"
+   "tidak pernah ada karena semuanya otomatis"
   ],
   "ans": 2,
   "e": "Continuous deployment yang otomatis sampai produksi."
@@ -1307,10 +1307,10 @@
   "level": 1,
   "q": "Tag latest berbahaya untuk rilis karena ...",
   "opts": [
-   "selalu berukuran besar",
+   "selalu berukuran besar sehingga lambat ditarik",
    "merupakan penunjuk yang dapat berubah isinya",
-   "tidak dapat di-push",
-   "hanya dikenali Docker lama"
+   "tidak dapat di-push ke registry",
+   "hanya dikenali oleh versi Docker lama"
   ],
   "ans": 1,
   "e": "Gunakan digest untuk identitas kuat."
@@ -1321,9 +1321,9 @@
   "level": 2,
   "q": "Alur promosi yang benar adalah ...",
   "opts": [
-   "rebuild di setiap environment",
-   "push langsung ke namespace rilis",
-   "pindai hanya setelah produksi",
+   "rebuild image di setiap environment secara terpisah agar terjamin segar",
+   "push langsung ke namespace rilis tanpa melewati pemindaian apa pun",
+   "pindai image hanya setelah image berjalan di produksi dan ada keluhan",
    "bangun satu kandidat, pindai, lalu promosikan digest yang sama tanpa rebuild"
   ],
   "ans": 3,
@@ -1335,10 +1335,10 @@
   "level": 2,
   "q": "Mengapa file pipeline harus dianggap kode kritis?",
   "opts": [
-   "file pipeline tidak dapat dibaca manusia",
-   "file pipeline tidak memakai Git",
+   "file pipeline tidak dapat dibaca manusia sehingga tak perlu dilindungi",
+   "file pipeline tidak disimpan di Git sehingga tidak memerlukan review",
    "yang dapat mengubahnya bisa mencoba mengambil secret atau mengganti tujuan deploy",
-   "file pipeline hanya berisi komentar"
+   "file pipeline hanya berisi komentar dokumentasi sehingga tidak berdampak"
   ],
   "ans": 2,
   "e": "Karena itu perlu protected branch dan review."
@@ -1349,10 +1349,10 @@
   "level": 2,
   "q": "Memberi runner akses Docker socket meningkatkan risiko karena ...",
   "opts": [
-   "runner menjadi lambat",
-   "socket menghapus cache",
+   "runner menjadi lambat saat membangun image",
+   "socket otomatis menghapus cache build",
    "kompromi runner berarti kompromi host",
-   "image menjadi lebih besar"
+   "image hasil build menjadi lebih besar"
   ],
   "ans": 2,
   "e": "Blast radius membesar."
@@ -1364,9 +1364,9 @@
   "q": "Kredensial registry untuk pipeline kandidat sebaiknya ...",
   "opts": [
    "hanya dapat menulis namespace kandidat",
-   "dapat menulis semua namespace",
-   "hanya membaca",
-   "dibagikan ke semua developer"
+   "dapat menulis ke semua namespace termasuk rilis",
+   "hanya dapat membaca tanpa hak menulis",
+   "dibagikan ke semua developer di organisasi"
   ],
   "ans": 0,
   "e": "Identitas promosi punya hak terpisah untuk namespace rilis."
@@ -1377,10 +1377,10 @@
   "level": 3,
   "q": "Gate 'tidak boleh ada kerentanan sama sekali' sering tidak operasional karena ...",
   "opts": [
-   "scanner tidak pernah menemukan apa pun",
+   "scanner tidak pernah menemukan apa pun sehingga gate selalu lulus",
    "basis data kerentanan berubah dan tidak semua temuan punya perbaikan",
-   "image tidak punya paket",
-   "registry menolak scan"
+   "image tidak memiliki paket apa pun yang perlu dipindai sama sekali",
+   "registry menolak semua permintaan scan sehingga gate tidak dapat berjalan"
   ],
   "ans": 1,
   "e": "Gate berbasis risiko dengan exception lebih realistis."
@@ -1405,9 +1405,9 @@
   "level": 1,
   "q": "Threat modeling adalah ...",
   "opts": [
-   "ramalan yang menjamin semua serangan ditemukan",
-   "pemindaian port otomatis",
-   "penghapusan log lama",
+   "ramalan yang menjamin bahwa semua serangan pasti akan ditemukan",
+   "pemindaian port otomatis pada seluruh host di jaringan lab",
+   "penghapusan log lama yang bertujuan menghemat ruang penyimpanan",
    "proses terstruktur memahami sistem dan membayangkan ancaman sebelum insiden"
   ],
   "ans": 3,
@@ -1433,10 +1433,10 @@
   "level": 1,
   "q": "Elemen dasar data-flow diagram adalah ...",
   "opts": [
-   "kelas, objek, method, dan atribut",
+   "kelas, objek, method, dan atribut pada kode",
    "entitas eksternal, proses, data store, dan data flow",
-   "branch, merge, commit, dan tag",
-   "image, layer, volume, dan network"
+   "branch, merge, commit, dan tag pada Git",
+   "image, layer, volume, dan network pada Docker"
   ],
   "ans": 1,
   "e": "Trust boundary digambar di atasnya."
@@ -1447,10 +1447,10 @@
   "level": 2,
   "q": "Trust boundary adalah ...",
   "opts": [
-   "jenis firewall",
-   "nama container",
+   "jenis firewall yang dipasang pada host",
+   "nama container yang dipakai pada Compose",
    "garis tempat tingkat kepercayaan berubah",
-   "alamat IP pribadi"
+   "alamat IP pribadi yang dipakai di jaringan lokal"
   ],
   "ans": 2,
   "e": "Tidak selalu sama dengan batas jaringan."
@@ -1475,10 +1475,10 @@
   "level": 2,
   "q": "Requirement yang dapat diuji harus ...",
   "opts": [
-   "menyatakan 'sistem harus aman'",
+   "menyatakan secara umum bahwa sistem harus aman",
    "memiliki subjek, kondisi, perilaku, dan bukti",
-   "hanya berisi tujuan umum",
-   "tidak memuat angka atau status"
+   "hanya berisi tujuan umum tanpa kondisi",
+   "tidak memuat angka, status, atau bukti apa pun"
   ],
   "ans": 1,
   "e": "Contoh: tolak token tanpa role dosen dengan HTTP 403 dan catat ke log."
@@ -1504,9 +1504,9 @@
   "q": "HTTP 403 saja belum membuktikan perubahan nilai ditolak dengan benar karena ...",
   "opts": [
    "efek samping seperti perubahan data juga harus diperiksa",
-   "403 selalu berarti sukses",
-   "403 tidak dikenal API",
-   "403 hanya untuk halaman statis"
+   "403 selalu berarti operasi berhasil dijalankan",
+   "403 tidak dikenal oleh API modern",
+   "403 hanya dipakai untuk halaman statis"
   ],
   "ans": 0,
   "e": "Penolakan harus tanpa perubahan state."
@@ -1532,9 +1532,9 @@
   "q": "Perubahan yang harus memicu pembaruan threat model antara lain ...",
   "opts": [
    "penambahan endpoint publik atau perubahan trust boundary",
-   "perubahan komentar kode",
-   "perubahan nama variabel lokal",
-   "perubahan format tanggal di README"
+   "perubahan komentar pada kode sumber",
+   "perubahan nama variabel lokal pada fungsi",
+   "perubahan format tanggal pada README"
   ],
   "ans": 0,
   "e": "Threat model yang hidup diperbarui bersama sistem."
@@ -1545,10 +1545,10 @@
   "level": 1,
   "q": "CWE adalah ...",
   "opts": [
-   "daftar kerentanan produk tertentu",
+   "daftar kerentanan pada produk tertentu beserta versinya",
    "daftar standar klasifikasi kelemahan perangkat lunak",
-   "alat pemindai container",
-   "protokol enkripsi"
+   "alat pemindai container yang dijalankan di pipeline",
+   "protokol enkripsi untuk komunikasi antar-server"
   ],
   "ans": 1,
   "e": "Contoh CWE-89 SQL injection, CWE-79 XSS."
@@ -1559,9 +1559,9 @@
   "level": 1,
   "q": "SAST menganalisis ...",
   "opts": [
-   "aplikasi yang sedang berjalan",
-   "trafik jaringan produksi",
-   "log server",
+   "aplikasi yang sedang berjalan di lingkungan staging",
+   "trafik jaringan produksi yang sedang berlangsung",
+   "log server yang dikumpulkan dari aplikasi",
    "source code tanpa menjalankan aplikasi"
   ],
   "ans": 3,
@@ -1587,10 +1587,10 @@
   "level": 2,
   "q": "Finding berbeda dari vulnerability karena finding ...",
   "opts": [
-   "selalu terbukti dieksploitasi",
+   "selalu terbukti dapat dieksploitasi oleh penyerang",
    "masih harus diverifikasi dan bisa false positive",
-   "tidak punya lokasi",
-   "hanya dari penguji manusia"
+   "tidak memiliki lokasi pada kode sumber",
+   "hanya dihasilkan oleh penguji manusia"
   ],
   "ans": 1,
   "e": "Triage mengubah finding menjadi keputusan."
@@ -1630,9 +1630,9 @@
   "q": "Mengapa validasi input bukan pengganti output encoding?",
   "opts": [
    "data yang sah tetap dapat berbahaya pada konteks tujuan seperti HTML",
-   "encoding tidak pernah diperlukan",
-   "validasi selalu mengenkripsi",
-   "HTML tidak butuh pengamanan"
+   "encoding tidak pernah diperlukan bila input sudah valid",
+   "validasi selalu mengenkripsi data masukan",
+   "HTML tidak memerlukan pengamanan khusus"
   ],
   "ans": 0,
   "e": "Encode sesuai konteks tujuan."
@@ -1657,10 +1657,10 @@
   "level": 3,
   "q": "Rule Semgrep yang baik memiliki contoh ...",
   "opts": [
-   "hanya komentar",
-   "hanya satu kasus positif",
+   "hanya komentar yang menjelaskan tujuan rule",
+   "hanya satu kasus positif tanpa pembanding",
    "ruleid yang harus terdeteksi dan ok yang tidak boleh terdeteksi",
-   "tanpa fixture uji"
+   "tanpa fixture uji agar rule tetap ringkas"
   ],
   "ans": 2,
   "e": "Contoh positif dan negatif menjaga kualitas rule."
@@ -1685,10 +1685,10 @@
   "level": 1,
   "q": "Perbedaan SCA dan SBOM adalah ...",
   "opts": [
-   "SCA adalah format, SBOM adalah alat",
+   "SCA adalah format berkas, SBOM adalah alat pemindai",
    "SCA adalah aktivitas analisis, SBOM adalah artefak daftar komponen",
-   "keduanya sama persis",
-   "SBOM hanya untuk lisensi"
+   "keduanya sama persis dan dapat dipertukarkan",
+   "SBOM hanya digunakan untuk memeriksa lisensi"
   ],
   "ans": 1,
   "e": "SBOM bukan scanner."
@@ -1700,9 +1700,9 @@
   "q": "Dependensi transitif adalah ...",
   "opts": [
    "dependensi yang ditarik oleh dependensi lain",
-   "dependensi yang dihapus",
-   "dependensi hanya untuk dokumentasi",
-   "dependensi yang ditulis sendiri"
+   "dependensi yang dihapus saat build selesai",
+   "dependensi yang hanya dipakai untuk dokumentasi",
+   "dependensi yang ditulis sendiri oleh tim"
   ],
   "ans": 0,
   "e": "Dependensi direct dinyatakan langsung oleh proyek."
@@ -1727,9 +1727,9 @@
   "level": 2,
   "q": "Package URL (purl) berguna untuk ...",
   "opts": [
-   "mengenkripsi paket",
-   "mengunduh image",
-   "mengganti lisensi",
+   "mengenkripsi paket sebelum didistribusikan",
+   "mengunduh image dari registry publik",
+   "mengganti lisensi paket secara otomatis",
    "mengidentifikasi komponen tanpa ambigu antar-ecosystem"
   ],
   "ans": 3,
@@ -1742,9 +1742,9 @@
   "q": "Tag container tidak cukup mengikat SBOM karena ...",
   "opts": [
    "tag dapat berpindah isi, sedangkan digest tetap",
-   "tag selalu berubah ukuran",
-   "SBOM tidak dapat memuat tag",
-   "registry menolak tag"
+   "tag selalu berubah ukuran setiap hari",
+   "SBOM tidak dapat menampung nama tag",
+   "registry menolak semua nama tag"
   ],
   "ans": 0,
   "e": "Ikat SBOM ke digest."
@@ -1769,10 +1769,10 @@
   "level": 2,
   "q": "SBOM dari image dapat berbeda dari lockfile karena ...",
   "opts": [
-   "lockfile selalu salah",
+   "lockfile selalu salah dan tidak boleh dipercaya",
    "image membawa paket OS dan hasil resolve yang lain",
-   "image tidak punya komponen",
-   "SBOM tidak dapat dibuat dari image"
+   "image tidak memiliki komponen apa pun",
+   "SBOM tidak dapat dibuat dari sebuah image"
   ],
   "ans": 1,
   "e": "Karena itu cakupan target harus jelas."
@@ -1783,10 +1783,10 @@
   "level": 3,
   "q": "Status VEX not_affected hanya layak bila ...",
   "opts": [
-   "scanner memberi severity rendah",
-   "developer merasa aman",
+   "scanner memberi severity rendah pada temuan tersebut sehingga dianggap aman",
+   "developer merasa yakin bahwa aplikasi mereka sudah cukup aman",
    "ada evidence bahwa kerentanan tidak berdampak, mis. fungsi rentan tidak terjangkau",
-   "CVE sudah lama"
+   "CVE tersebut sudah diterbitkan cukup lama sehingga dianggap basi"
   ],
   "ans": 2,
   "e": "VEX adalah keputusan setelah triage, bukan pengganti triage."
@@ -1811,10 +1811,10 @@
   "level": 3,
   "q": "SBOM yang sama dapat menghasilkan temuan baru besok karena ...",
   "opts": [
-   "isi image berubah sendiri",
-   "SBOM kedaluwarsa otomatis menjadi invalid",
+   "isi image berubah sendiri seiring waktu",
+   "SBOM kedaluwarsa dan otomatis menjadi tidak valid",
    "database kerentanan diperbarui, bukan artefak yang berubah",
-   "scanner mengubah digest"
+   "scanner mengubah digest artefak saat memindai"
   ],
   "ans": 2,
   "e": "Bedakan perubahan artefak dari perubahan intelijen."
@@ -1853,10 +1853,10 @@
   "level": 1,
   "q": "Multi-stage build membantu secure build karena ...",
   "opts": [
-   "menghapus kebutuhan digest",
-   "mengenkripsi layer",
+   "kebutuhan akan digest menjadi hilang",
+   "seluruh layer image otomatis terenkripsi",
    "alat build tidak ikut ke image akhir",
-   "memblokir network"
+   "akses network selama build diblokir total"
   ],
   "ans": 2,
   "e": "Image runtime lebih kecil dan minim attack surface."
@@ -1882,9 +1882,9 @@
   "q": "Provenance menjelaskan ...",
   "opts": [
    "subjek, bahan, builder, dan proses pembuatan artefak",
-   "daftar kerentanan terbaru",
-   "isi password",
-   "alamat IP produksi"
+   "daftar kerentanan terbaru yang diketahui pada tiap komponen",
+   "isi password dan token yang dipakai saat proses build",
+   "alamat IP server produksi yang menjadi tujuan deployment"
   ],
   "ans": 0,
   "e": "Provenance tidak membuktikan isi bebas kerentanan."
@@ -1909,10 +1909,10 @@
   "level": 2,
   "q": "Attestation Buildx dapat hilang ketika ...",
   "opts": [
-   "image punya tag latest",
-   "registry privat dipakai",
+   "image memakai tag latest",
+   "registry privat yang dipakai untuk push",
    "image dimuat ke image store lokal klasik",
-   "build memakai multi-stage"
+   "build memakai multi-stage dengan banyak tahap"
   ],
   "ans": 2,
   "e": "Attestation disimpan sebagai bagian manifest di registry."
@@ -1923,10 +1923,10 @@
   "level": 3,
   "q": "Signature valid belum membuktikan artefak aman karena ...",
   "opts": [
-   "signature selalu palsu",
+   "signature hampir selalu merupakan tanda palsu",
    "ia hanya menyatakan persetujuan penanda tangan atas digest",
-   "signature menghapus CVE",
-   "signature mengganti SBOM"
+   "signature otomatis menghapus semua CVE",
+   "signature menggantikan kebutuhan SBOM"
   ],
   "ans": 1,
   "e": "Identitas yang diizinkan dan isi tetap diperiksa."
@@ -1938,9 +1938,9 @@
   "q": "Perbedaan hermeticity dan reproducibility adalah ...",
   "opts": [
    "hermeticity menutup build dari input tak terdeklarasi, reproducibility menghasilkan keluaran identik",
-   "hermeticity adalah format SBOM",
-   "reproducibility berarti build lebih cepat",
-   "keduanya sama"
+   "hermeticity adalah format SBOM, sedangkan reproducibility adalah format provenance",
+   "reproducibility berarti build selesai lebih cepat dibanding build sebelumnya",
+   "keduanya sama persis dan dapat dipertukarkan tanpa mengubah makna"
   ],
   "ans": 0,
   "e": "Repeatability dan traceability adalah properti berbeda lagi."
@@ -1951,9 +1951,9 @@
   "level": 3,
   "q": "Negative test yang membuktikan gate verifikasi bekerja adalah ...",
   "opts": [
-   "menjalankan build dua kali",
-   "mengganti nama image",
-   "menambah tag",
+   "menjalankan build yang sama dua kali berturut-turut",
+   "mengganti nama image tanpa mengubah isinya",
+   "menambahkan tag baru pada image yang sama",
    "memberi kunci atau digest yang salah dan memastikan verifikasi gagal"
   ],
   "ans": 3,
@@ -2007,9 +2007,9 @@
   "level": 2,
   "q": "Zero alert pada ZAP Baseline tidak membuktikan aplikasi aman karena ...",
   "opts": [
-   "ZAP tidak dapat menemukan apa pun",
-   "aplikasi selalu aman",
-   "alert dihapus otomatis",
+   "ZAP tidak mampu menemukan masalah apa pun",
+   "aplikasi dipastikan selalu aman bila alert nol",
+   "alert dihapus otomatis oleh ZAP",
    "cakupan scan terbatas dan scan pasif tidak menyerang"
   ],
   "ans": 3,
@@ -2022,9 +2022,9 @@
   "q": "BFLA terjadi ketika ...",
   "opts": [
    "pengguna dapat memanggil fungsi di luar perannya",
-   "pengguna mengganti ID objek miliknya",
-   "TLS kedaluwarsa",
-   "log kebanjiran"
+   "pengguna mengganti ID objek miliknya sendiri",
+   "sertifikat TLS server telah kedaluwarsa",
+   "log server kebanjiran entri berulang"
   ],
   "ans": 0,
   "e": "BOLA tentang objek, BFLA tentang fungsi."
@@ -2035,9 +2035,9 @@
   "level": 2,
   "q": "Test positif dan negatif harus dipasangkan karena ...",
   "opts": [
-   "negatif membuat positif tidak perlu",
-   "positif tidak pernah lulus",
-   "keduanya identik",
+   "negatif membuat test positif tidak perlu lagi",
+   "test positif tidak pernah dapat lulus",
+   "keduanya identik sehingga cukup salah satu",
    "yang sah harus berhasil dan yang tak sah harus ditolak"
   ],
   "ans": 3,
@@ -2077,10 +2077,10 @@
   "level": 3,
   "q": "Test oracle yang baik memeriksa ...",
   "opts": [
-   "hanya bahwa responsnya bukan 500",
-   "hanya waktu respons",
+   "hanya memeriksa bahwa responsnya bukan 500",
+   "hanya memeriksa waktu respons server",
    "status, body, header, identitas, dan efek samping",
-   "hanya ukuran respons"
+   "hanya memeriksa ukuran respons yang dikembalikan"
   ],
   "ans": 2,
   "e": "GET yang aman secara semantik masih dapat menulis log atau state."
@@ -2092,9 +2092,9 @@
   "q": "Alert filter pada hasil scan dibenarkan bila ...",
   "opts": [
    "disertai evidence, pemilik, dan masa tinjau",
-   "scan terlalu berisik",
-   "developer tidak setuju",
-   "pipeline terlalu lambat"
+   "scan dianggap terlalu berisik oleh tim",
+   "developer tidak setuju dengan hasil scan",
+   "pipeline dirasa terlalu lambat"
   ],
   "ans": 0,
   "e": "Tanpa itu filter menjadi cara menyembunyikan risiko."
@@ -2105,9 +2105,9 @@
   "level": 1,
   "q": "Policy-as-code berarti kebijakan ...",
   "opts": [
-   "hanya ditulis di dokumen PDF",
-   "disimpan di kepala administrator",
-   "ditempel di dinding",
+   "hanya ditulis di dokumen PDF yang dibagikan",
+   "disimpan di kepala administrator senior",
+   "ditempel di dinding ruang tim",
    "dinyatakan sebagai kode yang dapat diversi, direview, dan diuji"
   ],
   "ans": 3,
@@ -2119,10 +2119,10 @@
   "level": 1,
   "q": "Falco digunakan untuk ...",
   "opts": [
-   "membangun image",
+   "membangun image dari source aplikasi",
    "mendeteksi perilaku runtime yang mencurigakan",
-   "menandatangani image",
-   "membuat SBOM"
+   "menandatangani image yang akan dirilis",
+   "membuat SBOM dari image yang dibangun"
   ],
   "ans": 1,
   "e": "Ia mengevaluasi event system call terhadap rule."
@@ -2133,10 +2133,10 @@
   "level": 1,
   "q": "Alert adalah ...",
   "opts": [
-   "selalu berarti insiden",
-   "hasil backup",
+   "selalu berarti telah terjadi insiden besar",
+   "hasil backup berkala dari database",
    "event atau korelasi yang memenuhi rule deteksi",
-   "salinan image"
+   "salinan image yang disimpan di registry"
   ],
   "ans": 2,
   "e": "Insiden membutuhkan analisis dan respons terkoordinasi."
@@ -2147,10 +2147,10 @@
   "level": 2,
   "q": "Intentional negative test pada policy gate bertujuan ...",
   "opts": [
-   "mempercepat evaluasi",
+   "mempercepat evaluasi policy pada pipeline",
    "membuktikan gate benar-benar menolak pelanggaran",
-   "menghapus policy lama",
-   "menambah kontainer"
+   "menghapus policy lama dari repositori",
+   "menambah jumlah container pada stack"
   ],
   "ans": 1,
   "e": "Gate yang selalu hijau tidak terbukti bekerja."
@@ -2161,9 +2161,9 @@
   "level": 2,
   "q": "Langkah containment yang tepat pada container yang dicurigai adalah ...",
   "opts": [
-   "langsung menghapus container",
-   "menjalankan docker exec berulang",
-   "mengabaikannya",
+   "langsung menghapus container beserta semua datanya",
+   "menjalankan docker exec berulang untuk menyelidiki",
+   "mengabaikan alert sampai ada laporan lanjutan",
    "memutus network sambil mempertahankan evidence"
   ],
   "ans": 3,
@@ -2176,9 +2176,9 @@
   "q": "Priority pada rule Falco ...",
   "opts": [
    "bukan kepastian bahwa serangan terjadi",
-   "menjamin serangan nyata",
-   "menentukan versi Docker",
-   "menggantikan triage"
+   "menjamin bahwa serangan nyata sedang terjadi",
+   "menentukan versi Docker yang dipakai host",
+   "menggantikan kebutuhan akan triage manual"
   ],
   "ans": 0,
   "e": "Alert harus divalidasi."
@@ -2189,10 +2189,10 @@
   "level": 2,
   "q": "Hardening dan deteksi runtime ...",
   "opts": [
-   "saling menggantikan",
+   "saling menggantikan sehingga salah satu cukup",
    "saling melengkapi sebagai defense-in-depth",
-   "tidak berhubungan",
-   "hanya dipakai di development"
+   "tidak berhubungan satu sama lain",
+   "hanya dipakai pada lingkungan development"
   ],
   "ans": 1,
   "e": "Deteksi tidak membenarkan container yang longgar."
@@ -2203,9 +2203,9 @@
   "level": 3,
   "q": "Checksum evidence membuktikan ...",
   "opts": [
-   "isi berkas benar dan sah",
-   "kejadian benar-benar terjadi",
-   "penyerang sudah tertangkap",
+   "isi berkas pasti benar dan sah",
+   "kejadian yang tercatat benar-benar terjadi",
+   "penyerang sudah berhasil ditangkap",
    "berkas tidak berubah sejak checksum dihitung"
   ],
   "ans": 3,
@@ -2217,10 +2217,10 @@
   "level": 3,
   "q": "Pengecualian policy yang sehat dibedakan dari bypass permanen oleh ...",
   "opts": [
-   "jumlah orang yang menyetujui",
-   "warna label",
+   "jumlah orang yang menyetujui pengecualian",
+   "warna label yang ditempel pada tiket",
    "adanya pemilik, alasan, scope, dan tanggal kedaluwarsa",
-   "nama berkas"
+   "nama berkas tempat exception ditulis"
   ],
   "ans": 2,
   "e": "Exception tanpa kedaluwarsa menjadi celah tetap."
@@ -2232,9 +2232,9 @@
   "q": "Postmortem yang efektif menghasilkan ...",
   "opts": [
    "perubahan yang dapat diverifikasi, mis. regression control atau update policy",
-   "laporan yang menyalahkan individu",
-   "arsip tanpa tindak lanjut",
-   "hanya catatan waktu kejadian"
+   "laporan yang menyalahkan individu tertentu",
+   "arsip dokumen tanpa tindak lanjut",
+   "hanya catatan waktu kejadian secara kronologis"
   ],
   "ans": 0,
   "e": "Pembelajaran harus menutup loop DevSecOps."
@@ -2287,10 +2287,10 @@
   "level": 2,
   "q": "Keamanan platform terpadu muncul karena ...",
   "opts": [
-   "setiap alat berstatus hijau sendiri-sendiri",
+   "setiap alat berstatus hijau secara terpisah pada dashboard masing-masing",
    "requirement, artefak, deployment, uji, dan telemetri dapat dihubungkan",
-   "jumlah alat yang banyak",
-   "dokumentasi yang tebal"
+   "jumlah alat yang dipasang sangat banyak dan mencakup semua tahap",
+   "dokumentasi proyek yang sangat tebal dan lengkap dengan lampiran"
   ],
   "ans": 1,
   "e": "Daftar alat panjang tidak otomatis meningkatkan kematangan."
@@ -2302,9 +2302,9 @@
   "q": "Tiap security gate harus menyatakan ...",
   "opts": [
    "input, ambang, kondisi PASS/FAIL, pemilik, evidence, dan jalur exception",
-   "hanya nama alatnya",
-   "hanya durasi",
-   "hanya hasil akhir hijau"
+   "hanya nama alat yang dipakai beserta versi terbarunya",
+   "hanya durasi eksekusi gate tersebut dan jumlah percobaan",
+   "hanya hasil akhir berwarna hijau pada dashboard pipeline"
   ],
   "ans": 0,
   "e": "Gate adalah keputusan berbasis kriteria."
@@ -2315,10 +2315,10 @@
   "level": 2,
   "q": "Contoh kontrol detektif pada platform ini adalah ...",
   "opts": [
-   "USER non-root",
+   "USER non-root pada image aplikasi",
    "Falco, metrik dan alert, log terpusat",
-   "protected branch",
-   "cap-drop ALL"
+   "protected branch pada repositori",
+   "cap-drop ALL pada container"
   ],
   "ans": 1,
   "e": "Kontrol preventif mencegah, detektif mendeteksi."
@@ -2343,10 +2343,10 @@
   "level": 3,
   "q": "Healthcheck yang lulus belum cukup menyatakan rilis aman karena ...",
   "opts": [
-   "healthcheck selalu gagal",
-   "healthcheck menghapus log",
+   "healthcheck selalu gagal pada rilis baru sehingga tidak dapat dipercaya",
+   "healthcheck otomatis menghapus semua log sehingga bukti hilang",
    "ia hanya memeriksa kesiapan, bukan seluruh kontrol keamanan",
-   "healthcheck mengganti SBOM"
+   "healthcheck menggantikan seluruh SBOM dan scan sehingga tidak diperlukan lagi"
   ],
   "ans": 2,
   "e": "Gate keamanan, bukti, dan telemetri tetap dibutuhkan."
@@ -2357,10 +2357,10 @@
   "level": 3,
   "q": "Cara membuktikan artefak yang diuji sama dengan yang dideploy adalah ...",
   "opts": [
-   "nama image yang sama",
-   "tanggal build yang sama",
+   "nama image yang sama pada semua tahap pipeline dari build sampai deploy",
+   "tanggal build yang sama pada semua tahap pipeline dari build sampai deploy",
    "digest yang sama di scan, signature, promosi, dan deploy",
-   "developer yang sama"
+   "developer yang sama menjalankan semua tahap pipeline dari build sampai deploy"
   ],
   "ans": 2,
   "e": "Tag dapat berpindah; digest tidak."

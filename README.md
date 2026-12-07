@@ -14,7 +14,7 @@ Perpustakaan belajar dari [SCRIPTA Team](https://scripta.web.id): materi ringkas
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
 ![Tailwind](https://img.shields.io/badge/Tailwind-4-06b6d4?logo=tailwindcss&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-42%20passing-2c9a55)
+![Tests](https://img.shields.io/badge/tests-45%20passing-2c9a55)
 
 </div>
 
@@ -26,8 +26,9 @@ Perpustakaan belajar dari [SCRIPTA Team](https://scripta.web.id): materi ringkas
 |---|---|---|
 | **Clean Code** | 9 bab, 5 kasus, kamus 22 istilah | 272 soal: pilihan ganda, isian, ngoding, refactoring, class diagram, plus simulasi ujian |
 | **SQA** (Software Quality Assurance) | 6 bab, kamus 43 istilah | 307 soal: 200 pilihan ganda bertingkat, 57 isian, 50 esai dengan rubrik |
+| **DevOps** (DevSecOps berbasis Docker) | 17 bab, kamus 55 istilah | 240 soal: 170 pilihan ganda bertingkat, 51 isian, 19 esai dengan rubrik |
 
-Total 579 soal dan 15 bab. Mata kuliah baru tinggal ditambahkan sebagai folder konten (lihat di bawah).
+Total 819 soal dan 32 bab. Mata kuliah baru tinggal ditambahkan sebagai folder konten (lihat di bawah).
 
 ## Fitur
 
