@@ -15,7 +15,7 @@ export function ProgresPage() {
   const [open, setOpen] = useState(false);
   return (
     <section className="wrap py-10">
-      <PageHeader eyebrow="Progres" title="Kemajuan belajarmu">Semua angka dihitung dari data di perangkat ini. Tidak ada yang dikirim ke server.</PageHeader>
+      <PageHeader eyebrow="Rapor" title="Kemajuan belajarmu">Semua angka dihitung dari data di perangkat ini. Tidak ada yang dikirim ke server.</PageHeader>
       <ul className="grid gap-6 md:grid-cols-2">
         {subjects.map((s) => {
           const ready = s.status === "ready";
