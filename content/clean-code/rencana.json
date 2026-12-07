@@ -1,0 +1,9 @@
+[
+  { "hari": "Hari 1", "isi": "Dasar dan prinsip (KISS, DRY, SOLID, Demeter) + kartu kilat topik Dasar", "tautan": [{ "ke": "materi/dasar-dan-prinsip", "label": "Bab 1" }, { "ke": "kartu", "label": "Kartu" }] },
+  { "hari": "Hari 2", "isi": "Bloaters + kasus K1 (Janji Temu Klinik)", "tautan": [{ "ke": "materi/bloaters", "label": "Bab 2" }, { "ke": "kasus/k1", "label": "K1" }] },
+  { "hari": "Hari 3", "isi": "OO Abusers + kasus K2 (Kasir Kafe)", "tautan": [{ "ke": "materi/oo-abusers", "label": "Bab 3" }, { "ke": "kasus/k2", "label": "K2" }] },
+  { "hari": "Hari 4", "isi": "Change Preventers dan Couplers + kasus K3, K4", "tautan": [{ "ke": "materi/change-preventers", "label": "Bab 4" }, { "ke": "materi/couplers", "label": "Bab 5" }, { "ke": "kasus/k3", "label": "K3" }, { "ke": "kasus/k4", "label": "K4" }] },
+  { "hari": "Hari 5", "isi": "Dispensables + katalog refactoring + kasus K5", "tautan": [{ "ke": "materi/dispensables", "label": "Bab 6" }, { "ke": "materi/katalog-refactoring", "label": "Bab 7" }, { "ke": "kasus/k5", "label": "K5" }] },
+  { "hari": "Hari 6", "isi": "OOP dan class diagram + soal coding C1-C8 + diagram D1-D8", "tautan": [{ "ke": "materi/oop-dan-class-diagram", "label": "Bab 8" }, { "ke": "latihan/coding", "label": "Coding" }, { "ke": "latihan/diagram", "label": "Diagram" }] },
+  { "hari": "Hari 7", "isi": "Strategi ujian + refactoring R1-R6 + simulasi ujian", "tautan": [{ "ke": "materi/strategi-ujian", "label": "Bab 9" }, { "ke": "latihan/refactor", "label": "Refactor" }, { "ke": "ujian", "label": "Simulasi" }] }
+]

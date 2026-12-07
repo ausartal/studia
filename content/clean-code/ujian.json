@@ -1,0 +1,5 @@
+{
+  "durasiMenit": 90,
+  "jumlah": { "isian": 10, "coding": 1, "refactor": 1, "diagram": 1 },
+  "bobot": { "isian": 40, "coding": 20, "refactor": 25, "diagram": 15 }
+}
