@@ -1,0 +1,545 @@
+[
+ {
+  "nama": "Automation",
+  "kategori": "Empat dimensi",
+  "ciri": "Dimensi yang menjawab BAGAIMANA langkah pengujian dijalankan: oleh usaha manusia langsung atau dengan bantuan tools.",
+  "teknik": [
+   "Manual testing",
+   "Automated testing"
+  ],
+  "prinsip": "Satu dimensi, dua pilihan. Manusia vs tools.",
+  "pembeda": "Bukan soal seberapa tahu tester pada kode (itu Code Transparency) dan bukan soal siapa penguji (itu Testers).",
+  "snippet": "Mengisi form login sendiri = manual. Skrip Selenium mengisi form login = automated."
+ },
+ {
+  "nama": "Code Transparency",
+  "kategori": "Empat dimensi",
+  "ciri": "Dimensi yang menjawab SEBERAPA BANYAK tester mengetahui struktur internal atau source code dari yang diuji.",
+  "teknik": [
+   "White box",
+   "Grey box",
+   "Black box"
+  ],
+  "prinsip": "Putih tahu semua, abu-abu tahu sebagian, hitam tidak tahu.",
+  "pembeda": "Diukur dari informasi yang dipegang tester, bukan dari cara ia menjalankan aplikasi.",
+  "snippet": "Tester membaca kode dulu lalu mengetik input di form biasa: tetap white box."
+ },
+ {
+  "nama": "Change-Related",
+  "kategori": "Empat dimensi",
+  "ciri": "Dimensi yang menjawab pengujian dilakukan SETELAH PERUBAHAN apa dan untuk memastikan apa.",
+  "teknik": [
+   "Confirmation (re-testing)",
+   "Regression"
+  ],
+  "prinsip": "Setelah ada perubahan: apakah berhasil, dan apakah merusak yang lain.",
+  "pembeda": "Perubahan bisa berupa fitur baru, perbaikan bug, atau modifikasi. Bukan hanya perbaikan bug.",
+  "snippet": "Login diperbaiki. Menguji login = confirmation. Menguji register dan dashboard = regression."
+ },
+ {
+  "nama": "Testers",
+  "kategori": "Empat dimensi",
+  "ciri": "Dimensi yang menjawab SIAPA yang melakukan pengujian.",
+  "teknik": [
+   "Alpha testing",
+   "Beta testing"
+  ],
+  "prinsip": "Orang dalam vs perwakilan pengguna.",
+  "pembeda": "Pembedanya pelaku, bukan waktu, bukan tingkat kematangan, bukan tingkat pengujian (unit, system, dll).",
+  "snippet": "Tim developer menguji aplikasi inventaris = alpha. Staf gudang mencobanya = beta."
+ },
+ {
+  "nama": "Quality Assurance (QA)",
+  "kategori": "Dasar",
+  "ciri": "Kegiatan yang berfokus pada PROSES agar produk bermutu, bersifat pencegahan.",
+  "teknik": [
+   "Menetapkan standar",
+   "Audit proses",
+   "Pelatihan tim"
+  ],
+  "prinsip": "QA membangun dengan benar.",
+  "pembeda": "QC memeriksa hasil produk. Testing adalah menjalankan produk. Cakupan: QA mencakup QC, QC mencakup testing.",
+  "snippet": "Tim menetapkan aturan code review sebelum merge supaya defect tidak masuk."
+ },
+ {
+  "nama": "Quality Control (QC)",
+  "kategori": "Dasar",
+  "ciri": "Kegiatan memeriksa PRODUK untuk mendeteksi apakah memenuhi syarat mutu, bersifat pendeteksian.",
+  "teknik": [
+   "Inspeksi",
+   "Review",
+   "Pengujian"
+  ],
+  "prinsip": "QC memeriksa hasilnya.",
+  "pembeda": "QA fokus proses (pencegahan). QC fokus produk (pendeteksian). Testing adalah salah satu cara QC.",
+  "snippet": "Tester menjalankan test case terhadap build terbaru dan mencatat defect."
+ },
+ {
+  "nama": "Testing",
+  "kategori": "Dasar",
+  "ciri": "Kegiatan menjalankan software untuk menemukan defect dan menilai kualitasnya.",
+  "teknik": [
+   "Menjalankan test case",
+   "Mencatat defect"
+  ],
+  "prinsip": "Testing menjalankan produknya.",
+  "pembeda": "Bagian dari QC, bukan seluruh QA.",
+  "snippet": "Mengetik data di form, menekan tombol, lalu membandingkan layar dengan expected."
+ },
+ {
+  "nama": "Test case",
+  "kategori": "Dasar",
+  "ciri": "Satu skenario uji yang berisi kondisi awal, input, langkah, dan hasil yang diharapkan.",
+  "teknik": [
+   "ID test",
+   "Data uji",
+   "Langkah",
+   "Expected result"
+  ],
+  "prinsip": "Satu skenario = satu test case.",
+  "pembeda": "Test script adalah versi yang dapat dijalankan mesin. Test suite adalah kumpulan test case.",
+  "snippet": "TC-01: username benar, password benar, expected dashboard tampil."
+ },
+ {
+  "nama": "Expected result",
+  "kategori": "Dasar",
+  "ciri": "Hasil yang seharusnya terjadi menurut requirement.",
+  "teknik": [
+   "Pesan sukses",
+   "Halaman tujuan",
+   "Nilai hasil hitung"
+  ],
+  "prinsip": "Expected = menurut requirement.",
+  "pembeda": "Actual result adalah yang benar-benar terjadi. Beda keduanya = test gagal.",
+  "snippet": "Password salah, expected: muncul pesan \"login gagal\"."
+ },
+ {
+  "nama": "Actual result",
+  "kategori": "Dasar",
+  "ciri": "Hasil yang benar-benar terjadi saat test case dijalankan.",
+  "teknik": [
+   "Layar yang tampil",
+   "Pesan kesalahan",
+   "Data tersimpan"
+  ],
+  "prinsip": "Actual = kenyataan saat dijalankan.",
+  "pembeda": "Dibandingkan dengan expected. Sama = pass, beda = fail dan dicatat sebagai defect.",
+  "snippet": "Password salah, tetapi aplikasi masuk ke dashboard: actual berbeda dari expected."
+ },
+ {
+  "nama": "Defect (bug)",
+  "kategori": "Dasar",
+  "ciri": "Penyimpangan hasil aktual dari hasil yang diharapkan akibat kesalahan pada software.",
+  "teknik": [
+   "Laporan defect",
+   "Severity",
+   "Priority"
+  ],
+  "prinsip": "Defect = actual menyimpang dari expected.",
+  "pembeda": "Gagalnya script tidak selalu defect aplikasi: bisa script usang.",
+  "snippet": "Total di struk berbeda Rp100 dari total di layar."
+ },
+ {
+  "nama": "Requirement",
+  "kategori": "Dasar",
+  "ciri": "Kebutuhan yang menjadi acuan benar atau salahnya hasil pengujian.",
+  "teknik": [
+   "Spesifikasi",
+   "User story",
+   "Kriteria penerimaan"
+  ],
+  "prinsip": "Benar atau salah ditentukan requirement, bukan pendapat pribadi.",
+  "pembeda": "Acuan utama black box. White box memakai kode, tetapi tetap membandingkan dengan requirement.",
+  "snippet": "Password minimal 6 karakter: panjang 5 ditolak, panjang 6 diterima."
+ },
+ {
+  "nama": "Test suite",
+  "kategori": "Dasar",
+  "ciri": "Kumpulan test case yang dijalankan bersama.",
+  "teknik": [
+   "Suite regression",
+   "Suite smoke"
+  ],
+  "prinsip": "Suite = rombongan test case.",
+  "pembeda": "Test case adalah satu skenario. Suite adalah kumpulannya.",
+  "snippet": "Suite regression berisi 120 test case yang dijalankan tiap rilis."
+ },
+ {
+  "nama": "Test script",
+  "kategori": "Dasar",
+  "ciri": "Instruksi pengujian yang dapat dijalankan oleh mesin atau tools.",
+  "teknik": [
+   "Skrip Selenium",
+   "Unit test"
+  ],
+  "prinsip": "Script = test case yang dibuat bisa dijalankan mesin.",
+  "pembeda": "Test case adalah rancangan skenario. Test script adalah wujud otomatisnya.",
+  "snippet": "Skrip membuka halaman login, mengisi data, menekan tombol, memeriksa dashboard."
+ },
+ {
+  "nama": "Manual testing",
+  "kategori": "Automation",
+  "ciri": "Pengujian yang langkahnya dijalankan langsung oleh tester tanpa otomatisasi.",
+  "teknik": [
+   "Exploratory testing",
+   "Ad hoc testing",
+   "Uji tampilan dan kenyamanan"
+  ],
+  "prinsip": "Manusia yang menjalankan langkah.",
+  "pembeda": "Berbeda dari white box atau black box: itu soal pengetahuan kode, bukan cara menjalankan.",
+  "snippet": "Tester mengetik username dan password sendiri, lalu memeriksa apakah masuk ke dashboard."
+ },
+ {
+  "nama": "Automated testing",
+  "kategori": "Automation",
+  "ciri": "Pengujian yang langkahnya dijalankan secara otomatis oleh tools atau software testing.",
+  "teknik": [
+   "Selenium",
+   "Unit test",
+   "Skrip regression"
+  ],
+  "prinsip": "Tools yang menjalankan langkah. Hasil tetap diperiksa manusia.",
+  "pembeda": "Tidak berarti tanpa tester: tester membuat script dan menafsirkan hasil.",
+  "snippet": "Skrip Selenium membuka halaman login, mengisi form, menekan Login, memeriksa dashboard."
+ },
+ {
+  "nama": "Selenium",
+  "kategori": "Automation",
+  "ciri": "Tools otomatisasi pengujian aplikasi web yang menggerakkan peramban lewat script.",
+  "teknik": [
+   "Isi form otomatis",
+   "Klik tombol",
+   "Periksa teks di halaman"
+  ],
+  "prinsip": "Contoh tools untuk automated testing di kuliah.",
+  "pembeda": "Tools, bukan jenis pengujian. Skrip Selenium umumnya black box.",
+  "snippet": "Skrip mengisi 4 pasang data login dan memeriksa hasil tiap pasang."
+ },
+ {
+  "nama": "Exploratory testing",
+  "kategori": "Automation",
+  "ciri": "Pengujian tanpa skrip tetap, tester menjelajah aplikasi dan mengambil keputusan sambil jalan.",
+  "teknik": [
+   "Ad hoc testing",
+   "Sesi eksplorasi berbatas waktu"
+  ],
+  "prinsip": "Cocok manual: kejelian tester.",
+  "pembeda": "Test case dan script sudah tetap; exploratory tidak.",
+  "snippet": "Tester mencoba menempelkan emoji pada kolom nama untuk melihat apa yang terjadi."
+ },
+ {
+  "nama": "Pemeliharaan script",
+  "kategori": "Automation",
+  "ciri": "Biaya memperbarui script otomatis agar tetap sesuai dengan perubahan aplikasi.",
+  "teknik": [
+   "Ganti locator",
+   "Perbarui data uji",
+   "Hapus test usang"
+  ],
+  "prinsip": "Automation punya biaya awal dan biaya pemeliharaan.",
+  "pembeda": "Manual tidak punya script, jadi tidak ada pemeliharaan script, tetapi biaya per eksekusi lebih tinggi.",
+  "snippet": "Developer mengganti ID tombol, 12 test gagal padahal fitur normal."
+ },
+ {
+  "nama": "Titik impas automation",
+  "kategori": "Automation",
+  "ciri": "Jumlah eksekusi ketika total biaya automation mulai lebih murah dari manual.",
+  "teknik": [
+   "Biaya pembuatan script",
+   "Biaya per eksekusi",
+   "Jumlah rilis"
+  ],
+  "prinsip": "Untung bila diulang cukup sering.",
+  "pembeda": "Dihitung dari biaya awal + biaya per eksekusi, bukan dari satu eksekusi.",
+  "snippet": "Script 40 jam, 2,5 jam per rilis, manual 4 jam per rilis: impas di rilis ke-27."
+ },
+ {
+  "nama": "Test flaky",
+  "kategori": "Automation",
+  "ciri": "Test otomatis yang kadang lulus kadang gagal pada kode yang sama.",
+  "teknik": [
+   "Menunggu berbasis kondisi",
+   "Data uji terisolasi",
+   "Karantina test"
+  ],
+  "prinsip": "Hasil tidak stabil = tidak dapat dipercaya.",
+  "pembeda": "Gagal konsisten biasanya defect atau script usang. Flaky gagal acak.",
+  "snippet": "Tombol Bayar belum muncul saat script mengkliknya, sehingga test kadang gagal."
+ },
+ {
+  "nama": "White box testing",
+  "kategori": "Code Transparency",
+  "ciri": "Pengujian dengan mengetahui seluruh struktur internal dan source code.",
+  "teknik": [
+   "Glass box",
+   "Menguji tiap cabang if/else",
+   "Unit test oleh developer"
+  ],
+  "prinsip": "Tahu isi kode.",
+  "pembeda": "Yang menentukan adalah informasi yang dipakai, bukan alat. Pengujian lewat layar bisa tetap white box.",
+  "snippet": "Kode `if (u == \"admin\" && p == \"123\")` menghasilkan tiga input uji: benar-benar, benar-salah, salah-benar."
+ },
+ {
+  "nama": "Grey box testing",
+  "kategori": "Code Transparency",
+  "ciri": "Pengujian dengan mengetahui sebagian struktur internal atau arsitektur.",
+  "teknik": [
+   "Tahu login memakai database",
+   "Cek data di database setelah uji layar"
+  ],
+  "prinsip": "Tahu sebagian.",
+  "pembeda": "Tahu aturan bisnis (requirement) belum membuat grey. Tahu cara sistem tersusun (arsitektur) membuatnya grey.",
+  "snippet": "Tester tahu login memeriksa data lewat database, lalu memeriksa respons saat data tidak ditemukan."
+ },
+ {
+  "nama": "Black box testing",
+  "kategori": "Code Transparency",
+  "ciri": "Pengujian tanpa mengetahui struktur kode maupun arsitektur internal, hanya input dan output.",
+  "teknik": [
+   "Equivalence partitioning",
+   "Boundary value analysis"
+  ],
+  "prinsip": "Tidak tahu isi kode, acuan requirement.",
+  "pembeda": "Skrip otomatis yang hanya mengisi form tetap black box. Black box bukan sinonim manual.",
+  "snippet": "Username dan password benar = berhasil. Password salah = gagal. Username kosong = pesan validasi."
+ },
+ {
+  "nama": "Equivalence partitioning",
+  "kategori": "Desain test case",
+  "ciri": "Teknik membagi input menjadi kelompok yang diharapkan diperlakukan sama, lalu mengambil satu wakil tiap kelompok.",
+  "teknik": [
+   "Kelompok valid",
+   "Kelompok tidak valid"
+  ],
+  "prinsip": "Satu wakil per kelompok.",
+  "pembeda": "Boundary value menguji tepi kelompok. Equivalence mengambil wakil di tengah.",
+  "snippet": "Usia 18 sampai 60 valid: wakil 30. Kurang dari 18: wakil 10. Lebih dari 60: wakil 70."
+ },
+ {
+  "nama": "Boundary value analysis",
+  "kategori": "Desain test case",
+  "ciri": "Teknik menguji nilai di tepi batas: tepat di batas, tepat di bawah, dan tepat di atasnya.",
+  "teknik": [
+   "Min-1, min, min+1",
+   "Max-1, max, max+1"
+  ],
+  "prinsip": "Kesalahan sering bersembunyi di tepi.",
+  "pembeda": "Equivalence memilih wakil. Boundary memilih tepi.",
+  "snippet": "Password minimal 6 karakter: uji 5, 6, dan 7 karakter."
+ },
+ {
+  "nama": "Confirmation testing (re-testing)",
+  "kategori": "Change-Related",
+  "ciri": "Pengujian untuk memastikan perubahan yang dilakukan developer sudah berhasil.",
+  "teknik": [
+   "Jalankan ulang test yang dulu gagal",
+   "Uji fitur baru"
+  ],
+  "prinsip": "Perubahannya berhasil?",
+  "pembeda": "Regression melihat bagian lain. Confirmation melihat bagian yang diubah.",
+  "snippet": "Login dulu gagal. Setelah diperbaiki, test yang sama dijalankan ulang dan kini lulus."
+ },
+ {
+  "nama": "Regression testing",
+  "kategori": "Change-Related",
+  "ciri": "Pengujian untuk memastikan perubahan tidak menimbulkan defect pada bagian atau modul lain.",
+  "teknik": [
+   "Jalankan ulang test yang dulu lulus",
+   "Suite regression otomatis"
+  ],
+  "prinsip": "Bagian lain tetap normal?",
+  "pembeda": "Confirmation menargetkan test yang dulu gagal. Regression memakai test yang sebelumnya lulus.",
+  "snippet": "Login diperbaiki, lalu register, dashboard, dan logout diuji ulang."
+ },
+ {
+  "nama": "Defect removal",
+  "kategori": "Change-Related",
+  "ciri": "Perbaikan defect oleh developer, salah satu jenis perubahan yang memicu confirmation dan regression.",
+  "teknik": [
+   "Perbaikan bug",
+   "Hotfix"
+  ],
+  "prinsip": "Satu dari tiga jenis perubahan.",
+  "pembeda": "Bukan satu-satunya pemicu. Penambahan fitur dan modifikasi juga memicu.",
+  "snippet": "Bug perhitungan ongkir diperbaiki, lalu diuji ulang dan diuji dampaknya."
+ },
+ {
+  "nama": "Smoke testing",
+  "kategori": "Peta model",
+  "ciri": "Pemeriksaan cepat dan dangkal untuk memastikan build cukup stabil untuk diuji lebih lanjut.",
+  "teknik": [
+   "Aplikasi bisa dibuka",
+   "Login berjalan",
+   "Menu utama tampil"
+  ],
+  "prinsip": "Ada asapnya? Kalau build tidak menyala, jangan lanjut.",
+  "pembeda": "Bukan regression: smoke dangkal dan luas, regression mendalam pada fitur terdampak.",
+  "snippet": "Setelah build baru: buka aplikasi, login, buka dashboard. Jika gagal, build ditolak."
+ },
+ {
+  "nama": "Sanity testing",
+  "kategori": "Peta model",
+  "ciri": "Pemeriksaan sempit dan cepat pada bagian yang baru diubah untuk memastikan masuk akal sebelum pengujian lebih besar.",
+  "teknik": [
+   "Cek perbaikan kecil"
+  ],
+  "prinsip": "Waras atau tidak perubahan ini.",
+  "pembeda": "Smoke menyapu luas dan dangkal. Sanity sempit pada perubahan.",
+  "snippet": "Tombol hapus diperbaiki: cek cepat apakah menghapus satu data sebelum regression penuh."
+ },
+ {
+  "nama": "Alpha testing",
+  "kategori": "Testers",
+  "ciri": "Pengujian oleh tester dari tim internal developer, di lingkungan internal, sebelum diuji perwakilan user.",
+  "teknik": [
+   "Tim developer",
+   "Tim QA internal"
+  ],
+  "prinsip": "Alpha = orang dalam.",
+  "pembeda": "Dibedakan dari beta oleh pelaku, bukan kualitas atau tingkat kematangan.",
+  "snippet": "Tim internal menguji login, tambah produk, edit produk, dan hapus produk sebelum diberikan ke calon pengguna."
+ },
+ {
+  "nama": "Beta testing",
+  "kategori": "Testers",
+  "ciri": "Pengujian oleh tim yang mewakili user, sehingga software dinilai dari perspektif pengguna sebenarnya.",
+  "teknik": [
+   "Staf gudang mencoba aplikasi",
+   "Pengguna terpilih"
+  ],
+  "prinsip": "Beta = perwakilan pengguna, menghasilkan feedback.",
+  "pembeda": "Dalam Agile tidak harus di akhir: bisa tiap iterasi atau increment.",
+  "snippet": "Staf gudang mencoba menambah produk dan memeriksa stok, lalu memberi feedback."
+ },
+ {
+  "nama": "Increment (iterasi)",
+  "kategori": "Testers",
+  "ciri": "Potongan software yang sudah berfungsi dan diserahkan tiap iterasi pengembangan Agile.",
+  "teknik": [
+   "Sprint",
+   "Sprint review"
+  ],
+  "prinsip": "Beta dapat berulang tiap increment.",
+  "pembeda": "Di waterfall hanya ada satu penyerahan akhir. Di Agile berulang.",
+  "snippet": "Sprint 2 menghasilkan tambah produk dan cek stok, lalu diuji dua staf gudang."
+ },
+ {
+  "nama": "Feedback pengguna",
+  "kategori": "Testers",
+  "ciri": "Masukan dari perwakilan user pada beta testing, berupa defect, kebutuhan baru, atau preferensi.",
+  "teknik": [
+   "Defect",
+   "Kebutuhan baru",
+   "Preferensi/istilah"
+  ],
+  "prinsip": "Masukan bukan keputusan otomatis.",
+  "pembeda": "Defect melanggar requirement. Kebutuhan dan preferensi diputuskan pemilik produk.",
+  "snippet": "\"Tombol Simpan tidak bereaksi\" = defect. \"Tambah cetak laporan\" = kebutuhan baru."
+ },
+ {
+  "nama": "Agile Manifesto #1",
+  "kategori": "Testers",
+  "ciri": "Prinsip yang mengutamakan orang dan interaksinya di atas proses dan alat.",
+  "teknik": [
+   "Individuals and interactions over processes and tools"
+  ],
+  "prinsip": "Tools membantu, orang diutamakan.",
+  "pembeda": "Tidak melarang tools; hanya soal prioritas.",
+  "snippet": "Tester berbicara langsung dengan developer saat 12 test otomatis gagal."
+ },
+ {
+  "nama": "McCall quality model",
+  "kategori": "Peta model",
+  "ciri": "Model kualitas yang mengelompokkan faktor mutu ke Product Operation, Product Revision, dan Product Transition.",
+  "teknik": [
+   "Product Operation",
+   "Product Revision",
+   "Product Transition"
+  ],
+  "prinsip": "Dasar dari Agile Software Testing Model di kuliah.",
+  "pembeda": "Empat dimensi fokus berada di luar kelompok McCall, pada bagian dimensi umum.",
+  "snippet": "Correctness dan Usability masuk Product Operation. Portability masuk Product Transition."
+ },
+ {
+  "nama": "Correctness",
+  "kategori": "Peta model",
+  "ciri": "Faktor mutu yang diuji secara positif pada tingkat unit, integration, system, dan acceptance.",
+  "teknik": [
+   "Unit testing",
+   "Integration testing",
+   "System testing",
+   "Acceptance testing"
+  ],
+  "prinsip": "Tingkat pengujian, bukan dimensi.",
+  "pembeda": "Alpha/beta menjawab siapa. Unit sampai acceptance menjawab pada tingkat mana.",
+  "snippet": "Unit test memeriksa satu method, system test memeriksa aplikasi utuh."
+ },
+ {
+  "nama": "Reliability",
+  "kategori": "Peta model",
+  "ciri": "Faktor mutu yang menguji ketahanan terhadap input atau kondisi tak wajar (negative testing).",
+  "teknik": [
+   "Negative testing",
+   "Robustness"
+  ],
+  "prinsip": "Bagaimana saat dipakai tidak semestinya.",
+  "pembeda": "Correctness menguji jalur yang benar. Reliability menguji yang salah.",
+  "snippet": "Mengisi kolom angka dengan huruf dan memeriksa apakah sistem menolak dengan pesan wajar."
+ },
+ {
+  "nama": "Integrity",
+  "kategori": "Peta model",
+  "ciri": "Faktor mutu yang berkaitan dengan keamanan dan kerentanan.",
+  "teknik": [
+   "Security testing",
+   "Vulnerability",
+   "Penetration testing"
+  ],
+  "prinsip": "Aman dari akses tak sah.",
+  "pembeda": "Bukan efisiensi. Efficiency membahas kecepatan dan beban.",
+  "snippet": "Mengubah angka di alamat halaman dan melihat data pelanggan tanpa login."
+ },
+ {
+  "nama": "Efficiency",
+  "kategori": "Peta model",
+  "ciri": "Faktor mutu yang berkaitan dengan kinerja dan pemakaian sumber daya.",
+  "teknik": [
+   "Performance",
+   "Load",
+   "Stress",
+   "Endurance",
+   "Volume"
+  ],
+  "prinsip": "Cepat dan hemat saat dibebani.",
+  "pembeda": "Integrity membahas keamanan. Efficiency membahas kinerja.",
+  "snippet": "Memeriksa waktu respons saat 1.000 pengguna masuk bersamaan."
+ },
+ {
+  "nama": "Laporan defect",
+  "kategori": "Non-teknis",
+  "ciri": "Catatan terstruktur sebuah defect agar dapat direproduksi dan diperbaiki.",
+  "teknik": [
+   "Judul",
+   "Lingkungan",
+   "Langkah reproduksi",
+   "Expected dan actual",
+   "Bukti"
+  ],
+  "prinsip": "Spesifik, dapat direproduksi, netral, satu masalah per laporan.",
+  "pembeda": "Bukan keluhan umum. Isinya fakta, bukan menyalahkan orang.",
+  "snippet": "\"Tombol Simpan tidak bereaksi di Firefox 124 pada form Pelanggan\" dengan empat langkah."
+ },
+ {
+  "nama": "Severity dan priority",
+  "kategori": "Non-teknis",
+  "ciri": "Severity menilai dampak defect terhadap sistem dan pengguna. Priority menilai urutan perbaikan.",
+  "teknik": [
+   "Tinggi",
+   "Sedang",
+   "Rendah"
+  ],
+  "prinsip": "Severity = seberapa parah. Priority = seberapa cepat.",
+  "pembeda": "Tester tidak mengubah severity demi jadwal. Keputusan rilis adalah keputusan bisnis.",
+  "snippet": "Transaksi gagal: severity tinggi. Salah huruf di halaman bantuan: severity rendah."
+ }
+]

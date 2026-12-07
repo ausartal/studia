@@ -1,0 +1,9 @@
+[
+  { "hari": "Hari 1", "isi": "Peta model dan empat dimensi. Baca bab 1, lalu hafalkan istilah dasar lewat kartu kilat.", "tautan": [{ "ke": "materi/peta-model-pengujian", "label": "Bab 1" }, { "ke": "kartu", "label": "Kartu" }] },
+  { "hari": "Hari 2", "isi": "Automation: manual vs automated, titik impas, dan kapan memilih yang mana. Latihan pilihan ganda tingkat mudah.", "tautan": [{ "ke": "materi/automation", "label": "Bab 2" }, { "ke": "latihan/pg", "label": "Pilihan ganda" }] },
+  { "hari": "Hari 3", "isi": "Code Transparency: white, grey, black box. Mulai merancang test case dari soal esai.", "tautan": [{ "ke": "materi/code-transparency", "label": "Bab 3" }, { "ke": "latihan/esai", "label": "Esai" }] },
+  { "hari": "Hari 4", "isi": "Change-Related: confirmation vs regression. Uji pemahaman lewat isian.", "tautan": [{ "ke": "materi/change-related", "label": "Bab 4" }, { "ke": "latihan/isian", "label": "Isian" }] },
+  { "hari": "Hari 5", "isi": "Testers: alpha dan beta, termasuk beta dalam Agile. Kerjakan esai non-teknis.", "tautan": [{ "ke": "materi/testers", "label": "Bab 5" }, { "ke": "latihan/esai", "label": "Esai" }] },
+  { "hari": "Hari 6", "isi": "Gabungkan keempat dimensi: soal menengah dan susah, lalu kuis tebak istilah.", "tautan": [{ "ke": "latihan/pg", "label": "Pilihan ganda" }, { "ke": "kuis", "label": "Kuis" }, { "ke": "kamus", "label": "Kamus" }] },
+  { "hari": "Hari 7", "isi": "Strategi ujian, ulangi soal yang salah, dan kerjakan esai tingkat susah dengan batas waktu.", "tautan": [{ "ke": "materi/strategi-ujian", "label": "Bab 6" }, { "ke": "latihan/pg", "label": "Ulang yang salah" }, { "ke": "latihan/esai", "label": "Esai" }] }
+]

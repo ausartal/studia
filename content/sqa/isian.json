@@ -1,0 +1,458 @@
+[
+ {
+  "id": "I01",
+  "topik": "Dasar",
+  "level": 1,
+  "q": "Kegiatan yang berfokus pada PROSES agar produk bermutu dan bersifat pencegahan disebut ____.",
+  "a": "Quality Assurance (QA).",
+  "e": "QA mencegah defect lewat proses yang benar. QC memeriksa produk, testing menjalankan produk."
+ },
+ {
+  "id": "I02",
+  "topik": "Dasar",
+  "level": 1,
+  "q": "Kegiatan memeriksa PRODUK untuk mendeteksi defect (inspeksi, review, pengujian) disebut ____.",
+  "a": "Quality Control (QC).",
+  "e": "QC bersifat pendeteksian. Testing adalah salah satu cara QC."
+ },
+ {
+  "id": "I03",
+  "topik": "Dasar",
+  "level": 1,
+  "q": "Urutan cakupan dari yang terluas: ____ mencakup QC, dan QC mencakup testing.",
+  "a": "QA.",
+  "e": "QA ⊃ QC ⊃ Testing."
+ },
+ {
+  "id": "I04",
+  "topik": "Dasar",
+  "level": 1,
+  "q": "Hasil yang seharusnya terjadi menurut requirement disebut ____ result.",
+  "a": "Expected.",
+  "e": "Pengujian membandingkan expected dengan actual. Bila berbeda, test case gagal dan dicatat sebagai defect."
+ },
+ {
+  "id": "I05",
+  "topik": "Dasar",
+  "level": 1,
+  "q": "Model pengujian di kuliah (Agile Software Testing Model) didasarkan pada model kualitas ____.",
+  "a": "McCall.",
+  "e": "Peta model mengelompokkan jenis pengujian ke Product Operation, Revision, dan Transition."
+ },
+ {
+  "id": "I06",
+  "topik": "Dasar",
+  "level": 2,
+  "q": "Sebutkan empat dimensi pengujian yang menjadi fokus catatan.",
+  "a": "Automation, Code Transparency, Change-Related, dan Testers.",
+  "e": "Keempatnya menjawab pertanyaan berbeda: bagaimana, seberapa tahu kode, setelah perubahan apa, dan siapa yang menguji."
+ },
+ {
+  "id": "I07",
+  "topik": "Dasar",
+  "level": 2,
+  "q": "Berapa kombinasi label yang mungkin bagi satu pengujian dari empat dimensi (2 x 3 x 2 x 2)?",
+  "a": "24 kombinasi.",
+  "e": "Automation 2 pilihan, Code Transparency 3, Change-Related 2, Testers 2. Satu pengujian membawa satu label per dimensi."
+ },
+ {
+  "id": "I08",
+  "topik": "Dasar",
+  "level": 3,
+  "q": "Unit, integration, system, dan acceptance testing termasuk dimensi apa dalam empat dimensi ini?",
+  "a": "Bukan dimensi dari keempatnya. Itu tingkat (level) pengujian pada kelompok Correctness.",
+  "e": "Alpha/beta menjawab SIAPA yang menguji, sedangkan unit sampai acceptance menjawab pada TINGKAT mana pengujian dilakukan."
+ },
+ {
+  "id": "I09",
+  "topik": "Automation",
+  "level": 1,
+  "q": "Pengujian yang langkahnya dijalankan langsung oleh tester tanpa script disebut ____ testing.",
+  "a": "Manual.",
+  "e": "Tester memasukkan input, mengamati hasil, lalu membandingkan actual dengan expected."
+ },
+ {
+  "id": "I10",
+  "topik": "Automation",
+  "level": 1,
+  "q": "Pengujian yang langkahnya dijalankan tools atau script disebut ____ testing.",
+  "a": "Automated.",
+  "e": "Tester tetap membuat script dan memeriksa hasilnya."
+ },
+ {
+  "id": "I11",
+  "topik": "Automation",
+  "level": 1,
+  "q": "Contoh tools yang dipakai di kuliah untuk mengotomatisasi pengujian login pada web adalah ____.",
+  "a": "Selenium.",
+  "e": "Skrip Selenium membuka halaman, mengisi form, menekan tombol, lalu memeriksa hasil."
+ },
+ {
+  "id": "I12",
+  "topik": "Automation",
+  "level": 1,
+  "q": "Prinsip Agile Manifesto #1 yang diletakkan di bagian Automation berbunyi ____.",
+  "a": "Individuals and interactions over processes and tools.",
+  "e": "Tools membantu, tetapi orang dan interaksinya diutamakan."
+ },
+ {
+  "id": "I13",
+  "topik": "Automation",
+  "level": 2,
+  "q": "Jenis pengujian yang cocok untuk dijelajahi tanpa script dan mengandalkan kejelian tester adalah ____ testing.",
+  "a": "Exploratory (ad hoc), yaitu manual.",
+  "e": "Exploratory sulit diotomatisasi karena bergantung pada keputusan tester saat itu juga."
+ },
+ {
+  "id": "I14",
+  "topik": "Automation",
+  "level": 2,
+  "q": "Sebutkan dua kelemahan automated testing.",
+  "a": "Butuh waktu membuat dan memelihara script, dan butuh kemampuan teknis (script bisa usang saat UI berubah).",
+  "e": "Biaya awal tinggi. Karena itu automation menguntungkan bila test case dijalankan berulang."
+ },
+ {
+  "id": "I15",
+  "topik": "Automation",
+  "level": 2,
+  "q": "Mengapa automation lebih cocok untuk regression testing?",
+  "a": "Karena test regression diulang tiap ada perubahan dan jumlahnya banyak, sehingga biaya per eksekusi yang rendah terasa.",
+  "e": "Pengujian yang hanya dijalankan sekali biasanya lebih murah dilakukan manual."
+ },
+ {
+  "id": "I16",
+  "topik": "Automation",
+  "level": 3,
+  "q": "Skrip otomatis yang kemarin lulus hari ini gagal setelah developer mengganti ID tombol, padahal fitur normal. Gagal ini disebabkan ____, bukan defect aplikasi.",
+  "a": "Script usang (perlu dipelihara).",
+  "e": "Hasil otomatis tetap perlu ditafsirkan manusia. Gagal belum tentu defect."
+ },
+ {
+  "id": "I17",
+  "topik": "Automation",
+  "level": 3,
+  "q": "Manual vs automated dalam satu dimensi: apakah keduanya menentukan seberapa banyak tester tahu kode?",
+  "a": "Tidak. Automation hanya soal bagaimana langkah dijalankan, sedangkan pengetahuan kode adalah dimensi Code Transparency.",
+  "e": "Contoh: Selenium mengisi form = automated + black box. Unit test memanggil method = automated + white box."
+ },
+ {
+  "id": "I18",
+  "topik": "Automation",
+  "level": 3,
+  "q": "Pembuatan script otomatis 20 jam, tiap eksekusi manual 2 jam, tiap eksekusi otomatis 0,5 jam. Setelah berapa eksekusi automation mulai lebih murah?",
+  "a": "Setelah 14 eksekusi.",
+  "e": "2n > 20 + 0,5n, sehingga 1,5n > 20 dan n > 13,3. Pada eksekusi ke-14 automation sudah lebih murah."
+ },
+ {
+  "id": "I19",
+  "topik": "Code Transparency",
+  "level": 1,
+  "q": "Pengujian dengan mengetahui seluruh struktur internal dan source code disebut ____ box.",
+  "a": "White (glass).",
+  "e": "Fokusnya struktur kode, logika, alur eksekusi, dan percabangan."
+ },
+ {
+  "id": "I20",
+  "topik": "Code Transparency",
+  "level": 1,
+  "q": "Pengujian tanpa mengetahui struktur kode maupun arsitektur internal, hanya input dan output, disebut ____ box.",
+  "a": "Black.",
+  "e": "Acuannya requirement, bukan kode."
+ },
+ {
+  "id": "I21",
+  "topik": "Code Transparency",
+  "level": 1,
+  "q": "Pengujian dengan mengetahui sebagian struktur internal atau arsitektur disebut ____ box.",
+  "a": "Grey (gray).",
+  "e": "Contoh: tester tahu login memeriksa data lewat database, tetapi tidak tahu seluruh kodenya."
+ },
+ {
+  "id": "I22",
+  "topik": "Code Transparency",
+  "level": 1,
+  "q": "Nama lain white box testing adalah ____ box testing.",
+  "a": "Glass.",
+  "e": "Isinya terlihat seperti kaca bening."
+ },
+ {
+  "id": "I23",
+  "topik": "Code Transparency",
+  "level": 2,
+  "q": "Pada kode `if (u.equals(\"admin\") && p.equals(\"123\"))`, berapa jalur utama yang perlu diuji tester white box?",
+  "a": "Dua jalur (if dan else), dengan kombinasi syarat pertama salah, syarat kedua salah, dan keduanya benar.",
+  "e": "Tester white box memakai kondisi di kode untuk memilih input."
+ },
+ {
+  "id": "I24",
+  "topik": "Code Transparency",
+  "level": 2,
+  "q": "Pengujian yang memakai pengetahuan bahwa login memeriksa kredensial ke database termasuk ____ box.",
+  "a": "Grey.",
+  "e": "Pengetahuan arsitektural (database, komponen, lapisan) menggeser dari black ke grey."
+ },
+ {
+  "id": "I25",
+  "topik": "Code Transparency",
+  "level": 2,
+  "q": "Acuan utama untuk merancang test case pada black box testing adalah ____.",
+  "a": "Requirement atau spesifikasi.",
+  "e": "Kode tidak dilihat."
+ },
+ {
+  "id": "I26",
+  "topik": "Code Transparency",
+  "level": 2,
+  "q": "Tester membaca kode untuk memilih input, lalu mengetikkannya di form biasa. Pengujian ini ____ box.",
+  "a": "White.",
+  "e": "Yang menentukan label adalah informasi yang dipakai tester, bukan cara ia menjalankan aplikasi."
+ },
+ {
+  "id": "I27",
+  "topik": "Code Transparency",
+  "level": 3,
+  "q": "Tester hanya memegang dokumen requirement dan aturan bisnis. Apakah ini berpindah ke grey box?",
+  "a": "Tidak, tetap black box.",
+  "e": "Dokumen yang menjelaskan APA yang harus dilakukan tidak membuka struktur internal."
+ },
+ {
+  "id": "I28",
+  "topik": "Code Transparency",
+  "level": 3,
+  "q": "Sebutkan satu batasan black box testing.",
+  "a": "Bisa melewatkan cabang kode yang tidak tersentuh oleh input yang dipilih.",
+  "e": "Tester tidak tahu cabang apa yang ada di dalam."
+ },
+ {
+  "id": "I29",
+  "topik": "Code Transparency",
+  "level": 3,
+  "q": "Sebutkan satu batasan white box testing.",
+  "a": "Butuh kemampuan membaca kode dan terpaku pada implementasi (bila kode berubah, test ikut berubah).",
+  "e": "Kelebihannya menemukan kesalahan logika dan cabang yang tidak teruji."
+ },
+ {
+  "id": "I30",
+  "topik": "Code Transparency",
+  "level": 3,
+  "q": "Developer menulis unit test untuk method miliknya sendiri. Label dimensi Code Transparency-nya ____.",
+  "a": "White box.",
+  "e": "Developer mengetahui seluruh isi kode yang ia uji."
+ },
+ {
+  "id": "I31",
+  "topik": "Change-Related",
+  "level": 1,
+  "q": "Pengujian untuk memastikan perubahan yang dilakukan developer sudah berhasil disebut ____ testing.",
+  "a": "Confirmation (re-testing).",
+  "e": "Menguji bagian yang diperbaiki atau ditambahkan."
+ },
+ {
+  "id": "I32",
+  "topik": "Change-Related",
+  "level": 1,
+  "q": "Pengujian untuk memastikan perubahan tidak merusak bagian lain disebut ____ testing.",
+  "a": "Regression.",
+  "e": "Fitur yang sebelumnya baik harus tetap baik."
+ },
+ {
+  "id": "I33",
+  "topik": "Change-Related",
+  "level": 1,
+  "q": "Nama lain confirmation testing adalah ____ testing.",
+  "a": "Re-testing.",
+  "e": "Test case yang dulu gagal dijalankan ulang."
+ },
+ {
+  "id": "I34",
+  "topik": "Change-Related",
+  "level": 1,
+  "q": "Tiga jenis perubahan yang memicu pengujian Change-Related adalah ____, ____, dan ____.",
+  "a": "Penambahan fitur, perbaikan bug (defect removal), dan modifikasi fitur.",
+  "e": "Regression dilakukan setelah semua jenis perubahan, bukan hanya perbaikan bug."
+ },
+ {
+  "id": "I35",
+  "topik": "Change-Related",
+  "level": 2,
+  "q": "Test case apa yang dijalankan pada confirmation testing untuk perbaikan bug?",
+  "a": "Test case yang sebelumnya gagal (yang menemukan bug itu).",
+  "e": "Regression memakai test case yang sebelumnya lulus."
+ },
+ {
+  "id": "I36",
+  "topik": "Change-Related",
+  "level": 2,
+  "q": "Developer memperbaiki fitur Login. Tester menguji Register, Dashboard, dan Logout. Jenis pengujian ini ____.",
+  "a": "Regression.",
+  "e": "Fokus pada bagian lain yang mungkin terdampak."
+ },
+ {
+  "id": "I37",
+  "topik": "Change-Related",
+  "level": 2,
+  "q": "Urutan umum antara confirmation dan regression adalah ____ dulu, baru ____.",
+  "a": "Confirmation dulu, baru regression.",
+  "e": "Tidak ada gunanya menguji dampak dari perubahan yang belum terbukti benar."
+ },
+ {
+  "id": "I38",
+  "topik": "Change-Related",
+  "level": 2,
+  "q": "Bug login terbukti sudah hilang, tetapi fitur Register ikut rusak. Pengujian mana yang gagal?",
+  "a": "Regression (confirmation lulus).",
+  "e": "Lulus satu tidak menjamin lulus yang lain. Kerusakan Register dicatat sebagai defect baru."
+ },
+ {
+  "id": "I39",
+  "topik": "Change-Related",
+  "level": 2,
+  "q": "Apakah regression testing hanya dilakukan setelah perbaikan bug?",
+  "a": "Tidak. Juga setelah penambahan fitur dan modifikasi.",
+  "e": "Fitur baru pun dapat merusak fitur lama."
+ },
+ {
+  "id": "I40",
+  "topik": "Change-Related",
+  "level": 3,
+  "q": "Cakupan regression dipilih berdasarkan ____ dan ____.",
+  "a": "Bagian yang mungkin terdampak dan risikonya.",
+  "e": "Tidak selalu seluruh sistem. Perubahan kecil di modul terisolasi tidak perlu regression sebesar perubahan pada komponen bersama."
+ },
+ {
+  "id": "I41",
+  "topik": "Change-Related",
+  "level": 3,
+  "q": "Developer menulis unit test yang gagal sebelum perbaikan dan lulus sesudahnya. Beri label Change-Related, Automation, dan Code Transparency.",
+  "a": "Confirmation, Automated, White box.",
+  "e": "Test yang gagal lalu lulus = konfirmasi perbaikan. Unit test oleh developer = automated dan white box."
+ },
+ {
+  "id": "I42",
+  "topik": "Testers",
+  "level": 1,
+  "q": "Pengujian oleh tester dari tim internal developer disebut ____ testing.",
+  "a": "Alpha.",
+  "e": "Dilakukan di lingkungan internal sebelum perwakilan user menguji."
+ },
+ {
+  "id": "I43",
+  "topik": "Testers",
+  "level": 1,
+  "q": "Pengujian oleh tim yang mewakili user disebut ____ testing.",
+  "a": "Beta.",
+  "e": "Menghasilkan feedback dari penggunaan nyata."
+ },
+ {
+  "id": "I44",
+  "topik": "Testers",
+  "level": 1,
+  "q": "Dimensi Testers menjawab pertanyaan ____.",
+  "a": "Siapa yang melakukan pengujian.",
+  "e": "Pembedanya adalah pelaku, bukan waktu atau tingkat kesulitan."
+ },
+ {
+  "id": "I45",
+  "topik": "Testers",
+  "level": 2,
+  "q": "Sebutkan dua tujuan beta testing.",
+  "a": "Mendapat feedback dari pengguna, dan menemukan masalah dalam penggunaan nyata atau memastikan software sesuai kebutuhan pengguna.",
+  "e": "Beta menilai dari perspektif pengguna sebenarnya."
+ },
+ {
+  "id": "I46",
+  "topik": "Testers",
+  "level": 2,
+  "q": "Dalam Agile, beta testing ____ harus dilakukan di akhir pengembangan.",
+  "a": "Tidak.",
+  "e": "Perwakilan user dapat menguji di tiap iterasi atau increment."
+ },
+ {
+  "id": "I47",
+  "topik": "Testers",
+  "level": 2,
+  "q": "Tim QA internal menjalankan skrip regression tiap malam. Beri label Testers, Automation, dan Change-Related.",
+  "a": "Alpha, Automated, Regression.",
+  "e": "Pelaku adalah tim internal."
+ },
+ {
+  "id": "I48",
+  "topik": "Testers",
+  "level": 3,
+  "q": "Software yang sangat matang diuji tim internal pada rilis berikutnya. Apakah itu beta?",
+  "a": "Bukan. Itu tetap alpha karena pelakunya tim internal.",
+  "e": "Alpha bukan berarti belum matang. Label mengikuti pelaku."
+ },
+ {
+  "id": "I49",
+  "topik": "Testers",
+  "level": 3,
+  "q": "Staf gudang mencoba aplikasi inventaris sambil mencatat keluhan. Beri label Testers, Automation, dan Code Transparency.",
+  "a": "Beta, Manual, Black box.",
+  "e": "Perwakilan user tidak tahu isi kode dan mengerjakan sendiri."
+ },
+ {
+  "id": "I50",
+  "topik": "Testers",
+  "level": 3,
+  "q": "Mengapa alpha sebaiknya mendahului beta dalam satu increment?",
+  "a": "Agar perwakilan user tidak menghabiskan waktu pada masalah mendasar yang dapat ditemukan tim internal.",
+  "e": "Pasangan alpha lalu beta dapat berulang di tiap iterasi."
+ },
+ {
+  "id": "I51",
+  "topik": "Testers",
+  "level": 3,
+  "q": "Pengujian sistem (system testing) bisa dilakukan secara alpha. Apa artinya terhadap hubungan alpha/beta dengan level pengujian?",
+  "a": "Alpha/beta dan level pengujian adalah dua pertanyaan berbeda (siapa vs pada tingkat mana), sehingga bisa digabungkan.",
+  "e": "Jangan menganggap alpha/beta sebagai tingkat pengujian."
+ },
+ {
+  "id": "I52",
+  "topik": "Lintas Dimensi",
+  "level": 2,
+  "q": "Skrip Selenium dijalankan tim internal setelah bug diperbaiki untuk mengulang semua skenario tanpa membuka kode. Beri empat label.",
+  "a": "Automated, Black box, Regression, Alpha.",
+  "e": "Satu label per dimensi."
+ },
+ {
+  "id": "I53",
+  "topik": "Lintas Dimensi",
+  "level": 2,
+  "q": "Tester mengetik ulang data yang dulu menyebabkan error untuk memastikan perbaikan. Beri label Automation dan Change-Related.",
+  "a": "Manual dan Confirmation.",
+  "e": "Test case yang dulu gagal dijalankan ulang oleh manusia."
+ },
+ {
+  "id": "I54",
+  "topik": "Lintas Dimensi",
+  "level": 2,
+  "q": "Apakah manual testing merupakan lawan dari white box testing?",
+  "a": "Bukan. Keduanya dimensi berbeda; ada manual + white box dan automated + black box.",
+  "e": "Jebakan umum di ujian."
+ },
+ {
+  "id": "I55",
+  "topik": "Lintas Dimensi",
+  "level": 3,
+  "q": "Tentukan empat label: perwakilan klien menjalankan skrip yang disediakan developer, tanpa melihat kode, untuk memeriksa fitur lama setelah rilis baru.",
+  "a": "Automated, Black box, Regression, Beta.",
+  "e": "Pelaku perwakilan user, kode tidak dilihat, dijalankan skrip, sasaran fitur lama setelah perubahan."
+ },
+ {
+  "id": "I56",
+  "topik": "Lintas Dimensi",
+  "level": 3,
+  "q": "Dari 24 kombinasi label, berapa yang memuat white box dan alpha?",
+  "a": "4 kombinasi (2 untuk Automation x 2 untuk Change-Related).",
+  "e": "Dua dimensi terkunci, sisanya bebas: 2 x 2 = 4."
+ },
+ {
+  "id": "I57",
+  "topik": "Lintas Dimensi",
+  "level": 3,
+  "q": "Mana yang termasuk empat dimensi: Reliability, Automation, Portability, Change-Related?",
+  "a": "Automation dan Change-Related.",
+  "e": "Reliability dan Portability adalah jenis pengujian pada peta McCall di luar empat dimensi fokus."
+ }
+]
