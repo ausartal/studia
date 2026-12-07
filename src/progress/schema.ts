@@ -7,6 +7,7 @@ export const subjectProgressSchema = z.object({
   materi: z.record(z.string(), z.literal("done")).default({}),
   pg: z.record(z.string(), mark).default({}),
   isian: z.record(z.string(), mark).default({}),
+  esai: z.record(z.string(), mark).default({}),
   coding: z.record(z.string(), done).default({}),
   refactor: z.record(z.string(), done).default({}),
   diagram: z.record(z.string(), done).default({}),
@@ -25,7 +26,7 @@ export const progressFileSchema = z.object({
 
 export type SubjectProgress = z.infer<typeof subjectProgressSchema>;
 export type ProgressFile = z.infer<typeof progressFileSchema>;
-export type MarkKind = "pg" | "isian";
+export type MarkKind = "pg" | "isian" | "esai";
 export type DoneKind = "coding" | "refactor" | "diagram" | "kasus";
 
 export const PROGRESS_KEY = "studia:progress:v1";
