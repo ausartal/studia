@@ -3,7 +3,7 @@ import { SubjectCard } from "./SubjectCard.tsx";
 
 export function Library({ subjects }: { subjects: readonly Subject[] }) {
   return (
-    <section id="perpustakaan" aria-labelledby="perpustakaan-judul" className="wrap scroll-mt-4 py-16">
+    <section id="perpustakaan" aria-labelledby="perpustakaan-judul" className="wrap scroll-mt-4 py-14">
       <p className="eyebrow">Perpustakaan</p>
       <h2 id="perpustakaan-judul" className="mt-3 font-display text-[34px] font-bold leading-tight">
         Pilih mata kuliahmu.

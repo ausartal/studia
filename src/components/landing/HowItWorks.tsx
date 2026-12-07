@@ -7,7 +7,7 @@ const STEPS = [
 export function HowItWorks() {
   return (
     <section aria-labelledby="cara-judul" className="border-y-2 border-ink bg-white/60">
-      <div className="wrap py-16">
+      <div className="wrap py-14">
         <p className="eyebrow">Cara kerja</p>
         <h2 id="cara-judul" className="mt-3 font-display text-[34px] font-bold leading-tight">
           Baca dulu, latih, baru uji.
