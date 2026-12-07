@@ -3,8 +3,17 @@ import { catalogOf } from "./catalog.ts";
 
 export type Feature =
   | "materi" | "kamus" | "kartu" | "kuis" | "kasus"
-  | "pg" | "isian" | "coding" | "refactor" | "diagram"
+  | "pg" | "isian" | "esai" | "coding" | "refactor" | "diagram"
   | "alat-diagram" | "ujian";
+
+/** Judul bagian kartu kamus untuk mata kuliah yang istilahnya bukan code smell. */
+export interface KamusLabels {
+  teknik: string;
+  prinsip: string;
+  pembeda: string;
+  snippet: string;
+  plainSnippet: boolean;
+}
 
 export interface SubjectDef {
   slug: string;
@@ -12,6 +21,7 @@ export interface SubjectDef {
   tagline: string;
   status: "ready" | "soon";
   features: Feature[];
+  kamusLabels?: KamusLabels;
 }
 
 export interface Subject extends SubjectDef {
@@ -35,9 +45,10 @@ const DEFS: SubjectDef[] = [
   {
     slug: "sqa",
     title: "SQA",
-    tagline: "Software Quality Assurance: dari rencana uji sampai standar mutu.",
-    status: "soon",
-    features: [],
+    tagline: "Software Quality Assurance: empat dimensi pengujian, dari manual sampai beta testing.",
+    status: "ready",
+    features: ["materi", "kamus", "kartu", "kuis", "pg", "isian", "esai"],
+    kamusLabels: { teknik: "Contoh dan varian", prinsip: "Kunci mengingat", pembeda: "Pembeda", snippet: "Contoh kasus", plainSnippet: true },
   },
 ];
 

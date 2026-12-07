@@ -9,10 +9,10 @@ function renderApp(path = "/") {
 }
 
 describe("landing", () => {
-  it("menampilkan kartu aktif dan kartu segera hadir", () => {
+  it("menampilkan kartu mata kuliah yang sudah siap", () => {
     renderApp();
     expect(screen.getByRole("link", { name: "Buka Clean Code" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /SQA, segera hadir/ })).toBeDisabled();
+    expect(screen.getByRole("link", { name: "Buka SQA" })).toBeInTheDocument();
   });
 
   it("dari landing ke latihan pertama dalam dua klik", async () => {
@@ -25,7 +25,7 @@ describe("landing", () => {
   });
 
   it("rute fitur yang tidak terdaftar menampilkan 404", async () => {
-    renderApp("/sqa/materi");
-    expect(await screen.findByRole("heading", { level: 1, name: /SQA/ })).toBeInTheDocument();
+    renderApp("/sqa/latihan/coding");
+    expect(await screen.findByRole("heading", { level: 1, name: /tidak ada/ })).toBeInTheDocument();
   });
 });
