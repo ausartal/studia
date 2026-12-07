@@ -1,0 +1,31 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { MemoryRouter } from "react-router";
+import { App } from "../App";
+
+function renderApp(path = "/") {
+  sessionStorage.setItem("studia:promo-seen", "1");
+  return render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>);
+}
+
+describe("landing", () => {
+  it("menampilkan kartu aktif dan kartu segera hadir", () => {
+    renderApp();
+    expect(screen.getByRole("link", { name: "Buka Clean Code" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /SQA, segera hadir/ })).toBeDisabled();
+  });
+
+  it("dari landing ke latihan pertama dalam dua klik", async () => {
+    renderApp();
+    await userEvent.click(screen.getByRole("link", { name: "Mulai Clean Code" }));
+    expect(await screen.findByRole("heading", { level: 1, name: "Mulai dari mana saja." })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("link", { name: "Mulai 10 soal" }));
+    expect(await screen.findByText(/Soal 1 dari 10/)).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: /^[A-D]/ }).length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("rute fitur yang tidak terdaftar menampilkan 404", async () => {
+    renderApp("/sqa/materi");
+    expect(await screen.findByRole("heading", { level: 1, name: /SQA/ })).toBeInTheDocument();
+  });
+});
