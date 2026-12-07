@@ -1,0 +1,11 @@
+OK: AP-1 Rp105000
+GAGAL: email tidak valid
+GAGAL: jadwal dokter bentrok
+OK: AP-2 Rp400000
+GAGAL: telepon tidak valid
+AP-1 | Rina, Jl. Melati 5, Surabaya 60111
+AP-2 | Tono, Jl. Anggrek 1, Gresik 61100
+Terjadwal: 0, Selesai: 1, Batal: 1, Pendapatan: Rp105000
+Email ke rina@mail.com: janji temu AP-1 pada 2026-12-10 09:00
+Email ke tono@mail.com: janji temu AP-2 pada 2026-12-10 10:30
+Email ke tono@mail.com: janji temu AP-2 dibatalkan

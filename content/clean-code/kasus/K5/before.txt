@@ -1,0 +1,9 @@
+Nilai stok: Rp698000
+Menipis: Minyak
+Menipis: Gula
+Total nilai stok: Rp878000
+Menipis: Gula
+Beras x20
+Minyak x13
+Gula x4
+Kopi x12

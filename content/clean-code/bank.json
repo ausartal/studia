@@ -1,0 +1,3491 @@
+{
+ "isian": [
+  {
+   "id": "I01",
+   "topik": "Dasar",
+   "level": 1,
+   "q": "Kepanjangan KISS dalam prinsip desain kode adalah ____.",
+   "a": "Keep It Simple, Stupid (buat sesederhana mungkin).",
+   "e": "Solusi paling sederhana yang memenuhi kebutuhan lebih mudah dibaca, dites, dan diubah."
+  },
+  {
+   "id": "I02",
+   "topik": "Dasar",
+   "level": 1,
+   "q": "Prinsip DRY melarang adanya ____ dalam kode.",
+   "a": "Duplikasi (pengulangan pengetahuan atau logika yang sama di banyak tempat).",
+   "e": "DRY = Don't Repeat Yourself. Smell yang paling dekat: Duplicate Code."
+  },
+  {
+   "id": "I03",
+   "topik": "Dasar",
+   "level": 1,
+   "q": "Prinsip YAGNI berarti ____.",
+   "a": "You Aren't Gonna Need It: jangan membuat fitur atau abstraksi sebelum benar-benar dibutuhkan.",
+   "e": "Smell yang lahir dari pelanggaran YAGNI adalah Speculative Generality."
+  },
+  {
+   "id": "I04",
+   "topik": "Dasar",
+   "level": 1,
+   "q": "Sebutkan kepanjangan lima huruf SOLID.",
+   "a": "S: Single Responsibility, O: Open/Closed, L: Liskov Substitution, I: Interface Segregation, D: Dependency Inversion.",
+   "e": "Hafalkan sebagai satu kalimat: 'satu tugas, terbuka diperluas, subtipe bisa menggantikan, antarmuka kecil, bergantung pada abstraksi'."
+  },
+  {
+   "id": "I05",
+   "topik": "Dasar",
+   "level": 2,
+   "q": "Prinsip SOLID yang paling jelas dilanggar oleh smell Refused Bequest adalah ____.",
+   "a": "Liskov Substitution Principle (LSP).",
+   "e": "Subclass yang menolak method warisan tidak bisa menggantikan superclass dengan aman."
+  },
+  {
+   "id": "I06",
+   "topik": "Dasar",
+   "level": 2,
+   "q": "Prinsip SOLID yang dilanggar oleh Switch Statement yang harus ditambah setiap ada jenis baru adalah ____.",
+   "a": "Open/Closed Principle (OCP).",
+   "e": "Kode seharusnya terbuka untuk ditambah, tertutup untuk diubah. Polimorfisme memenuhi OCP."
+  },
+  {
+   "id": "I07",
+   "topik": "Dasar",
+   "level": 1,
+   "q": "Law of Demeter dikenal juga sebagai prinsip ____, dan batas rantai pemanggilan menurut dosen adalah ____.",
+   "a": "'Hanya bicara dengan teman dekat'; maksimal 2 rantai (misal a.b().c()).",
+   "e": "Pelanggarannya adalah smell Message Chains."
+  },
+  {
+   "id": "I08",
+   "topik": "Dasar",
+   "level": 2,
+   "q": "Jelaskan arti low coupling dan high cohesion dalam satu kalimat masing-masing.",
+   "a": "Low coupling: kelas sedikit bergantung pada kelas lain. High cohesion: isi sebuah kelas fokus pada satu tanggung jawab.",
+   "e": "Tujuan akhir: perubahan di satu tempat tidak menjalar ke tempat lain."
+  },
+  {
+   "id": "I09",
+   "topik": "Dasar",
+   "level": 1,
+   "q": "Refactoring adalah proses ____ tanpa ____.",
+   "a": "Mengubah struktur internal kode; mengubah perilaku yang terlihat dari luar.",
+   "e": "Karena itu output sebelum dan sesudah harus identik."
+  },
+  {
+   "id": "I10",
+   "topik": "Dasar",
+   "level": 2,
+   "q": "Mengapa setiap langkah refactoring perlu diikuti kompilasi dan perbandingan output?",
+   "a": "Agar kesalahan langsung ketahuan di langkah yang kecil dan perilaku program terbukti tidak berubah.",
+   "e": "Langkah kecil + pemeriksaan sering = aman dan mudah dibatalkan."
+  },
+  {
+   "id": "I11",
+   "topik": "Dasar",
+   "level": 2,
+   "q": "Apakah code smell sama dengan bug? Jelaskan.",
+   "a": "Tidak. Smell adalah tanda desain yang kurang baik dan menyulitkan perubahan; program masih bisa berjalan benar.",
+   "e": "Smell adalah indikator risiko, bukan kesalahan fungsional."
+  },
+  {
+   "id": "I12",
+   "topik": "Dasar",
+   "level": 1,
+   "q": "Sebutkan lima kategori code smell.",
+   "a": "Bloaters, Object-Orientation Abusers, Change Preventers, Dispensables, Couplers.",
+   "e": "Urutan ini juga urutan pada tugas L1 sampai L5."
+  },
+  {
+   "id": "I13",
+   "topik": "Dasar",
+   "level": 1,
+   "q": "Dalam Design by Contract, tiga unsur kontrak adalah ____.",
+   "a": "Precondition, postcondition, dan invariant.",
+   "e": "Precondition = kewajiban pemanggil, postcondition = janji method, invariant = keadaan yang selalu benar."
+  },
+  {
+   "id": "I14",
+   "topik": "Dasar",
+   "level": 2,
+   "q": "Apa tujuan encapsulation dan bagaimana cara menerapkannya di Java?",
+   "a": "Menyembunyikan data internal agar hanya bisa diubah lewat method yang menjaga aturan; field dibuat private dan diakses lewat method.",
+   "e": "Pelanggarannya memunculkan Inappropriate Intimacy dan Data Class."
+  },
+  {
+   "id": "I15",
+   "topik": "Bloaters",
+   "level": 1,
+   "q": "Batas panjang method yang dianggap Long Method menurut catatan dosen adalah lebih dari ____ baris.",
+   "a": "10 baris.",
+   "e": "Batas ini patokan kuliah; praktiknya cukup dilihat apakah method melakukan lebih dari satu pekerjaan."
+  },
+  {
+   "id": "I16",
+   "topik": "Bloaters",
+   "level": 1,
+   "q": "Batas jumlah parameter yang dianggap Long Parameter List adalah lebih dari ____ parameter.",
+   "a": "4 parameter.",
+   "e": "Teknik utama: Introduce Parameter Object atau Preserve Whole Object."
+  },
+  {
+   "id": "I17",
+   "topik": "Bloaters",
+   "level": 2,
+   "q": "Method book() menerima name, email, phone, street, city, postalCode, doctorId, date, time, treatment, insured. Sebutkan dua smell Bloaters yang tampak dan teknik perbaikannya.",
+   "a": "Long Parameter List (Introduce Parameter Object) dan Data Clumps (street, city, postalCode, Extract Class Address).",
+   "e": "Pasangan ini paling sering muncul bersama. Primitive Obsession juga ada karena email dan phone berupa String."
+  },
+  {
+   "id": "I18",
+   "topik": "Bloaters",
+   "level": 2,
+   "q": "Bedakan Data Clumps dan Long Parameter List.",
+   "a": "Long Parameter List soal jumlah parameter yang terlalu banyak; Data Clumps soal sekelompok data yang selalu muncul bersama di banyak tempat dan layak jadi satu objek.",
+   "e": "Data Clumps bisa terjadi tanpa parameter panjang (misalnya tiga field di tiga kelas)."
+  },
+  {
+   "id": "I19",
+   "topik": "Bloaters",
+   "level": 2,
+   "q": "String phone dicek dengan phone.matches(\"[0-9]{10,13}\") di beberapa method. Smell dan perbaikannya?",
+   "a": "Primitive Obsession; Replace Data Value with Object: buat kelas PhoneNumber dengan isValid().",
+   "e": "Aturan validasi pindah ke satu tempat sehingga tidak tersebar."
+  },
+  {
+   "id": "I20",
+   "topik": "Bloaters",
+   "level": 3,
+   "q": "Type code String treatment = \"CLEANING\" / \"FILLING\" dengan if-else berantai untuk menentukan harga. Teknik apa yang dipakai?",
+   "a": "Replace Type Code with Enum (enum Treatment menyimpan harga dasar dan method priceFor).",
+   "e": "Jika tiap jenis punya perilaku berbeda yang rumit, naik tingkat ke Replace Type Code with Subclasses/Strategy."
+  },
+  {
+   "id": "I21",
+   "topik": "Bloaters",
+   "level": 2,
+   "q": "Sebutkan tiga gejala Large Class.",
+   "a": "Terlalu banyak field, terlalu banyak method, dan punya lebih dari satu alasan untuk berubah (melanggar SRP).",
+   "e": "Pembeda dari Divergent Change: Large Class dilihat dari isi sekarang."
+  },
+  {
+   "id": "I22",
+   "topik": "Bloaters",
+   "level": 2,
+   "q": "Langkah dasar Extract Method secara berurutan adalah ____.",
+   "a": "1) tentukan blok yang koheren, 2) buat method baru dengan nama yang menjelaskan tujuan, 3) pindahkan blok, 4) ganti blok lama dengan pemanggilan, 5) kompilasi dan uji.",
+   "e": "Parameter diambil dari variabel lokal yang dipakai blok; nilai kembalian dari variabel yang dipakai setelahnya."
+  },
+  {
+   "id": "I23",
+   "topik": "Bloaters",
+   "level": 3,
+   "q": "Kode: int w = box.width(); int h = box.height(); area(w, h); Teknik apa yang menyederhanakannya dan bagaimana hasilnya?",
+   "a": "Preserve Whole Object: area(box).",
+   "e": "Daftar parameter lebih pendek dan perubahan data box tidak memaksa tanda tangan method berubah."
+  },
+  {
+   "id": "I24",
+   "topik": "Bloaters",
+   "level": 3,
+   "q": "Method report() menghitung booked, done, cancelled, revenue dalam satu loop dengan if-else status String. Dua perbaikan yang bisa dilakukan?",
+   "a": "Replace Type Code with Enum untuk status, lalu Extract Class AppointmentReport agar rekap tidak bercampur dengan kelas layanan.",
+   "e": "Dua smell bertemu: Primitive Obsession dan Large Class."
+  },
+  {
+   "id": "I25",
+   "topik": "OO Abusers",
+   "level": 1,
+   "q": "Smell yang ditandai switch atau if-else berantai berdasarkan type code yang berulang di beberapa tempat adalah ____.",
+   "a": "Switch Statement.",
+   "e": "Cabang yang sama muncul di lebih dari satu method adalah tanda kuatnya."
+  },
+  {
+   "id": "I26",
+   "topik": "OO Abusers",
+   "level": 1,
+   "q": "Teknik utama menghilangkan Switch Statement adalah ____.",
+   "a": "Replace Conditional with Polymorphism (didahului Replace Type Code with Subclasses/State/Strategy bila perlu).",
+   "e": "Setiap cabang menjadi satu kelas yang mengimplementasikan antarmuka yang sama."
+  },
+  {
+   "id": "I27",
+   "topik": "OO Abusers",
+   "level": 2,
+   "q": "Kapan switch masih boleh dibiarkan?",
+   "a": "Bila hanya di satu tempat, sederhana, dan tidak akan bertambah, misalnya factory yang memetakan kode ke objek.",
+   "e": "Smell bukan larangan; ukurannya biaya perubahan."
+  },
+  {
+   "id": "I28",
+   "topik": "OO Abusers",
+   "level": 2,
+   "q": "Field yang hanya berisi nilai bermakna pada kondisi tertentu dan selebihnya kosong atau sisa nilai lama disebut smell ____.",
+   "a": "Temporary Field.",
+   "e": "Bahayanya: nilai sisa dari transaksi sebelumnya ikut terbaca."
+  },
+  {
+   "id": "I29",
+   "topik": "OO Abusers",
+   "level": 2,
+   "q": "Dua cara memperbaiki Temporary Field?",
+   "a": "Replace Temp Field with Local Variable (kembalikan nilai lewat return/objek hasil) atau Extract Class bila field dan logikanya satu kesatuan.",
+   "e": "Pada K2, kembalian tunai dikembalikan lewat PaymentResult."
+  },
+  {
+   "id": "I30",
+   "topik": "OO Abusers",
+   "level": 2,
+   "q": "Class Snack extends Drink tetapi method brew() melempar UnsupportedOperationException. Smell, prinsip yang dilanggar, dan perbaikannya?",
+   "a": "Refused Bequest; LSP; Extract Superclass (MenuItem) lalu Drink dan Snack sama-sama turunannya, atau ganti pewarisan dengan delegasi.",
+   "e": "Tanda pendukung: instanceof Snack di kode pemanggil."
+  },
+  {
+   "id": "I31",
+   "topik": "OO Abusers",
+   "level": 2,
+   "q": "Ciri Alternative Classes with Different Interfaces?",
+   "a": "Dua kelas melakukan pekerjaan sama tetapi nama method atau tanda tangannya berbeda sehingga tidak bisa dipakai bergantian.",
+   "e": "Perbaikan: Rename Method, Move Method, atau Extract Interface agar seragam."
+  },
+  {
+   "id": "I32",
+   "topik": "OO Abusers",
+   "level": 3,
+   "q": "Kelas ConsoleReceipt.printReceipt(Order) dan EmailReceipt.mailReceipt(String, Order) melakukan hal serupa. Sebutkan teknik perbaikan lengkap.",
+   "a": "Extract Interface ReceiptChannel dengan method send(String); keduanya mengimplementasikan; ganti if-else pemilih saluran dengan objek saluran pada Order.",
+   "e": "Hasil akhir juga menghilangkan Switch Statement di CashierService."
+  },
+  {
+   "id": "I33",
+   "topik": "Change Preventers",
+   "level": 1,
+   "q": "Satu kelas harus diubah karena banyak alasan berbeda. Smell-nya?",
+   "a": "Divergent Change.",
+   "e": "Pelanggaran SRP. Perbaikan: Extract Class."
+  },
+  {
+   "id": "I34",
+   "topik": "Change Preventers",
+   "level": 1,
+   "q": "Satu perubahan kecil memaksa banyak kelas diedit sekaligus. Smell-nya?",
+   "a": "Shotgun Surgery.",
+   "e": "Perbaikan: Move Method / Move Field / Inline Class agar perilaku terkumpul."
+  },
+  {
+   "id": "I35",
+   "topik": "Change Preventers",
+   "level": 2,
+   "q": "Bedakan Divergent Change dan Shotgun Surgery dalam satu kalimat.",
+   "a": "Divergent Change: satu kelas, banyak alasan berubah. Shotgun Surgery: satu alasan berubah, banyak kelas disunting.",
+   "e": "Keduanya berkebalikan. Teknik juga berlawanan: pecah (Extract Class) vs satukan (Move/Inline)."
+  },
+  {
+   "id": "I36",
+   "topik": "Change Preventers",
+   "level": 2,
+   "q": "Tarif PPN 11% tertulis di OrderManager, CartPreview, dan SalesReport. Smell dan perbaikannya?",
+   "a": "Shotgun Surgery (juga duplicate code); buat TaxPolicy dengan konstanta tarif dan method taxOn, lalu semua kelas memakainya.",
+   "e": "Mengganti tarif jadi 12% cukup mengubah satu angka."
+  },
+  {
+   "id": "I37",
+   "topik": "Change Preventers",
+   "level": 2,
+   "q": "Setiap menambah subclass Product, harus menambah subclass Delivery yang berpasangan. Smell-nya?",
+   "a": "Parallel Inheritance Hierarchies.",
+   "e": "Perbaikan: Move Method agar hierarki kedua tidak perlu, atau satu hierarki mereferensikan yang lain."
+  },
+  {
+   "id": "I38",
+   "topik": "Change Preventers",
+   "level": 3,
+   "q": "OrderManager.checkout menghitung diskon, pajak, ongkir, menyusun invoice, dan menulis log. Smell dan teknik?",
+   "a": "Divergent Change; Extract Class: DiscountPolicy, TaxPolicy, InvoiceFormatter, AuditLog.",
+   "e": "Setiap kelas hasil ekstraksi hanya punya satu alasan berubah."
+  },
+  {
+   "id": "I39",
+   "topik": "Change Preventers",
+   "level": 2,
+   "q": "Prinsip apa yang dilanggar Divergent Change dan prinsip apa yang dipulihkan oleh perbaikannya?",
+   "a": "Dilanggar: SRP. Dipulihkan: SRP (dan OCP karena kebijakan baru bisa ditambah tanpa mengubah OrderManager).",
+   "e": "Pecahan kelas bisa diganti tanpa menyentuh yang lain."
+  },
+  {
+   "id": "I40",
+   "topik": "Couplers",
+   "level": 1,
+   "q": "Method yang lebih banyak memakai data kelas lain daripada kelasnya sendiri adalah smell ____.",
+   "a": "Feature Envy.",
+   "e": "Perbaikan umum: Move Method ke kelas yang datanya dipakai."
+  },
+  {
+   "id": "I41",
+   "topik": "Couplers",
+   "level": 1,
+   "q": "Dua kelas saling mengetahui dan mengubah isi internal satu sama lain. Smell-nya?",
+   "a": "Inappropriate Intimacy.",
+   "e": "Perbaikan: Encapsulate Field, Move Method, atau Hide Delegate."
+  },
+  {
+   "id": "I42",
+   "topik": "Couplers",
+   "level": 1,
+   "q": "Pemanggilan seperti loan.member.address().city() adalah smell ____ dan teknik perbaikannya ____.",
+   "a": "Message Chains; Hide Delegate (tambah Member.city()).",
+   "e": "Batas aturan dosen: maksimal 2 rantai."
+  },
+  {
+   "id": "I43",
+   "topik": "Couplers",
+   "level": 1,
+   "q": "Kelas yang hanya meneruskan setiap panggilan ke objek lain tanpa logika sendiri adalah ____ dan diperbaiki dengan ____.",
+   "a": "Middle Man; Remove Middle Man.",
+   "e": "Hide Delegate dan Remove Middle Man saling berkebalikan; pilih sesuai manfaat perantara."
+  },
+  {
+   "id": "I44",
+   "topik": "Couplers",
+   "level": 2,
+   "q": "Mengapa calculateFine(Loan) di LoanService disebut Feature Envy?",
+   "a": "Method itu hanya memakai field Loan (returnedOn, dueOn, book) dan tidak memakai field LoanService.",
+   "e": "Aturan denda adalah pengetahuan tentang pinjaman, jadi dipindah ke Loan.fine()."
+  },
+  {
+   "id": "I45",
+   "topik": "Couplers",
+   "level": 2,
+   "q": "Bagaimana status String diubah di LoanService (loan.status = \"RETURNED\") bisa menimbulkan masalah? Perbaikannya?",
+   "a": "Field terbuka dan String bebas diubah dari luar sehingga status bisa tidak konsisten; Encapsulate Field + enum LoanStatus + method Loan.giveBack(today).",
+   "e": "Inappropriate Intimacy + Primitive Obsession."
+  },
+  {
+   "id": "I46",
+   "topik": "Couplers",
+   "level": 2,
+   "q": "Bedakan Hide Delegate dan Remove Middle Man.",
+   "a": "Hide Delegate menambah perantara untuk menyembunyikan rantai; Remove Middle Man menghapus perantara yang tidak memberi manfaat agar klien memanggil langsung.",
+   "e": "Gunakan Hide Delegate ketika rantai pendek diperlukan, gunakan Remove Middle Man ketika kelas hanya meneruskan."
+  },
+  {
+   "id": "I47",
+   "topik": "Couplers",
+   "level": 3,
+   "q": "Kapan Feature Envy dibiarkan?",
+   "a": "Ketika perilaku memang sengaja dipisah dari data, misalnya pola Strategy atau Visitor yang tujuannya agar logika bisa diganti.",
+   "e": "Pada tugas kuliah, jarang dibiarkan; cari data mana yang paling banyak dipakai."
+  },
+  {
+   "id": "I48",
+   "topik": "Dispensables",
+   "level": 1,
+   "q": "Sebutkan enam smell kategori Dispensables.",
+   "a": "Comments, Duplicate Code, Data Class, Dead Code, Lazy Class, Speculative Generality.",
+   "e": "Dispensable = tidak perlu ada; menghapusnya membuat kode lebih bersih."
+  },
+  {
+   "id": "I49",
+   "topik": "Dispensables",
+   "level": 2,
+   "q": "Komentar yang menjelaskan apa yang dilakukan kode (bukan mengapa) biasanya tanda ____. Perbaikannya?",
+   "a": "Nama yang buruk atau method terlalu rumit; Rename Method / Extract Method sampai kode menjelaskan dirinya.",
+   "e": "Komentar yang menjelaskan alasan bisnis boleh dipertahankan."
+  },
+  {
+   "id": "I50",
+   "topik": "Dispensables",
+   "level": 2,
+   "q": "Hierarki dengan satu subclass dan hook yang tidak pernah dipanggil adalah ____. Teknik?",
+   "a": "Speculative Generality; Collapse Hierarchy / Remove Parameter / Inline Class.",
+   "e": "Pelanggaran YAGNI."
+  },
+  {
+   "id": "I51",
+   "topik": "Dispensables",
+   "level": 1,
+   "q": "Method legacyReport() yang tidak dipanggil siapa pun disebut ____ dan dibereskan dengan ____.",
+   "a": "Dead Code; hapus (Remove Dead Code).",
+   "e": "Tidak perlu disimpan 'untuk jaga-jaga'; riwayat versi menyimpannya."
+  },
+  {
+   "id": "I52",
+   "topik": "Dispensables",
+   "level": 2,
+   "q": "Kelas yang hanya berisi field dan getter/setter tanpa perilaku adalah ____. Teknik?",
+   "a": "Data Class; Move Method (pindahkan perilaku terkait ke kelas itu) dan Encapsulate Field/Remove Setting Method.",
+   "e": "Record DTO sederhana boleh; masalahnya jika logikanya bocor ke kelas lain."
+  },
+  {
+   "id": "I53",
+   "topik": "Dispensables",
+   "level": 2,
+   "q": "Kelas RupiahFormatter dengan satu method return \"Rp\" + amount disebut ____. Teknik?",
+   "a": "Lazy Class; Inline Class.",
+   "e": "Biaya memahami kelas lebih besar daripada manfaatnya."
+  },
+  {
+   "id": "I54",
+   "topik": "Dispensables",
+   "level": 2,
+   "q": "Dua method yang sama-sama menghitung total price * qty dengan loop berbeda berkas. Smell dan teknik?",
+   "a": "Duplicate Code; Extract Method lalu Move Method ke kelas pemilik data (Inventory.totalValue()).",
+   "e": "Prinsip DRY."
+  },
+  {
+   "id": "I55",
+   "topik": "Dispensables",
+   "level": 3,
+   "q": "Parameter String note pada restock() tidak pernah dipakai. Perbaikan dan efek ke pemanggil?",
+   "a": "Remove Parameter; semua pemanggil (Main) harus diubah, tidak boleh ada argumen yang tersisa.",
+   "e": "Kompilasi ulang mengungkap pemanggil yang terlewat."
+  },
+  {
+   "id": "I56",
+   "topik": "Katalog",
+   "level": 1,
+   "q": "Teknik yang menjadikan sekelompok parameter menjadi satu objek disebut ____.",
+   "a": "Introduce Parameter Object.",
+   "e": "Contoh: BookingRequest."
+  },
+  {
+   "id": "I57",
+   "topik": "Katalog",
+   "level": 1,
+   "q": "Teknik yang memindahkan method ke kelas yang datanya paling banyak dipakai adalah ____.",
+   "a": "Move Method.",
+   "e": "Obat standar untuk Feature Envy dan Shotgun Surgery."
+  },
+  {
+   "id": "I58",
+   "topik": "Katalog",
+   "level": 1,
+   "q": "Membuat kelas baru dari sebagian tanggung jawab kelas lain disebut ____.",
+   "a": "Extract Class.",
+   "e": "Obat standar Large Class dan Divergent Change."
+  },
+  {
+   "id": "I59",
+   "topik": "Katalog",
+   "level": 2,
+   "q": "Bedakan Extract Superclass dan Extract Interface.",
+   "a": "Extract Superclass: berbagi kode dan data yang sama. Extract Interface: berbagi kontrak (method) saja tanpa kode.",
+   "e": "Pilih interface bila implementasinya berbeda total."
+  },
+  {
+   "id": "I60",
+   "topik": "Katalog",
+   "level": 2,
+   "q": "Replace Type Code with Class, Enum, Subclasses, dan State/Strategy: kapan memilih masing-masing?",
+   "a": "Enum untuk nilai tetap tanpa perilaku berbeda; Class untuk nilai dengan aturan; Subclasses/State/Strategy bila tiap nilai punya perilaku berbeda.",
+   "e": "Semakin kaya perilaku, semakin tinggi tingkat teknik yang dipilih."
+  },
+  {
+   "id": "I61",
+   "topik": "Katalog",
+   "level": 2,
+   "q": "Teknik yang menyatukan dua kelas yang terlalu kecil menjadi satu atau menyisipkan isi kelas ke pemanggilnya disebut ____.",
+   "a": "Inline Class.",
+   "e": "Dipakai untuk Lazy Class."
+  },
+  {
+   "id": "I62",
+   "topik": "Katalog",
+   "level": 2,
+   "q": "Collapse Hierarchy dipakai ketika ____.",
+   "a": "Superclass dan subclass hampir tidak berbeda sehingga digabung menjadi satu kelas.",
+   "e": "Cocok untuk Speculative Generality."
+  },
+  {
+   "id": "I63",
+   "topik": "Katalog",
+   "level": 3,
+   "q": "Urutkan langkah Move Method yang aman.",
+   "a": "1) Salin method ke kelas tujuan dan sesuaikan akses data, 2) kompilasi, 3) ubah pemanggil agar memakai method baru, 4) hapus method lama, 5) uji.",
+   "e": "Menyalin dulu baru menghapus menjaga kode tetap berjalan di setiap langkah."
+  },
+  {
+   "id": "I64",
+   "topik": "Katalog",
+   "level": 3,
+   "q": "Tuliskan teknik yang tepat: tiga field street, city, postalCode muncul di banyak tempat.",
+   "a": "Extract Class (Address), lalu Introduce Parameter Object bila dikirim sebagai parameter.",
+   "e": "Data Clumps."
+  },
+  {
+   "id": "I65",
+   "topik": "Katalog",
+   "level": 3,
+   "q": "Tuliskan teknik yang tepat: kelas LoanDesk hanya meneruskan save() dan find().",
+   "a": "Remove Middle Man.",
+   "e": "Middle Man."
+  },
+  {
+   "id": "I66",
+   "topik": "OOP dan Diagram",
+   "level": 1,
+   "q": "Simbol visibilitas UML: + artinya ____, - artinya ____, # artinya ____.",
+   "a": "public; private; protected.",
+   "e": "Dalam Mermaid ditulis di depan nama atribut atau method."
+  },
+  {
+   "id": "I67",
+   "topik": "OOP dan Diagram",
+   "level": 1,
+   "q": "Panah generalization (pewarisan) di Mermaid ditulis ____ dan realization (implements) ditulis ____.",
+   "a": "Generalization: <|-- ; Realization: <|.. .",
+   "e": "Kepala segitiga selalu menunjuk ke induk atau interface."
+  },
+  {
+   "id": "I68",
+   "topik": "OOP dan Diagram",
+   "level": 1,
+   "q": "Panah dependency (sementara, sebagai parameter atau variabel lokal) di Mermaid ditulis ____.",
+   "a": "..>",
+   "e": "Asosiasi tetap (field) ditulis -->."
+  },
+  {
+   "id": "I69",
+   "topik": "OOP dan Diagram",
+   "level": 2,
+   "q": "Bedakan aggregation dan composition.",
+   "a": "Aggregation (o--): bagian bisa hidup tanpa keseluruhan. Composition (*--): bagian ikut hilang saat keseluruhan hilang.",
+   "e": "Contoh composition: Order dan OrderLine; aggregation: Tim dan Pemain."
+  },
+  {
+   "id": "I70",
+   "topik": "OOP dan Diagram",
+   "level": 2,
+   "q": "Apa itu multiplicity dan di mana ditulis pada garis relasi?",
+   "a": "Jumlah objek yang berpartisipasi di tiap sisi relasi (1, 0..1, *, 1..*), ditulis di dekat ujung garis dalam tanda petik.",
+   "e": "Contoh Mermaid: Order \"1\" --> \"*\" Item."
+  },
+  {
+   "id": "I71",
+   "topik": "OOP dan Diagram",
+   "level": 2,
+   "q": "Bagaimana menandai kelas abstrak dan interface di Mermaid classDiagram?",
+   "a": "Dengan stereotip di dalam kelas: <<abstract>> dan <<interface>>; enum dengan <<enumeration>>, record dengan <<record>>.",
+   "e": "Method abstrak diberi tanda * di akhir nama."
+  },
+  {
+   "id": "I72",
+   "topik": "OOP dan Diagram",
+   "level": 2,
+   "q": "Pilar OOP yang dipakai agar if-else per jenis tidak diperlukan adalah ____.",
+   "a": "Polimorfisme.",
+   "e": "Dua pilar lain: enkapsulasi dan pewarisan; ditambah abstraksi."
+  },
+  {
+   "id": "I73",
+   "topik": "OOP dan Diagram",
+   "level": 3,
+   "q": "Class A punya field List<B>, B tidak bisa hidup tanpa A. Relasi dan multiplicity-nya?",
+   "a": "Composition: A \"1\" *-- \"*\" B.",
+   "e": "Karena B ikut hilang bila A dihapus."
+  }
+ ],
+ "coding": [
+  {
+   "id": "C1",
+   "judul": "Diskon keranjang",
+   "topik": "Polimorfisme, OCP, tanpa switch",
+   "waktu": 20,
+   "soal": "Toko ingin menghitung total keranjang dengan berbagai aturan diskon. Aturan baru akan sering ditambah, jadi **tidak boleh** ada `if`/`switch` berdasarkan jenis diskon di `Cart`.\n\nBuat:\n1. interface `Discount` dengan method `int apply(int amount)`;\n2. `NoDiscount` (tanpa potongan), `PercentDiscount(int percent)`, dan `FlatDiscount(int off, int minimum)` yang memotong `off` hanya bila total sudah mencapai `minimum`;\n3. `Cart` dengan `add(String name, int price)` dan `int total(Discount discount)`.\n\nGunakan `Main` di bawah tanpa diubah.",
+   "hint": "Cart cukup menjumlahkan harga lalu menyerahkan hasilnya ke discount.apply(...).",
+   "smells": "Hasil akhir memenuhi OCP: jenis diskon baru = kelas baru, tanpa mengubah Cart.",
+   "main": "public class Main {\n    public static void main(String[] args) {\n        Cart cart = new Cart();\n        cart.add(\"Buku\", 80000);\n        cart.add(\"Pulpen\", 20000);\n        System.out.println(cart.total(new NoDiscount()));\n        System.out.println(cart.total(new PercentDiscount(10)));\n        System.out.println(cart.total(new FlatDiscount(15000, 100000)));\n        System.out.println(cart.total(new FlatDiscount(15000, 150000)));\n    }\n}\n",
+   "expected": "100000\n90000\n85000\n100000",
+   "solusi": [
+    {
+     "file": "Cart.java",
+     "code": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Cart {\n    private final List<Integer> prices = new ArrayList<>();\n\n    void add(String name, int price) {\n        prices.add(price);\n    }\n\n    int total(Discount discount) {\n        int sum = 0;\n        for (int price : prices) {\n            sum += price;\n        }\n        return discount.apply(sum);\n    }\n}\n"
+    },
+    {
+     "file": "Discount.java",
+     "code": "public interface Discount {\n    int apply(int amount);\n}\n"
+    },
+    {
+     "file": "FlatDiscount.java",
+     "code": "public class FlatDiscount implements Discount {\n    private final int off;\n    private final int minimum;\n\n    FlatDiscount(int off, int minimum) {\n        this.off = off;\n        this.minimum = minimum;\n    }\n\n    @Override\n    public int apply(int amount) {\n        return amount >= minimum ? amount - off : amount;\n    }\n}\n"
+    },
+    {
+     "file": "NoDiscount.java",
+     "code": "public class NoDiscount implements Discount {\n    @Override\n    public int apply(int amount) {\n        return amount;\n    }\n}\n"
+    },
+    {
+     "file": "PercentDiscount.java",
+     "code": "public class PercentDiscount implements Discount {\n    private final int percent;\n\n    PercentDiscount(int percent) {\n        this.percent = percent;\n    }\n\n    @Override\n    public int apply(int amount) {\n        return amount - amount * percent / 100;\n    }\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "judul": "Bentuk geometri",
+   "topik": "Kelas abstrak, override, pengurutan",
+   "waktu": 20,
+   "soal": "Buat hierarki bentuk geometri dengan kelas abstrak `Shape`.\n\nPersyaratan:\n- `Shape` menyimpan `name`, punya method abstrak `double area()`, dan method `String describe()` yang mengembalikan `nama luas X.XX` (dua angka desimal, gunakan `String.format(\"%.2f\", ...)`);\n- subclass `Rectangle(name, width, height)`, `Circle(name, radius)`, `Triangle(name, base, height)`;\n- `Main` mengurutkan daftar bentuk berdasarkan luas dari terkecil.\n\nGunakan `Main` di bawah tanpa diubah.",
+   "hint": "Luas lingkaran Math.PI * r * r; segitiga alas * tinggi / 2.",
+   "smells": "Polimorfisme menghilangkan if per jenis bentuk.",
+   "main": "import java.util.ArrayList;\nimport java.util.Comparator;\nimport java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<Shape> shapes = new ArrayList<>();\n        shapes.add(new Rectangle(\"Papan\", 6, 4));\n        shapes.add(new Circle(\"Koin\", 3));\n        shapes.add(new Triangle(\"Segitiga\", 8, 5));\n        shapes.sort(Comparator.comparingDouble(Shape::area));\n        for (Shape s : shapes) {\n            System.out.println(s.describe());\n        }\n    }\n}\n",
+   "expected": "Segitiga luas 20.00\nPapan luas 24.00\nKoin luas 28.27",
+   "solusi": [
+    {
+     "file": "Circle.java",
+     "code": "public class Circle extends Shape {\n    private final double radius;\n\n    Circle(String name, double radius) {\n        super(name);\n        this.radius = radius;\n    }\n\n    @Override\n    double area() {\n        return Math.PI * radius * radius;\n    }\n}\n"
+    },
+    {
+     "file": "Rectangle.java",
+     "code": "public class Rectangle extends Shape {\n    private final double width;\n    private final double height;\n\n    Rectangle(String name, double width, double height) {\n        super(name);\n        this.width = width;\n        this.height = height;\n    }\n\n    @Override\n    double area() {\n        return width * height;\n    }\n}\n"
+    },
+    {
+     "file": "Shape.java",
+     "code": "public abstract class Shape {\n    private final String name;\n\n    Shape(String name) {\n        this.name = name;\n    }\n\n    String name() {\n        return name;\n    }\n\n    abstract double area();\n\n    String describe() {\n        return name + \" luas \" + String.format(\"%.2f\", area());\n    }\n}\n"
+    },
+    {
+     "file": "Triangle.java",
+     "code": "public class Triangle extends Shape {\n    private final double base;\n    private final double height;\n\n    Triangle(String name, double base, double height) {\n        super(name);\n        this.base = base;\n        this.height = height;\n    }\n\n    @Override\n    double area() {\n        return base * height / 2;\n    }\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "judul": "Rekening bank dengan kontrak",
+   "topik": "Design by Contract, enkapsulasi",
+   "waktu": 20,
+   "soal": "Buat kelas `BankAccount` dengan kontrak berikut:\n- Konstruktor `BankAccount(String owner, int openingBalance)`: precondition saldo awal tidak negatif, jika dilanggar lempar `IllegalArgumentException(\"saldo awal tidak boleh negatif\")`.\n- `deposit(int amount)`: precondition `amount > 0` (`IllegalArgumentException(\"jumlah setoran harus positif\")`).\n- `withdraw(int amount)`: precondition `amount > 0` (`IllegalArgumentException(\"jumlah penarikan harus positif\")`) dan `amount <= balance` (`IllegalStateException(\"saldo tidak cukup\")`).\n- Invariant: saldo tidak pernah negatif. Field harus `private`; saldo hanya bisa diubah lewat `deposit` dan `withdraw`.\n\nGunakan `Main` di bawah tanpa diubah.",
+   "hint": "Cek precondition di baris pertama method, sebelum mengubah state.",
+   "smells": "Field private + validasi di method = enkapsulasi dan invariant terjaga.",
+   "main": "public class Main {\n    public static void main(String[] args) {\n        BankAccount account = new BankAccount(\"Rina\", 100000);\n        account.deposit(50000);\n        System.out.println(account.balance());\n        try {\n            account.withdraw(200000);\n        } catch (IllegalStateException e) {\n            System.out.println(\"Ditolak: \" + e.getMessage());\n        }\n        try {\n            account.deposit(-10);\n        } catch (IllegalArgumentException e) {\n            System.out.println(\"Ditolak: \" + e.getMessage());\n        }\n        account.withdraw(30000);\n        System.out.println(account.balance());\n        try {\n            new BankAccount(\"Budi\", -1);\n        } catch (IllegalArgumentException e) {\n            System.out.println(\"Ditolak: \" + e.getMessage());\n        }\n    }\n}\n",
+   "expected": "150000\nDitolak: saldo tidak cukup\nDitolak: jumlah setoran harus positif\n120000\nDitolak: saldo awal tidak boleh negatif",
+   "solusi": [
+    {
+     "file": "BankAccount.java",
+     "code": "public class BankAccount {\n    private final String owner;\n    private int balance;\n\n    BankAccount(String owner, int openingBalance) {\n        if (openingBalance < 0) {\n            throw new IllegalArgumentException(\"saldo awal tidak boleh negatif\");\n        }\n        this.owner = owner;\n        this.balance = openingBalance;\n    }\n\n    void deposit(int amount) {\n        if (amount <= 0) {\n            throw new IllegalArgumentException(\"jumlah setoran harus positif\");\n        }\n        balance += amount;\n    }\n\n    void withdraw(int amount) {\n        if (amount <= 0) {\n            throw new IllegalArgumentException(\"jumlah penarikan harus positif\");\n        }\n        if (amount > balance) {\n            throw new IllegalStateException(\"saldo tidak cukup\");\n        }\n        balance -= amount;\n    }\n\n    int balance() {\n        return balance;\n    }\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "C4",
+   "judul": "Tarif parkir",
+   "topik": "Enum dengan perilaku (Replace Type Code with Enum)",
+   "waktu": 20,
+   "soal": "Hitung tarif parkir berdasarkan jenis kendaraan. **Tanpa** `if`/`switch` berdasarkan jenis kendaraan.\n\n| Jenis | Jam pertama | Tiap jam berikutnya | Batas harian |\n|---|---|---|---|\n| MOTOR | 2000 | 1000 | 8000 |\n| CAR | 5000 | 3000 | 25000 |\n\nBuat enum `VehicleType` yang menyimpan tarif dan method `int feeFor(int hours)`, serta kelas `ParkingFee` dengan method statis `calculate(VehicleType type, int hours)` yang melempar `IllegalArgumentException(\"durasi minimal 1 jam\")` bila `hours < 1`. Biaya tidak boleh melebihi batas harian.\n\nGunakan `Main` di bawah tanpa diubah.",
+   "hint": "fee = jamPertama + (jam - 1) * jamBerikutnya, lalu Math.min dengan batas harian.",
+   "smells": "Data tarif ikut berada di enum, jadi jenis kendaraan baru cukup satu konstanta baru.",
+   "main": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(ParkingFee.calculate(VehicleType.MOTOR, 1));\n        System.out.println(ParkingFee.calculate(VehicleType.MOTOR, 4));\n        System.out.println(ParkingFee.calculate(VehicleType.CAR, 1));\n        System.out.println(ParkingFee.calculate(VehicleType.CAR, 5));\n        System.out.println(ParkingFee.calculate(VehicleType.CAR, 12));\n    }\n}\n",
+   "expected": "2000\n5000\n5000\n17000\n25000",
+   "solusi": [
+    {
+     "file": "ParkingFee.java",
+     "code": "public class ParkingFee {\n    static int calculate(VehicleType type, int hours) {\n        if (hours < 1) {\n            throw new IllegalArgumentException(\"durasi minimal 1 jam\");\n        }\n        return type.feeFor(hours);\n    }\n}\n"
+    },
+    {
+     "file": "VehicleType.java",
+     "code": "public enum VehicleType {\n    MOTOR(2000, 1000, 8000),\n    CAR(5000, 3000, 25000);\n\n    private final int firstHour;\n    private final int nextHour;\n    private final int dailyCap;\n\n    VehicleType(int firstHour, int nextHour, int dailyCap) {\n        this.firstHour = firstHour;\n        this.nextHour = nextHour;\n        this.dailyCap = dailyCap;\n    }\n\n    int feeFor(int hours) {\n        int fee = firstHour + (hours - 1) * nextHour;\n        return Math.min(fee, dailyCap);\n    }\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "C5",
+   "judul": "Pegawai dan atasannya",
+   "topik": "Law of Demeter, Hide Delegate",
+   "waktu": 15,
+   "soal": "Seorang `Employee` berada di sebuah `Department`; setiap `Department` dipimpin satu `Manager`.\n\nBuat ketiga kelas agar `Main` bisa menampilkan nama atasan **tanpa rantai panjang** (`employee.department().manager().name()` dilarang). Tambahkan method perantara di `Employee`: `managerName()`, `departmentName()`, dan `describe()` yang menghasilkan `Rina (Penjualan) dipimpin Budi`.\n\nGunakan `Main` di bawah tanpa diubah.",
+   "hint": "Department menyediakan managerName(); Employee meneruskannya (Hide Delegate).",
+   "smells": "Pemanggil tidak perlu tahu struktur Department dan Manager.",
+   "main": "public class Main {\n    public static void main(String[] args) {\n        Manager manager = new Manager(\"Budi\");\n        Department sales = new Department(\"Penjualan\", manager);\n        Employee rina = new Employee(\"Rina\", sales);\n        System.out.println(rina.managerName());\n        System.out.println(rina.departmentName());\n        System.out.println(rina.describe());\n    }\n}\n",
+   "expected": "Budi\nPenjualan\nRina (Penjualan) dipimpin Budi",
+   "solusi": [
+    {
+     "file": "Department.java",
+     "code": "public class Department {\n    private final String name;\n    private final Manager manager;\n\n    Department(String name, Manager manager) {\n        this.name = name;\n        this.manager = manager;\n    }\n\n    String name() {\n        return name;\n    }\n\n    String managerName() {\n        return manager.name();\n    }\n}\n"
+    },
+    {
+     "file": "Employee.java",
+     "code": "public class Employee {\n    private final String name;\n    private final Department department;\n\n    Employee(String name, Department department) {\n        this.name = name;\n        this.department = department;\n    }\n\n    String managerName() {\n        return department.managerName();\n    }\n\n    String departmentName() {\n        return department.name();\n    }\n\n    String describe() {\n        return name + \" (\" + departmentName() + \") dipimpin \" + managerName();\n    }\n}\n"
+    },
+    {
+     "file": "Manager.java",
+     "code": "public class Manager {\n    private final String name;\n\n    Manager(String name) {\n        this.name = name;\n    }\n\n    String name() {\n        return name;\n    }\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "C6",
+   "judul": "Status pesanan",
+   "topik": "Enum, aturan transisi, state sederhana",
+   "waktu": 25,
+   "soal": "Pesanan memiliki status `NEW`, `PAID`, `SHIPPED`, `DONE`, `CANCELLED`. Transisi yang diizinkan:\n\n| Dari | Boleh ke |\n|---|---|\n| NEW | PAID, CANCELLED |\n| PAID | SHIPPED, CANCELLED |\n| SHIPPED | DONE |\n| DONE, CANCELLED | (tidak ada) |\n\nBuat enum `OrderStatus` dengan `canMoveTo(OrderStatus next)` dan kelas `Order` dengan `moveTo(OrderStatus next)` yang melempar `IllegalStateException` berisi pesan `ASAL tidak bisa menjadi TUJUAN` bila transisi tidak diizinkan.\n\nGunakan `Main` di bawah tanpa diubah.",
+   "hint": "Gunakan EnumSet untuk daftar status berikutnya.",
+   "smells": "Aturan transisi terkumpul di enum, bukan tersebar di if-else pada Order.",
+   "main": "public class Main {\n    public static void main(String[] args) {\n        Order order = new Order(\"PS-1\");\n        System.out.println(order.status());\n        order.moveTo(OrderStatus.PAID);\n        order.moveTo(OrderStatus.SHIPPED);\n        System.out.println(order.status());\n        try {\n            order.moveTo(OrderStatus.NEW);\n        } catch (IllegalStateException e) {\n            System.out.println(\"Ditolak: \" + e.getMessage());\n        }\n        order.moveTo(OrderStatus.DONE);\n        try {\n            order.moveTo(OrderStatus.CANCELLED);\n        } catch (IllegalStateException e) {\n            System.out.println(\"Ditolak: \" + e.getMessage());\n        }\n        System.out.println(order.status());\n    }\n}\n",
+   "expected": "NEW\nSHIPPED\nDitolak: SHIPPED tidak bisa menjadi NEW\nDitolak: DONE tidak bisa menjadi CANCELLED\nDONE",
+   "solusi": [
+    {
+     "file": "Order.java",
+     "code": "public class Order {\n    private final String id;\n    private OrderStatus status = OrderStatus.NEW;\n\n    Order(String id) {\n        this.id = id;\n    }\n\n    void moveTo(OrderStatus next) {\n        if (!status.canMoveTo(next)) {\n            throw new IllegalStateException(status + \" tidak bisa menjadi \" + next);\n        }\n        status = next;\n    }\n\n    OrderStatus status() {\n        return status;\n    }\n}\n"
+    },
+    {
+     "file": "OrderStatus.java",
+     "code": "import java.util.EnumSet;\nimport java.util.Set;\n\npublic enum OrderStatus {\n    NEW, PAID, SHIPPED, DONE, CANCELLED;\n\n    Set<OrderStatus> allowedNext() {\n        switch (this) {\n            case NEW:\n                return EnumSet.of(PAID, CANCELLED);\n            case PAID:\n                return EnumSet.of(SHIPPED, CANCELLED);\n            case SHIPPED:\n                return EnumSet.of(DONE);\n            default:\n                return EnumSet.noneOf(OrderStatus.class);\n        }\n    }\n\n    boolean canMoveTo(OrderStatus next) {\n        return allowedNext().contains(next);\n    }\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "C7",
+   "judul": "Printer dan scanner",
+   "topik": "Interface Segregation Principle",
+   "waktu": 20,
+   "soal": "Kantor punya printer biasa (hanya mencetak) dan perangkat multifungsi (mencetak dan memindai). Rancang antarmuka agar printer biasa **tidak dipaksa** punya method `scan`.\n\nBuat interface `Printer` (`String print(String document)`), interface `Scanner` (`String scan(String document)`), kelas `SimplePrinter(String model)`, `MultiFunctionDevice(String model)`, dan `Office` dengan `printReport(Printer, String)` serta `digitize(Scanner, String)` yang mencetak hasilnya ke layar.\n\nGunakan `Main` di bawah tanpa diubah.",
+   "hint": "MultiFunctionDevice implements Printer, Scanner (dua interface kecil).",
+   "smells": "Antarmuka kecil dan spesifik = ISP terpenuhi.",
+   "main": "public class Main {\n    public static void main(String[] args) {\n        Printer simple = new SimplePrinter(\"Epson\");\n        MultiFunctionDevice mfp = new MultiFunctionDevice(\"Canon\");\n        Office office = new Office();\n        office.printReport(simple, \"Laporan A\");\n        office.printReport(mfp, \"Laporan B\");\n        office.digitize(mfp, \"Kontrak\");\n    }\n}\n",
+   "expected": "Epson mencetak Laporan A\nCanon mencetak Laporan B\nCanon memindai Kontrak",
+   "solusi": [
+    {
+     "file": "MultiFunctionDevice.java",
+     "code": "public class MultiFunctionDevice implements Printer, Scanner {\n    private final String model;\n\n    MultiFunctionDevice(String model) {\n        this.model = model;\n    }\n\n    @Override\n    public String print(String document) {\n        return model + \" mencetak \" + document;\n    }\n\n    @Override\n    public String scan(String document) {\n        return model + \" memindai \" + document;\n    }\n}\n"
+    },
+    {
+     "file": "Office.java",
+     "code": "public class Office {\n    void printReport(Printer printer, String title) {\n        System.out.println(printer.print(title));\n    }\n\n    void digitize(Scanner scanner, String title) {\n        System.out.println(scanner.scan(title));\n    }\n}\n"
+    },
+    {
+     "file": "Printer.java",
+     "code": "public interface Printer {\n    String print(String document);\n}\n"
+    },
+    {
+     "file": "Scanner.java",
+     "code": "public interface Scanner {\n    String scan(String document);\n}\n"
+    },
+    {
+     "file": "SimplePrinter.java",
+     "code": "public class SimplePrinter implements Printer {\n    private final String model;\n\n    SimplePrinter(String model) {\n        this.model = model;\n    }\n\n    @Override\n    public String print(String document) {\n        return model + \" mencetak \" + document;\n    }\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "C8",
+   "judul": "Penyiar peringatan",
+   "topik": "Interface dan polimorfisme pada daftar objek",
+   "waktu": 20,
+   "soal": "Layanan peringatan harus mengirim pesan ke semua saluran: email, SMS, dan push notification. Saluran baru akan ditambah nanti, sehingga `AlertService` tidak boleh tahu jenis saluran.\n\nBuat interface `Notifier` dengan `String notify(String message)`, kelas `EmailNotifier(address)`, `SmsNotifier(number)`, `PushNotifier(deviceId)`, dan `AlertService(List<Notifier>)` dengan `broadcast(String)` (mencetak hasil tiap saluran) serta `sentCount()`.\n\nFormat keluaran: `Email ke <alamat>: <pesan>`, `SMS ke <nomor>: <pesan>`, `Push ke <id>: <pesan>`.\n\nGunakan `Main` di bawah tanpa diubah.",
+   "hint": "broadcast cukup melakukan loop dan memanggil notifier.notify(message).",
+   "smells": "DIP/OCP: AlertService bergantung pada abstraksi Notifier.",
+   "main": "import java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        AlertService service = new AlertService(List.of(\n                new EmailNotifier(\"rina@mail.com\"),\n                new SmsNotifier(\"0812\"),\n                new PushNotifier(\"device-7\")));\n        service.broadcast(\"Server restart pukul 22.00\");\n        System.out.println(service.sentCount());\n    }\n}\n",
+   "expected": "Email ke rina@mail.com: Server restart pukul 22.00\nSMS ke 0812: Server restart pukul 22.00\nPush ke device-7: Server restart pukul 22.00\n3",
+   "solusi": [
+    {
+     "file": "AlertService.java",
+     "code": "import java.util.List;\n\npublic class AlertService {\n    private final List<Notifier> notifiers;\n    private int sent = 0;\n\n    AlertService(List<Notifier> notifiers) {\n        this.notifiers = notifiers;\n    }\n\n    void broadcast(String message) {\n        for (Notifier notifier : notifiers) {\n            System.out.println(notifier.notify(message));\n            sent++;\n        }\n    }\n\n    int sentCount() {\n        return sent;\n    }\n}\n"
+    },
+    {
+     "file": "EmailNotifier.java",
+     "code": "public class EmailNotifier implements Notifier {\n    private final String address;\n\n    EmailNotifier(String address) {\n        this.address = address;\n    }\n\n    @Override\n    public String notify(String message) {\n        return \"Email ke \" + address + \": \" + message;\n    }\n}\n"
+    },
+    {
+     "file": "Notifier.java",
+     "code": "public interface Notifier {\n    String notify(String message);\n}\n"
+    },
+    {
+     "file": "PushNotifier.java",
+     "code": "public class PushNotifier implements Notifier {\n    private final String deviceId;\n\n    PushNotifier(String deviceId) {\n        this.deviceId = deviceId;\n    }\n\n    @Override\n    public String notify(String message) {\n        return \"Push ke \" + deviceId + \": \" + message;\n    }\n}\n"
+    },
+    {
+     "file": "SmsNotifier.java",
+     "code": "public class SmsNotifier implements Notifier {\n    private final String number;\n\n    SmsNotifier(String number) {\n        this.number = number;\n    }\n\n    @Override\n    public String notify(String message) {\n        return \"SMS ke \" + number + \": \" + message;\n    }\n}\n"
+    }
+   ]
+  }
+ ],
+ "refactor": [
+  {
+   "id": "R1",
+   "judul": "Laporan nilai mahasiswa",
+   "waktu": 40,
+   "smells": [
+    "Long Method",
+    "Data Clumps (array paralel)",
+    "Primitive Obsession (grade String)",
+    "Duplicate Code (rumus nilai)"
+   ],
+   "petunjuk": "Mulai dari Introduce Parameter Object (Student), lalu Replace Type Code with Enum (Grade), lalu Extract Method untuk baris laporan dan rata-rata.",
+   "kunci": "**Peta smell**\n- `print` 25 baris: Long Method.\n- Empat array paralel `names/midterm/finals/tasks` selalu bersama: Data Clumps (juga Long Parameter List bila ditambah satu lagi).\n- `grade` berupa `String` dan dibandingkan dengan `equals(\"D\")`: Primitive Obsession.\n- Rumus `(midterm*30 + finals*40 + tasks*30)/100` ditulis dua kali: Duplicate Code.\n\n**Langkah**\n1. Buat `record Student(name, midterm, finalExam, tasks)` dengan method `score()` (rumus satu kali, bobot jadi konstanta).\n2. Buat enum `Grade` dengan `of(int score)` dan `passed()`.\n3. Ubah `print` menerima `List<Student>`; ekstrak `line(student)` dan `average(students)`.\n4. Ubah `Main` agar membuat daftar `Student`.\n5. Bandingkan output (`fc before.txt after.txt`).",
+   "orig": [
+    {
+     "file": "GradeReport.java",
+     "code": "public class GradeReport {\n    void print(String[] names, int[] midterm, int[] finals, int[] tasks) {\n        for (int i = 0; i < names.length; i++) {\n            int score = (midterm[i] * 30 + finals[i] * 40 + tasks[i] * 30) / 100;\n            String grade;\n            if (score >= 85) {\n                grade = \"A\";\n            } else if (score >= 70) {\n                grade = \"B\";\n            } else if (score >= 55) {\n                grade = \"C\";\n            } else {\n                grade = \"D\";\n            }\n            String status;\n            if (grade.equals(\"D\")) {\n                status = \"TIDAK LULUS\";\n            } else {\n                status = \"LULUS\";\n            }\n            System.out.println(names[i] + \" | \" + score + \" | \" + grade + \" | \" + status);\n        }\n        int total = 0;\n        for (int i = 0; i < names.length; i++) {\n            total += (midterm[i] * 30 + finals[i] * 40 + tasks[i] * 30) / 100;\n        }\n        System.out.println(\"Rata-rata: \" + total / names.length);\n    }\n}\n"
+    },
+    {
+     "file": "Main.java",
+     "code": "public class Main {\n    public static void main(String[] args) {\n        String[] names = {\"Rina\", \"Budi\", \"Sari\", \"Tono\"};\n        int[] midterm = {90, 60, 75, 40};\n        int[] finals = {88, 70, 80, 50};\n        int[] tasks = {95, 65, 70, 45};\n        new GradeReport().print(names, midterm, finals, tasks);\n    }\n}\n"
+    }
+   ],
+   "before": "Rina | 90 | A | LULUS\nBudi | 65 | C | LULUS\nSari | 75 | B | LULUS\nTono | 45 | D | TIDAK LULUS\nRata-rata: 68",
+   "sol": [
+    {
+     "file": "Grade.java",
+     "code": "public enum Grade {\n    A, B, C, D;\n\n    static Grade of(int score) {\n        if (score >= 85) {\n            return A;\n        }\n        if (score >= 70) {\n            return B;\n        }\n        if (score >= 55) {\n            return C;\n        }\n        return D;\n    }\n\n    boolean passed() {\n        return this != D;\n    }\n}\n"
+    },
+    {
+     "file": "GradeReport.java",
+     "code": "import java.util.List;\n\npublic class GradeReport {\n    void print(List<Student> students) {\n        for (Student student : students) {\n            System.out.println(line(student));\n        }\n        System.out.println(\"Rata-rata: \" + average(students));\n    }\n\n    private String line(Student student) {\n        Grade grade = student.grade();\n        String status = grade.passed() ? \"LULUS\" : \"TIDAK LULUS\";\n        return student.name() + \" | \" + student.score() + \" | \" + grade + \" | \" + status;\n    }\n\n    private int average(List<Student> students) {\n        int total = 0;\n        for (Student student : students) {\n            total += student.score();\n        }\n        return total / students.size();\n    }\n}\n"
+    },
+    {
+     "file": "Main.java",
+     "code": "import java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<Student> students = List.of(\n                new Student(\"Rina\", 90, 88, 95),\n                new Student(\"Budi\", 60, 70, 65),\n                new Student(\"Sari\", 75, 80, 70),\n                new Student(\"Tono\", 40, 50, 45));\n        new GradeReport().print(students);\n    }\n}\n"
+    },
+    {
+     "file": "Student.java",
+     "code": "public record Student(String name, int midterm, int finalExam, int tasks) {\n    private static final int MIDTERM_WEIGHT = 30;\n    private static final int FINAL_WEIGHT = 40;\n    private static final int TASKS_WEIGHT = 30;\n\n    int score() {\n        return (midterm * MIDTERM_WEIGHT + finalExam * FINAL_WEIGHT + tasks * TASKS_WEIGHT) / 100;\n    }\n\n    Grade grade() {\n        return Grade.of(score());\n    }\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "R2",
+   "judul": "Ongkos kirim",
+   "waktu": 30,
+   "smells": [
+    "Switch Statement (tiga method dengan switch yang sama)",
+    "Primitive Obsession (kode layanan String)"
+   ],
+   "petunjuk": "Replace Type Code with Enum, tempatkan data per layanan di konstanta enum. Pertahankan pesan galat untuk kode tidak dikenal.",
+   "kunci": "**Peta smell**\n- `cost`, `eta`, `label` memiliki `switch` yang sama pada `type`: Switch Statement. Layanan baru berarti mengedit tiga tempat.\n- `type` berupa `String` sehingga salah ketik baru ketahuan saat jalan: Primitive Obsession.\n\n**Langkah**\n1. Buat enum `ShippingService` dengan konstanta `REGULAR`, `EXPRESS`, `SAMEDAY` yang membawa `label`, `base`, `perKg`, `eta`.\n2. Tambah method `cost(int weightKg)`, `label()`, `eta()`.\n3. Tambah `static fromCode(String)` yang melempar `IllegalArgumentException(\"Layanan tidak dikenal.\")` untuk kode asing, agar pesan tetap sama.\n4. Hapus kelas `Shipping`; sesuaikan `Main`.\n5. Bandingkan output.",
+   "orig": [
+    {
+     "file": "Main.java",
+     "code": "public class Main {\n    public static void main(String[] args) {\n        Shipping shipping = new Shipping();\n        for (String type : new String[] {\"REGULAR\", \"EXPRESS\", \"SAMEDAY\", \"DRONE\"}) {\n            try {\n                System.out.println(shipping.label(type) + \" | Rp\" + shipping.cost(type, 3)\n                        + \" | \" + shipping.eta(type));\n            } catch (IllegalArgumentException e) {\n                System.out.println(\"GAGAL: \" + e.getMessage());\n            }\n        }\n    }\n}\n"
+    },
+    {
+     "file": "Shipping.java",
+     "code": "public class Shipping {\n    int cost(String type, int weightKg) {\n        switch (type) {\n            case \"REGULAR\":\n                return 8000 + weightKg * 2000;\n            case \"EXPRESS\":\n                return 15000 + weightKg * 4000;\n            case \"SAMEDAY\":\n                return 30000 + weightKg * 6000;\n            default:\n                throw new IllegalArgumentException(\"Layanan tidak dikenal.\");\n        }\n    }\n\n    String eta(String type) {\n        switch (type) {\n            case \"REGULAR\":\n                return \"3-5 hari\";\n            case \"EXPRESS\":\n                return \"1-2 hari\";\n            case \"SAMEDAY\":\n                return \"hari ini\";\n            default:\n                throw new IllegalArgumentException(\"Layanan tidak dikenal.\");\n        }\n    }\n\n    String label(String type) {\n        switch (type) {\n            case \"REGULAR\":\n                return \"Reguler\";\n            case \"EXPRESS\":\n                return \"Ekspres\";\n            case \"SAMEDAY\":\n                return \"Same Day\";\n            default:\n                throw new IllegalArgumentException(\"Layanan tidak dikenal.\");\n        }\n    }\n}\n"
+    }
+   ],
+   "before": "Reguler | Rp14000 | 3-5 hari\nEkspres | Rp27000 | 1-2 hari\nSame Day | Rp48000 | hari ini\nGAGAL: Layanan tidak dikenal.",
+   "sol": [
+    {
+     "file": "Main.java",
+     "code": "public class Main {\n    public static void main(String[] args) {\n        for (String code : new String[] {\"REGULAR\", \"EXPRESS\", \"SAMEDAY\", \"DRONE\"}) {\n            try {\n                ShippingService service = ShippingService.fromCode(code);\n                System.out.println(service.label() + \" | Rp\" + service.cost(3)\n                        + \" | \" + service.eta());\n            } catch (IllegalArgumentException e) {\n                System.out.println(\"GAGAL: \" + e.getMessage());\n            }\n        }\n    }\n}\n"
+    },
+    {
+     "file": "ShippingService.java",
+     "code": "public enum ShippingService {\n    REGULAR(\"Reguler\", 8000, 2000, \"3-5 hari\"),\n    EXPRESS(\"Ekspres\", 15000, 4000, \"1-2 hari\"),\n    SAMEDAY(\"Same Day\", 30000, 6000, \"hari ini\");\n\n    private final String label;\n    private final int base;\n    private final int perKg;\n    private final String eta;\n\n    ShippingService(String label, int base, int perKg, String eta) {\n        this.label = label;\n        this.base = base;\n        this.perKg = perKg;\n        this.eta = eta;\n    }\n\n    static ShippingService fromCode(String code) {\n        for (ShippingService service : values()) {\n            if (service.name().equals(code)) {\n                return service;\n            }\n        }\n        throw new IllegalArgumentException(\"Layanan tidak dikenal.\");\n    }\n\n    String label() {\n        return label;\n    }\n\n    int cost(int weightKg) {\n        return base + weightKg * perKg;\n    }\n\n    String eta() {\n        return eta;\n    }\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "R3",
+   "judul": "Pajak dan biaya layanan",
+   "waktu": 30,
+   "smells": [
+    "Shotgun Surgery",
+    "Duplicate Code",
+    "Magic Number"
+   ],
+   "petunjuk": "Cari angka 10 dan 5 di semua kelas. Kumpulkan di satu kelas kebijakan.",
+   "kunci": "**Peta smell**\n- Aturan pajak 10 persen dan layanan 5 persen tersebar di `Invoice`, `Receipt`, dan `Report`. Mengubah tarif berarti mengedit tiga kelas: Shotgun Surgery.\n- Rumus `price + price*10/100 + price*5/100` diulang: Duplicate Code.\n- Angka 10 dan 5 tanpa nama: Magic Number.\n\n**Langkah**\n1. Buat `ChargePolicy` dengan konstanta `TAX_PERCENT = 10`, `SERVICE_PERCENT = 5`, method `tax`, `service`, `withCharges`.\n2. Ubah `Invoice`, `Receipt`, `Report` menerima `ChargePolicy` lewat konstruktor dan memakainya.\n3. Ubah `Main` membuat satu `ChargePolicy` yang dibagikan.\n4. Bandingkan output. Pastikan urutan operasi (`amount * persen / 100`) tidak berubah agar pembulatan sama.",
+   "orig": [
+    {
+     "file": "Invoice.java",
+     "code": "public class Invoice {\n    int total(int subtotal) {\n        int tax = subtotal * 10 / 100;\n        int service = subtotal * 5 / 100;\n        return subtotal + tax + service;\n    }\n}\n"
+    },
+    {
+     "file": "Main.java",
+     "code": "import java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(new Invoice().total(200000));\n        System.out.println(new Receipt().line(\"Nasi Goreng\", 30000));\n        System.out.println(new Report().summary(List.of(200000, 50000, 125000)));\n    }\n}\n"
+    },
+    {
+     "file": "Receipt.java",
+     "code": "public class Receipt {\n    String line(String item, int price) {\n        return item + \": Rp\" + (price + price * 10 / 100 + price * 5 / 100);\n    }\n}\n"
+    },
+    {
+     "file": "Report.java",
+     "code": "import java.util.List;\n\npublic class Report {\n    String summary(List<Integer> subtotals) {\n        int tax = 0;\n        int service = 0;\n        for (int subtotal : subtotals) {\n            tax += subtotal * 10 / 100;\n            service += subtotal * 5 / 100;\n        }\n        return \"Pajak Rp\" + tax + \", layanan Rp\" + service;\n    }\n}\n"
+    }
+   ],
+   "before": "230000\nNasi Goreng: Rp34500\nPajak Rp37500, layanan Rp18750",
+   "sol": [
+    {
+     "file": "ChargePolicy.java",
+     "code": "public class ChargePolicy {\n    private static final int TAX_PERCENT = 10;\n    private static final int SERVICE_PERCENT = 5;\n\n    int tax(int amount) {\n        return amount * TAX_PERCENT / 100;\n    }\n\n    int service(int amount) {\n        return amount * SERVICE_PERCENT / 100;\n    }\n\n    int withCharges(int amount) {\n        return amount + tax(amount) + service(amount);\n    }\n}\n"
+    },
+    {
+     "file": "Invoice.java",
+     "code": "public class Invoice {\n    private final ChargePolicy charges;\n\n    Invoice(ChargePolicy charges) {\n        this.charges = charges;\n    }\n\n    int total(int subtotal) {\n        return charges.withCharges(subtotal);\n    }\n}\n"
+    },
+    {
+     "file": "Main.java",
+     "code": "import java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        ChargePolicy charges = new ChargePolicy();\n        System.out.println(new Invoice(charges).total(200000));\n        System.out.println(new Receipt(charges).line(\"Nasi Goreng\", 30000));\n        System.out.println(new Report(charges).summary(List.of(200000, 50000, 125000)));\n    }\n}\n"
+    },
+    {
+     "file": "Receipt.java",
+     "code": "public class Receipt {\n    private final ChargePolicy charges;\n\n    Receipt(ChargePolicy charges) {\n        this.charges = charges;\n    }\n\n    String line(String item, int price) {\n        return item + \": Rp\" + charges.withCharges(price);\n    }\n}\n"
+    },
+    {
+     "file": "Report.java",
+     "code": "import java.util.List;\n\npublic class Report {\n    private final ChargePolicy charges;\n\n    Report(ChargePolicy charges) {\n        this.charges = charges;\n    }\n\n    String summary(List<Integer> subtotals) {\n        int tax = 0;\n        int service = 0;\n        for (int subtotal : subtotals) {\n            tax += charges.tax(subtotal);\n            service += charges.service(subtotal);\n        }\n        return \"Pajak Rp\" + tax + \", layanan Rp\" + service;\n    }\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "R4",
+   "judul": "Tagihan hotel",
+   "waktu": 40,
+   "smells": [
+    "Feature Envy",
+    "Message Chains",
+    "Inappropriate Intimacy (field Booking terbuka)",
+    "Middle Man (FrontDesk)"
+   ],
+   "petunjuk": "Cari method yang paling banyak memakai data kelas lain. Satu per satu: Move Method, Hide Delegate, Encapsulate Field, Remove Middle Man.",
+   "kunci": "**Peta smell**\n- `BillingService.roomCharge` dan `invoiceLine` memakai data `Booking` (nights, room, guest) hampir seluruhnya: Feature Envy.\n- `booking.room.type().ratePerNight()` dan `booking.room.type().name()`: Message Chains.\n- Field `Booking` tidak private dan dibaca langsung dari luar: Inappropriate Intimacy.\n- `FrontDesk` hanya meneruskan ke `BillingService`: Middle Man.\n\n**Langkah**\n1. Tambah `Room.rate()` dan `Room.typeName()` (Hide Delegate).\n2. Pindahkan `roomCharge` menjadi `Booking.charge()` dan `invoiceLine` menjadi `Booking.invoiceLine()` (Move Method).\n3. Jadikan field `Booking` `private final` (Encapsulate Field).\n4. Ubah `BillingService.total` memakai `booking.charge()`.\n5. Hapus `FrontDesk`; `Main` memanggil `Booking` dan `BillingService` langsung (Remove Middle Man).\n6. Bandingkan output.",
+   "orig": [
+    {
+     "file": "BillingService.java",
+     "code": "import java.util.List;\n\npublic class BillingService {\n    int roomCharge(Booking booking) {\n        return booking.nights * booking.room.type().ratePerNight();\n    }\n\n    String invoiceLine(Booking booking) {\n        return booking.guest.name() + \" kamar \" + booking.room.number()\n                + \" (\" + booking.room.type().name() + \") Rp\" + roomCharge(booking);\n    }\n\n    int total(List<Booking> bookings) {\n        int sum = 0;\n        for (Booking booking : bookings) {\n            sum += roomCharge(booking);\n        }\n        return sum;\n    }\n}\n"
+    },
+    {
+     "file": "Booking.java",
+     "code": "public class Booking {\n    Guest guest;\n    Room room;\n    int nights;\n\n    Booking(Guest guest, Room room, int nights) {\n        this.guest = guest;\n        this.room = room;\n        this.nights = nights;\n    }\n}\n"
+    },
+    {
+     "file": "FrontDesk.java",
+     "code": "import java.util.List;\n\npublic class FrontDesk {\n    private final BillingService billing;\n\n    FrontDesk(BillingService billing) {\n        this.billing = billing;\n    }\n\n    String line(Booking booking) {\n        return billing.invoiceLine(booking);\n    }\n\n    int total(List<Booking> bookings) {\n        return billing.total(bookings);\n    }\n}\n"
+    },
+    {
+     "file": "Guest.java",
+     "code": "public record Guest(String name) {\n}\n"
+    },
+    {
+     "file": "Main.java",
+     "code": "import java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        FrontDesk desk = new FrontDesk(new BillingService());\n        RoomType deluxe = new RoomType(\"Deluxe\", 600000);\n        RoomType standard = new RoomType(\"Standard\", 350000);\n        Booking first = new Booking(new Guest(\"Rina\"), new Room(101, deluxe), 2);\n        Booking second = new Booking(new Guest(\"Budi\"), new Room(205, standard), 3);\n        System.out.println(desk.line(first));\n        System.out.println(desk.line(second));\n        System.out.println(\"Total Rp\" + desk.total(List.of(first, second)));\n    }\n}\n"
+    },
+    {
+     "file": "Room.java",
+     "code": "public record Room(int number, RoomType type) {\n}\n"
+    },
+    {
+     "file": "RoomType.java",
+     "code": "public record RoomType(String name, int ratePerNight) {\n}\n"
+    }
+   ],
+   "before": "Rina kamar 101 (Deluxe) Rp1200000\nBudi kamar 205 (Standard) Rp1050000\nTotal Rp2250000",
+   "sol": [
+    {
+     "file": "BillingService.java",
+     "code": "import java.util.List;\n\npublic class BillingService {\n    int total(List<Booking> bookings) {\n        int sum = 0;\n        for (Booking booking : bookings) {\n            sum += booking.charge();\n        }\n        return sum;\n    }\n}\n"
+    },
+    {
+     "file": "Booking.java",
+     "code": "public class Booking {\n    private final Guest guest;\n    private final Room room;\n    private final int nights;\n\n    Booking(Guest guest, Room room, int nights) {\n        this.guest = guest;\n        this.room = room;\n        this.nights = nights;\n    }\n\n    int charge() {\n        return nights * room.rate();\n    }\n\n    String invoiceLine() {\n        return guest.name() + \" kamar \" + room.number() + \" (\" + room.typeName() + \") Rp\" + charge();\n    }\n}\n"
+    },
+    {
+     "file": "Guest.java",
+     "code": "public record Guest(String name) {\n}\n"
+    },
+    {
+     "file": "Main.java",
+     "code": "import java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        BillingService billing = new BillingService();\n        RoomType deluxe = new RoomType(\"Deluxe\", 600000);\n        RoomType standard = new RoomType(\"Standard\", 350000);\n        Booking first = new Booking(new Guest(\"Rina\"), new Room(101, deluxe), 2);\n        Booking second = new Booking(new Guest(\"Budi\"), new Room(205, standard), 3);\n        System.out.println(first.invoiceLine());\n        System.out.println(second.invoiceLine());\n        System.out.println(\"Total Rp\" + billing.total(List.of(first, second)));\n    }\n}\n"
+    },
+    {
+     "file": "Room.java",
+     "code": "public record Room(int number, RoomType type) {\n    int rate() {\n        return type.ratePerNight();\n    }\n\n    String typeName() {\n        return type.name();\n    }\n}\n"
+    },
+    {
+     "file": "RoomType.java",
+     "code": "public record RoomType(String name, int ratePerNight) {\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "R5",
+   "judul": "Burung dan kebun binatang",
+   "waktu": 35,
+   "smells": [
+    "Refused Bequest (Penguin.fly)",
+    "Switch/instanceof di Zoo.showTime",
+    "Temporary Field (running)"
+   ],
+   "petunjuk": "Pisahkan kemampuan terbang ke kelas sendiri. Biarkan tiap burung menentukan tampilannya sendiri. Variabel sementara menjadi lokal.",
+   "kunci": "**Peta smell**\n- `Penguin extends Bird` tetapi `fly()` melempar `UnsupportedOperationException`: Refused Bequest (melanggar LSP).\n- `Zoo.showTime` memakai `instanceof Penguin` dan cast: bau akibat desain di atas, juga mirip Switch Statement.\n- Field `running` di `Zoo` hanya bermakna saat `dailyReport` berjalan: Temporary Field.\n\n**Langkah**\n1. `Bird` menjadi abstrak dengan `show()` abstrak; `fly()` dipindah ke `FlyingBird extends Bird`.\n2. `Sparrow extends FlyingBird`; `Penguin extends Bird` dengan `swim()`.\n3. `show()` di `FlyingBird` memanggil `fly()`, di `Penguin` memanggil `swim()`.\n4. `Zoo.showTime` cukup memanggil `bird.show()`.\n5. Ganti field `running` menjadi variabel lokal `total` di `dailyReport` dan hapus `addPortion`.\n6. Bandingkan output.",
+   "orig": [
+    {
+     "file": "Bird.java",
+     "code": "public class Bird {\n    private final String name;\n\n    Bird(String name) {\n        this.name = name;\n    }\n\n    String name() {\n        return name;\n    }\n\n    String fly() {\n        return name + \" terbang\";\n    }\n}\n"
+    },
+    {
+     "file": "Main.java",
+     "code": "import java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        Zoo zoo = new Zoo();\n        List<Bird> birds = List.of(new Sparrow(\"Pipit\"), new Penguin(\"Pinguin\"), new Sparrow(\"Gelatik\"));\n        System.out.println(zoo.showTime(birds));\n        System.out.println(zoo.dailyReport(birds, 30));\n    }\n}\n"
+    },
+    {
+     "file": "Penguin.java",
+     "code": "public class Penguin extends Bird {\n    Penguin(String name) {\n        super(name);\n    }\n\n    @Override\n    String fly() {\n        throw new UnsupportedOperationException(\"Pinguin tidak bisa terbang\");\n    }\n\n    String swim() {\n        return name() + \" berenang\";\n    }\n}\n"
+    },
+    {
+     "file": "Sparrow.java",
+     "code": "public class Sparrow extends Bird {\n    Sparrow(String name) {\n        super(name);\n    }\n}\n"
+    },
+    {
+     "file": "Zoo.java",
+     "code": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Zoo {\n    private int running;\n\n    String showTime(List<Bird> birds) {\n        List<String> lines = new ArrayList<>();\n        for (Bird bird : birds) {\n            if (bird instanceof Penguin) {\n                lines.add(((Penguin) bird).swim());\n            } else {\n                lines.add(bird.fly());\n            }\n        }\n        return String.join(\"\\n\", lines);\n    }\n\n    String dailyReport(List<Bird> birds, int gramsEach) {\n        running = 0;\n        List<String> lines = new ArrayList<>();\n        for (Bird bird : birds) {\n            addPortion(gramsEach);\n            lines.add(bird.name() + \" \" + gramsEach + \" g\");\n        }\n        lines.add(\"Total pakan \" + running + \" g\");\n        return String.join(\"\\n\", lines);\n    }\n\n    private void addPortion(int grams) {\n        running += grams;\n    }\n}\n"
+    }
+   ],
+   "before": "Pipit terbang\nPinguin berenang\nGelatik terbang\nPipit 30 g\nPinguin 30 g\nGelatik 30 g\nTotal pakan 90 g",
+   "sol": [
+    {
+     "file": "Bird.java",
+     "code": "public abstract class Bird {\n    private final String name;\n\n    Bird(String name) {\n        this.name = name;\n    }\n\n    String name() {\n        return name;\n    }\n\n    abstract String show();\n}\n"
+    },
+    {
+     "file": "FlyingBird.java",
+     "code": "public abstract class FlyingBird extends Bird {\n    FlyingBird(String name) {\n        super(name);\n    }\n\n    String fly() {\n        return name() + \" terbang\";\n    }\n\n    @Override\n    String show() {\n        return fly();\n    }\n}\n"
+    },
+    {
+     "file": "Main.java",
+     "code": "import java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        Zoo zoo = new Zoo();\n        List<Bird> birds = List.of(new Sparrow(\"Pipit\"), new Penguin(\"Pinguin\"), new Sparrow(\"Gelatik\"));\n        System.out.println(zoo.showTime(birds));\n        System.out.println(zoo.dailyReport(birds, 30));\n    }\n}\n"
+    },
+    {
+     "file": "Penguin.java",
+     "code": "public class Penguin extends Bird {\n    Penguin(String name) {\n        super(name);\n    }\n\n    String swim() {\n        return name() + \" berenang\";\n    }\n\n    @Override\n    String show() {\n        return swim();\n    }\n}\n"
+    },
+    {
+     "file": "Sparrow.java",
+     "code": "public class Sparrow extends FlyingBird {\n    Sparrow(String name) {\n        super(name);\n    }\n}\n"
+    },
+    {
+     "file": "Zoo.java",
+     "code": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Zoo {\n    String showTime(List<Bird> birds) {\n        List<String> lines = new ArrayList<>();\n        for (Bird bird : birds) {\n            lines.add(bird.show());\n        }\n        return String.join(\"\\n\", lines);\n    }\n\n    String dailyReport(List<Bird> birds, int gramsEach) {\n        int total = 0;\n        List<String> lines = new ArrayList<>();\n        for (Bird bird : birds) {\n            total += gramsEach;\n            lines.add(bird.name() + \" \" + gramsEach + \" g\");\n        }\n        lines.add(\"Total pakan \" + total + \" g\");\n        return String.join(\"\\n\", lines);\n    }\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "R6",
+   "judul": "Peminjaman alat laboratorium",
+   "waktu": 40,
+   "smells": [
+    "Comments",
+    "Duplicate Code (ambang stok < 3)",
+    "Data Class (Equipment)",
+    "Dead Code",
+    "Lazy Class (Formatter)",
+    "Speculative Generality (Reporter)"
+   ],
+   "petunjuk": "Dua smell paling cepat: hapus yang tidak dipakai (dead code), lalu gabungkan yang tidak perlu (lazy class, hierarki spekulatif).",
+   "kunci": "**Peta smell**\n- Komentar `// meminjam alat`, `// cek apakah stok cukup`, `// alat yang stoknya kurang dari 3`: Comments (nama sudah cukup jelas bila diperbaiki).\n- Ambang `< 3` ditulis di `LabService.low()` dan `TextReporter.render`: Duplicate Code.\n- `Equipment` hanya getter/setter: Data Class.\n- `lastUser`, `oldReport()`, parameter `reason`, parameter `color`, `Reporter.init()`: Dead Code.\n- `Formatter.wrap` hanya `\"[\" + text + \"]\"`: Lazy Class.\n- `Reporter` abstrak dengan satu turunan dan hook kosong: Speculative Generality.\n\n**Langkah**\n1. Hapus `lastUser`, `oldReport`, parameter `reason`, parameter `color`, hook `init`.\n2. Tambah `Equipment.isLow()` dan `Equipment.borrow(int)`; hapus setter.\n3. `Lab.lowStock()` dan laporan memakai `isLow()`.\n4. Inline `Formatter.wrap` ke `LabReport`; hapus `Formatter`.\n5. Gabungkan `Reporter` + `TextReporter` menjadi `LabReport`.\n6. Hapus komentar yang kini tidak perlu.\n7. Bandingkan output.",
+   "orig": [
+    {
+     "file": "Equipment.java",
+     "code": "public class Equipment {\n    private String name;\n    private int stock;\n\n    Equipment(String name, int stock) {\n        this.name = name;\n        this.stock = stock;\n    }\n\n    String getName() {\n        return name;\n    }\n\n    void setName(String name) {\n        this.name = name;\n    }\n\n    int getStock() {\n        return stock;\n    }\n\n    void setStock(int stock) {\n        this.stock = stock;\n    }\n}\n"
+    },
+    {
+     "file": "Formatter.java",
+     "code": "public class Formatter {\n    static String wrap(String text) {\n        return \"[\" + text + \"]\";\n    }\n}\n"
+    },
+    {
+     "file": "LabService.java",
+     "code": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class LabService {\n    private final List<Equipment> list = new ArrayList<>();\n    private String lastUser;\n\n    void add(Equipment e) {\n        list.add(e);\n    }\n\n    // meminjam alat dari lab\n    boolean borrow(Equipment e, int n, String reason) {\n        // cek apakah stok cukup\n        if (e.getStock() >= n) {\n            e.setStock(e.getStock() - n);\n            return true;\n        }\n        return false;\n    }\n\n    // alat yang stoknya kurang dari 3\n    List<Equipment> low() {\n        List<Equipment> result = new ArrayList<>();\n        for (Equipment e : list) {\n            if (e.getStock() < 3) {\n                result.add(e);\n            }\n        }\n        return result;\n    }\n\n    String oldReport() {\n        return \"laporan lama\";\n    }\n\n    List<Equipment> all() {\n        return list;\n    }\n}\n"
+    },
+    {
+     "file": "Main.java",
+     "code": "public class Main {\n    public static void main(String[] args) {\n        LabService lab = new LabService();\n        Equipment osc = new Equipment(\"Osiloskop\", 5);\n        Equipment multi = new Equipment(\"Multimeter\", 3);\n        Equipment solder = new Equipment(\"Solder\", 2);\n        lab.add(osc);\n        lab.add(multi);\n        lab.add(solder);\n\n        System.out.println(lab.borrow(osc, 3, \"praktikum\")\n                ? \"Pinjam Osiloskop x3 berhasil\" : \"Pinjam Osiloskop x3 gagal\");\n        System.out.println(lab.borrow(solder, 5, \"proyek\")\n                ? \"Pinjam Solder x5 berhasil\" : \"Pinjam Solder x5 gagal\");\n        System.out.println(new TextReporter().render(lab.all(), true));\n        for (Equipment e : lab.low()) {\n            System.out.println(\"Menipis: \" + e.getName());\n        }\n    }\n}\n"
+    },
+    {
+     "file": "Reporter.java",
+     "code": "import java.util.List;\n\npublic abstract class Reporter {\n    // dipanggil sebelum render, untuk format lain nanti\n    protected void init() {\n    }\n\n    abstract String render(List<Equipment> items, boolean color);\n}\n"
+    },
+    {
+     "file": "TextReporter.java",
+     "code": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class TextReporter extends Reporter {\n    @Override\n    String render(List<Equipment> items, boolean color) {\n        List<String> lines = new ArrayList<>();\n        for (Equipment e : items) {\n            String line = Formatter.wrap(e.getName()) + \" \" + e.getStock();\n            if (e.getStock() < 3) {\n                line += \" !\";\n            }\n            lines.add(line);\n        }\n        return String.join(\"\\n\", lines);\n    }\n}\n"
+    }
+   ],
+   "before": "Pinjam Osiloskop x3 berhasil\nPinjam Solder x5 gagal\n[Osiloskop] 2 !\n[Multimeter] 3\n[Solder] 2 !\nMenipis: Osiloskop\nMenipis: Solder",
+   "sol": [
+    {
+     "file": "Equipment.java",
+     "code": "public class Equipment {\n    private static final int LOW_LIMIT = 3;\n    private final String name;\n    private int stock;\n\n    Equipment(String name, int stock) {\n        this.name = name;\n        this.stock = stock;\n    }\n\n    String name() {\n        return name;\n    }\n\n    int stock() {\n        return stock;\n    }\n\n    boolean isLow() {\n        return stock < LOW_LIMIT;\n    }\n\n    boolean borrow(int amount) {\n        if (stock < amount) {\n            return false;\n        }\n        stock -= amount;\n        return true;\n    }\n}\n"
+    },
+    {
+     "file": "Lab.java",
+     "code": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Lab {\n    private final List<Equipment> equipment = new ArrayList<>();\n\n    void add(Equipment item) {\n        equipment.add(item);\n    }\n\n    List<Equipment> lowStock() {\n        List<Equipment> low = new ArrayList<>();\n        for (Equipment item : equipment) {\n            if (item.isLow()) {\n                low.add(item);\n            }\n        }\n        return low;\n    }\n\n    List<Equipment> all() {\n        return equipment;\n    }\n}\n"
+    },
+    {
+     "file": "LabReport.java",
+     "code": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class LabReport {\n    String render(List<Equipment> items) {\n        List<String> lines = new ArrayList<>();\n        for (Equipment item : items) {\n            String line = \"[\" + item.name() + \"] \" + item.stock();\n            if (item.isLow()) {\n                line += \" !\";\n            }\n            lines.add(line);\n        }\n        return String.join(\"\\n\", lines);\n    }\n}\n"
+    },
+    {
+     "file": "Main.java",
+     "code": "public class Main {\n    public static void main(String[] args) {\n        Lab lab = new Lab();\n        Equipment osc = new Equipment(\"Osiloskop\", 5);\n        Equipment multi = new Equipment(\"Multimeter\", 3);\n        Equipment solder = new Equipment(\"Solder\", 2);\n        lab.add(osc);\n        lab.add(multi);\n        lab.add(solder);\n\n        System.out.println(osc.borrow(3)\n                ? \"Pinjam Osiloskop x3 berhasil\" : \"Pinjam Osiloskop x3 gagal\");\n        System.out.println(solder.borrow(5)\n                ? \"Pinjam Solder x5 berhasil\" : \"Pinjam Solder x5 gagal\");\n        System.out.println(new LabReport().render(lab.all()));\n        for (Equipment item : lab.lowStock()) {\n            System.out.println(\"Menipis: \" + item.name());\n        }\n    }\n}\n"
+    }
+   ]
+  }
+ ],
+ "diagram": [
+  {
+   "id": "D1",
+   "judul": "Diskon keranjang (dari kode)",
+   "jenis": "dari kode",
+   "soal": "Buat class diagram dari kode berikut (sertakan atribut, method, dan relasi).\n\n```java\npublic interface Discount { int apply(int amount); }\npublic class NoDiscount implements Discount { ... }\npublic class PercentDiscount implements Discount {\n    private final int percent;\n    PercentDiscount(int percent) { ... }\n    public int apply(int amount) { ... }\n}\npublic class FlatDiscount implements Discount {\n    private final int off;\n    private final int minimum;\n    public int apply(int amount) { ... }\n}\npublic class Cart {\n    private final List<Integer> prices;\n    void add(String name, int price) { ... }\n    int total(Discount discount) { ... }\n}\n```",
+   "mmd": "classDiagram\n    class Discount {\n        <<interface>>\n        +apply(int) int\n    }\n    class NoDiscount {\n        +apply(int) int\n    }\n    class PercentDiscount {\n        -int percent\n        +apply(int) int\n    }\n    class FlatDiscount {\n        -int off\n        -int minimum\n        +apply(int) int\n    }\n    class Cart {\n        -List~Integer~ prices\n        +add(String, int) void\n        +total(Discount) int\n    }\n    Discount <|.. NoDiscount\n    Discount <|.. PercentDiscount\n    Discount <|.. FlatDiscount\n    Cart ..> Discount : memakai",
+   "catatan": "Cart tidak menyimpan Discount sebagai field; Discount hanya parameter method, jadi relasinya dependency (..>), bukan asosiasi."
+  },
+  {
+   "id": "D2",
+   "judul": "Bentuk geometri (dari kode)",
+   "jenis": "dari kode",
+   "soal": "Buat class diagram dari kode berikut.\n\n```java\npublic abstract class Shape {\n    private final String name;\n    String name() { ... }\n    abstract double area();\n    String describe() { ... }\n}\npublic class Rectangle extends Shape { private final double width, height; double area() {...} }\npublic class Circle extends Shape { private final double radius; double area() {...} }\npublic class Triangle extends Shape { private final double base, height; double area() {...} }\n```",
+   "mmd": "classDiagram\n    class Shape {\n        <<abstract>>\n        -String name\n        +name() String\n        +area()* double\n        +describe() String\n    }\n    class Rectangle {\n        -double width\n        -double height\n        +area() double\n    }\n    class Circle {\n        -double radius\n        +area() double\n    }\n    class Triangle {\n        -double base\n        -double height\n        +area() double\n    }\n    Shape <|-- Rectangle\n    Shape <|-- Circle\n    Shape <|-- Triangle",
+   "catatan": "Kelas abstrak diberi <<abstract>>, method abstrak diberi tanda * di akhir. Ketiga subclass meng-override area()."
+  },
+  {
+   "id": "D3",
+   "judul": "Perpustakaan (dari deskripsi)",
+   "jenis": "dari deskripsi",
+   "soal": "Buat class diagram dari deskripsi berikut.\n\nPerpustakaan punya banyak Member. Seorang Member bisa meminjam banyak Book lewat objek Loan. Satu Loan menghubungkan tepat satu Member dengan tepat satu Book, menyimpan tanggal pinjam dan status (ACTIVE atau RETURNED, berupa enum). Setiap Book termasuk dalam satu Category; Category menentukan lama pinjam dan denda per hari.",
+   "mmd": "classDiagram\n    class Member {\n        -String id\n        -String name\n    }\n    class Book {\n        -String id\n        -String title\n        +loanDays() int\n    }\n    class Category {\n        -String name\n        -int loanDays\n        -int finePerDay\n    }\n    class Loan {\n        -String id\n        -LocalDate borrowedOn\n        -LocalDate returnedOn\n        -LoanStatus status\n        +giveBack(LocalDate) void\n        +fine() int\n    }\n    class LoanStatus {\n        <<enumeration>>\n        ACTIVE\n        RETURNED\n    }\n    Member \"1\" <-- \"*\" Loan\n    Book \"1\" <-- \"*\" Loan\n    Category \"1\" <-- \"*\" Book\n    Loan --> LoanStatus",
+   "catatan": "Loan adalah kelas penghubung antara Member dan Book, jadi multiplicity '*' ada di sisi Loan. Enum ditandai <<enumeration>>."
+  },
+  {
+   "id": "D4",
+   "judul": "Toko online (dari deskripsi)",
+   "jenis": "dari deskripsi",
+   "soal": "Buat class diagram dari deskripsi berikut.\n\nSeorang Customer dapat memiliki banyak Order. Sebuah Order terdiri dari satu atau lebih OrderLine; OrderLine tidak bisa ada tanpa Order. Setiap OrderLine merujuk ke satu Product dan menyimpan jumlah. Order dibayar dengan sebuah PaymentMethod (interface) yang punya method pay(int). Ada dua implementasi: CardPayment (menyimpan nomor kartu) dan CashPayment.",
+   "mmd": "classDiagram\n    class Customer {\n        -String name\n        -String email\n    }\n    class Order {\n        -int id\n        +total() int\n        +pay() void\n    }\n    class OrderLine {\n        -int quantity\n        +subtotal() int\n    }\n    class Product {\n        -String name\n        -int price\n    }\n    class PaymentMethod {\n        <<interface>>\n        +pay(int) void\n    }\n    class CardPayment {\n        -String cardNumber\n        +pay(int) void\n    }\n    class CashPayment {\n        +pay(int) void\n    }\n    Customer \"1\" --> \"*\" Order\n    Order \"1\" *-- \"1..*\" OrderLine\n    OrderLine \"*\" --> \"1\" Product\n    Order --> PaymentMethod\n    PaymentMethod <|.. CardPayment\n    PaymentMethod <|.. CashPayment",
+   "catatan": "OrderLine tidak bisa ada tanpa Order, maka composition (*--). Order menyimpan PaymentMethod sebagai field, maka asosiasi (-->)."
+  },
+  {
+   "id": "D5",
+   "judul": "Burung dan kebun binatang (dari kode)",
+   "jenis": "dari kode",
+   "soal": "Buat class diagram dari kode hasil refactoring berikut.\n\n```java\npublic abstract class Bird { private final String name; String name(); abstract String show(); }\npublic abstract class FlyingBird extends Bird { String fly(); String show(); }\npublic class Sparrow extends FlyingBird { }\npublic class Penguin extends Bird { String swim(); String show(); }\npublic class Zoo {\n    String showTime(List<Bird> birds);\n    String dailyReport(List<Bird> birds, int gramsEach);\n}\n```",
+   "mmd": "classDiagram\n    class Bird {\n        <<abstract>>\n        -String name\n        +name() String\n        +show()* String\n    }\n    class FlyingBird {\n        <<abstract>>\n        +fly() String\n        +show() String\n    }\n    class Sparrow\n    class Penguin {\n        +swim() String\n        +show() String\n    }\n    class Zoo {\n        +showTime(List~Bird~) String\n        +dailyReport(List~Bird~, int) String\n    }\n    Bird <|-- FlyingBird\n    Bird <|-- Penguin\n    FlyingBird <|-- Sparrow\n    Zoo ..> Bird",
+   "catatan": "Penguin turun langsung dari Bird, bukan FlyingBird, jadi tidak mewarisi fly(). Zoo hanya memakai Bird sebagai parameter (dependency)."
+  },
+  {
+   "id": "D6",
+   "judul": "Pemesanan hotel (dari kode)",
+   "jenis": "dari kode",
+   "soal": "Buat class diagram dari kode hasil refactoring berikut.\n\n```java\npublic record RoomType(String name, int ratePerNight) { }\npublic record Room(int number, RoomType type) { int rate(); String typeName(); }\npublic record Guest(String name) { }\npublic class Booking {\n    private final Guest guest; private final Room room; private final int nights;\n    int charge(); String invoiceLine();\n}\npublic class BillingService { int total(List<Booking> bookings); }\n```",
+   "mmd": "classDiagram\n    class RoomType {\n        <<record>>\n        String name\n        int ratePerNight\n    }\n    class Room {\n        <<record>>\n        int number\n        +rate() int\n        +typeName() String\n    }\n    class Guest {\n        <<record>>\n        String name\n    }\n    class Booking {\n        -int nights\n        +charge() int\n        +invoiceLine() String\n    }\n    class BillingService {\n        +total(List~Booking~) int\n    }\n    Room --> RoomType\n    Booking --> Guest\n    Booking --> Room\n    BillingService ..> Booking",
+   "catatan": "Komponen record di Mermaid ditulis sebagai atribut. Field bertipe kelas lain (guest, room) digambar sebagai asosiasi, bukan ditulis ulang sebagai atribut."
+  },
+  {
+   "id": "D7",
+   "judul": "Akademik (dari deskripsi)",
+   "jenis": "dari deskripsi",
+   "soal": "Buat class diagram dari deskripsi berikut.\n\nSebuah Jurusan memiliki banyak Mahasiswa; Mahasiswa tetap ada bila Jurusan dibubarkan. Seorang Dosen mengajar banyak MataKuliah dan sebuah MataKuliah diajar tepat satu Dosen. Mahasiswa mengambil banyak MataKuliah melalui kelas Pendaftaran yang menyimpan nilai. Dosen dan Mahasiswa sama-sama turunan dari Person (abstrak) yang memiliki nama dan method perkenalan().",
+   "mmd": "classDiagram\n    class Person {\n        <<abstract>>\n        -String nama\n        +perkenalan()* String\n    }\n    class Dosen {\n        -String nidn\n        +perkenalan() String\n    }\n    class Mahasiswa {\n        -String nrp\n        +perkenalan() String\n    }\n    class Jurusan {\n        -String nama\n    }\n    class MataKuliah {\n        -String kode\n        -String nama\n        -int sks\n    }\n    class Pendaftaran {\n        -double nilai\n    }\n    Person <|-- Dosen\n    Person <|-- Mahasiswa\n    Jurusan \"1\" o-- \"*\" Mahasiswa\n    Dosen \"1\" --> \"*\" MataKuliah : mengajar\n    Mahasiswa \"1\" --> \"*\" Pendaftaran\n    MataKuliah \"1\" --> \"*\" Pendaftaran",
+   "catatan": "Mahasiswa tetap ada tanpa Jurusan: aggregation (o--). Hubungan banyak-ke-banyak dengan atribut dipecah menjadi kelas penghubung Pendaftaran."
+  },
+  {
+   "id": "D8",
+   "judul": "Hasil refactoring K2 (dari kode)",
+   "jenis": "dari kode",
+   "soal": "Buka `kasus/K2/sol/` lalu buat class diagram untuk kasir kafe hasil refactoring (MenuItem, Drink, Snack, PaymentMethod beserta turunannya, PaymentResult, ReceiptChannel beserta turunannya, Order, CashierService).\nBandingkan dengan `kasus/K2/diagram.mmd`.",
+   "mmd": "classDiagram\n    class MenuItem {\n        <<abstract>>\n        -String name\n        -int price\n        +name() String\n        +price() int\n        +kitchenTicket() Optional~String~\n    }\n    class Drink {\n        -int sizeMl\n        +kitchenTicket() Optional~String~\n    }\n    class Snack\n    class PaymentMethod {\n        <<interface>>\n        +amountDue(int) int\n        +pay(int) PaymentResult\n    }\n    class CashPayment\n    class CardPayment\n    class EWalletPayment\n    class PaymentResult {\n        <<record>>\n        String message\n        int change\n    }\n    class ReceiptChannel {\n        <<interface>>\n        +send(String) String\n    }\n    class ConsoleChannel\n    class EmailChannel\n    class Order {\n        +pay() PaymentResult\n        +kitchenTickets() List~String~\n        +sendReceipt() String\n    }\n    class CashierService {\n        +checkout(Order) String\n    }\n    MenuItem <|-- Drink\n    MenuItem <|-- Snack\n    PaymentMethod <|.. CashPayment\n    PaymentMethod <|.. CardPayment\n    PaymentMethod <|.. EWalletPayment\n    ReceiptChannel <|.. ConsoleChannel\n    ReceiptChannel <|.. EmailChannel\n    Order \"1\" --> \"*\" MenuItem\n    Order --> PaymentMethod\n    Order --> ReceiptChannel\n    CashierService ..> Order\n    PaymentMethod ..> PaymentResult",
+   "catatan": "Cocokkan dengan kasus/K2/diagram.mmd. Yang dinilai: interface ditandai, realization memakai garis putus-putus, dan Order merupakan pusat relasi."
+  }
+ ],
+ "pg": [
+  {
+   "id": "Q001",
+   "topik": "Dasar",
+   "q": "Sebuah method 120 baris outputnya selalu benar dan semua tesnya lulus. Pernyataan yang paling tepat tentang kondisi ini adalah ...",
+   "opts": [
+    "ada code smell yang menaikkan biaya perubahan walaupun tidak ada bug",
+    "tidak ada masalah selama dokumentasi method itu lengkap dan baru",
+    "ada bug laten yang baru akan muncul ketika data produksi masuk",
+    "method itu salah desain sehingga hasil benarnya hanya kebetulan semata"
+   ],
+   "ans": 0,
+   "e": "Smell bukan kesalahan hasil. Ia adalah tanda desain yang membuat kode sulit dipahami dan mahal diubah."
+  },
+  {
+   "id": "Q002",
+   "topik": "Dasar",
+   "q": "Manakah perubahan berikut yang BUKAN refactoring?",
+   "opts": [
+    "memindahkan sebuah method ke class lain dan mengubah semua pemanggilnya",
+    "memecah method 40 baris menjadi tiga method baru tanpa mengubah output sama sekali",
+    "mengganti if-else bertingkat dengan guard clause tanpa mengubah perilaku",
+    "mengganti rumus diskon dari 10% menjadi 12% sambil merapikan nama variabel"
+   ],
+   "ans": 3,
+   "e": "Refactoring tidak boleh mengubah perilaku luar. Mengubah angka diskon mengubah output, jadi itu perubahan fitur."
+  },
+  {
+   "id": "Q003",
+   "topik": "Dasar",
+   "q": "Sebelum refactoring, output program disimpan sebagai baseline. Fungsi utama baseline itu adalah ...",
+   "opts": [
+    "mengukur kecepatan eksekusi sebelum dan sesudah perubahan dilakukan pada kode",
+    "membuktikan perilaku luar tidak berubah dengan membandingkan output setelah tiap langkah",
+    "menjadi catatan tertulis alasan di balik setiap perubahan yang dibuat selama sesi refactoring berlangsung",
+    "menunjukkan bagian kode mana yang paling banyak mengandung smell dalam program"
+   ],
+   "ans": 1,
+   "e": "Baseline adalah pembanding. Output sesudah setiap langkah harus identik dengannya."
+  },
+  {
+   "id": "Q004",
+   "topik": "Dasar",
+   "q": "Urutan kerja yang paling aman saat refactoring adalah ...",
+   "opts": [
+    "kompilasi, ubah beberapa langkah sekaligus, jalankan baseline, bandingkan sebagian output",
+    "simpan baseline, ubah satu langkah kecil, kompilasi, bandingkan output, lalu ulangi",
+    "ubah semua smell sekaligus, kompilasi, lalu bandingkan output hanya di akhir sesi",
+    "bandingkan output, ubah satu langkah kecil, kompilasi, lalu simpan baseline yang baru"
+   ],
+   "ans": 1,
+   "e": "Langkah kecil dan pembandingan di tiap langkah membuat kesalahan langsung terlacak."
+  },
+  {
+   "id": "Q005",
+   "topik": "Dasar",
+   "q": "Class Invoice berubah ketika format cetak berubah dan juga ketika aturan pajak berubah. Prinsip yang paling langsung dilanggar adalah ...",
+   "opts": [
+    "Single Responsibility Principle",
+    "Liskov Substitution Principle",
+    "Open-Closed Principle",
+    "Interface Segregation Principle"
+   ],
+   "ans": 0,
+   "e": "Dua alasan berubah pada satu class adalah definisi pelanggaran SRP, dan gejalanya disebut Divergent Change."
+  },
+  {
+   "id": "Q006",
+   "topik": "Dasar",
+   "q": "Menambah tipe diskon baru mengharuskan membuka dan mengedit method calculate() yang sudah ada. Prinsip yang dilanggar adalah ...",
+   "opts": [
+    "Interface Segregation Principle",
+    "Open-Closed Principle",
+    "Law of Demeter",
+    "Dependency Inversion Principle"
+   ],
+   "ans": 1,
+   "e": "OCP: terbuka untuk perluasan, tertutup untuk perubahan. Variasi baru seharusnya berupa class baru."
+  },
+  {
+   "id": "Q007",
+   "topik": "Dasar",
+   "q": "ReadOnlyList mewarisi List, tetapi add() melempar UnsupportedOperationException. Prinsip yang dilanggar adalah ...",
+   "opts": [
+    "Liskov Substitution Principle",
+    "Open-Closed Principle",
+    "Law of Demeter",
+    "Single Responsibility Principle"
+   ],
+   "ans": 0,
+   "e": "Subclass harus dapat menggantikan superclass tanpa merusak janji (kontrak) superclass itu."
+  },
+  {
+   "id": "Q008",
+   "topik": "Dasar",
+   "q": "Interface Worker punya work() dan eat(), dan class Robot terpaksa mengosongkan eat(). Perbaikan yang sesuai prinsip adalah ...",
+   "opts": [
+    "menambah method canEat() pada Worker agar Robot cukup mengembalikan false",
+    "memecah menjadi Workable dan Eatable, lalu Robot hanya mengimplementasikan Workable",
+    "menjadikan eat() sebagai method static supaya tidak perlu di-override lagi",
+    "membuat Robot mewarisi Human lalu mengganti isi eat() dengan sebuah komentar"
+   ],
+   "ans": 1,
+   "e": "ISP: jangan memaksa class bergantung pada method yang tidak ia pakai. Pecah interface sesuai kebutuhan pemakainya."
+  },
+  {
+   "id": "Q009",
+   "topik": "Dasar",
+   "q": "OrderService membuat new MySqlRepository() di dalam save(). Perubahan yang sesuai Dependency Inversion adalah ...",
+   "opts": [
+    "save() dipindahkan ke class Main agar OrderService tidak memegang detail database",
+    "MySqlRepository dijadikan singleton static yang diakses langsung dari OrderService",
+    "OrderService mewarisi MySqlRepository supaya tidak perlu membuat objeknya lagi",
+    "OrderService bergantung pada interface Repository yang disuntikkan lewat konstruktor"
+   ],
+   "ans": 3,
+   "e": "Modul tingkat tinggi bergantung pada abstraksi. Implementasi konkret diberikan dari luar."
+  },
+  {
+   "id": "Q010",
+   "topik": "Dasar",
+   "q": "Baris mana yang melanggar Law of Demeter?",
+   "opts": [
+    "double t = new Tax(rate).apply(order.subtotal());",
+    "String c = order.getCustomer().getAddress().getCity();",
+    "int n = items.size() + this.bonusCount(order);",
+    "String c = customer.cityName() + order.shippingNote();"
+   ],
+   "ans": 1,
+   "e": "Rantai getter menjelajahi struktur dalam objek lain. Itu Message Chains."
+  },
+  {
+   "id": "Q011",
+   "topik": "Dasar",
+   "q": "Pabrik PaymentGatewayFactory dengan lima strategi dibuat, padahal hanya satu metode bayar yang dipakai. Kritik yang paling tepat adalah ...",
+   "opts": [
+    "melanggar Law of Demeter karena factory memanggil objek yang tidak dikenal",
+    "melanggar YAGNI karena membangun fleksibilitas yang belum dibutuhkan",
+    "melanggar Design by Contract karena strategi tidak punya precondition",
+    "melanggar DRY karena kelima strategi pasti memuat kode yang sama"
+   ],
+   "ans": 1,
+   "e": "YAGNI: jangan menulis sesuatu hanya karena mungkin dibutuhkan nanti. Smell-nya Speculative Generality."
+  },
+  {
+   "id": "Q012",
+   "topik": "Dasar",
+   "q": "Dua method punya struktur identik, hanya angka literalnya berbeda (5% dan 10%). Penilaian yang tepat adalah ...",
+   "opts": [
+    "bukan duplikasi karena angka yang berbeda berarti logika yang berbeda",
+    "itu duplikasi, jadikan keduanya static agar tidak dihitung dua kali",
+    "itu duplikasi, jadikan satu method dengan persentase sebagai parameter",
+    "bukan duplikasi selama nama kedua method berbeda dan jelas artinya"
+   ],
+   "ans": 2,
+   "e": "Yang dinilai adalah struktur logikanya. Perbedaan nilai cukup ditangani lewat parameter."
+  },
+  {
+   "id": "Q013",
+   "topik": "Dasar",
+   "q": "withdraw(amount) menolak amount <= 0 dengan exception di baris pertama. Dalam Design by Contract, pengecekan itu adalah ...",
+   "opts": [
+    "class invariant",
+    "precondition",
+    "side effect",
+    "postcondition"
+   ],
+   "ans": 1,
+   "e": "Precondition adalah syarat yang harus dipenuhi pemanggil sebelum method berjalan."
+  },
+  {
+   "id": "Q014",
+   "topik": "Dasar",
+   "q": "Setelah deposit(amount) selesai, saldo harus bertambah tepat sebesar amount. Pernyataan itu dalam Design by Contract adalah ...",
+   "opts": [
+    "postcondition",
+    "class invariant",
+    "guard clause",
+    "precondition"
+   ],
+   "ans": 0,
+   "e": "Postcondition adalah jaminan method terhadap keadaan setelah ia selesai."
+  },
+  {
+   "id": "Q015",
+   "topik": "Dasar",
+   "q": "Class Utils berisi formatRupiah(), hitungDenda(), kirimEmail(), dan bacaFile(). Masalah desain utamanya adalah ...",
+   "opts": [
+    "kopling tinggi karena Utils mengakses banyak class lain secara langsung",
+    "polimorfisme tidak dimanfaatkan karena tidak ada hierarki class sama sekali",
+    "enkapsulasi lemah karena semua method bersifat public dan juga static",
+    "kohesi rendah karena method-method itu tidak berkaitan satu sama lain"
+   ],
+   "ans": 3,
+   "e": "Kohesi tinggi berarti isi class berkaitan erat. Class serba-ada adalah ciri kohesi rendah."
+  },
+  {
+   "id": "Q016",
+   "topik": "Dasar",
+   "q": "Perubahan nama kolom database memaksa edit di 12 class UI. Sifat desain yang buruk di sini adalah ...",
+   "opts": [
+    "kopling tinggi antara lapisan UI dan detail penyimpanan data",
+    "abstraksi berlebihan antara lapisan UI dan lapisan akses data",
+    "pewarisan terlalu dalam pada hierarki class tampilan yang dipakai",
+    "kohesi rendah di dalam tiap class UI yang diubah satu per satu"
+   ],
+   "ans": 0,
+   "e": "Low coupling: perubahan di satu bagian tidak boleh merambat ke banyak bagian lain."
+  },
+  {
+   "id": "Q017",
+   "topik": "Dasar",
+   "q": "Smell berikut yang termasuk kategori Couplers adalah ...",
+   "opts": [
+    "Lazy Class",
+    "Data Class",
+    "Middle Man",
+    "Refused Bequest"
+   ],
+   "ans": 2,
+   "e": "Lazy Class dan Data Class adalah Dispensables, Refused Bequest adalah OO Abusers."
+  },
+  {
+   "id": "Q018",
+   "topik": "Dasar",
+   "q": "Smell berikut yang termasuk kategori Dispensables adalah ...",
+   "opts": [
+    "Primitive Obsession",
+    "Temporary Field",
+    "Shotgun Surgery",
+    "Speculative Generality"
+   ],
+   "ans": 3,
+   "e": "Temporary Field itu OO Abusers, Primitive Obsession Bloaters, Shotgun Surgery Change Preventers."
+  },
+  {
+   "id": "Q019",
+   "topik": "Dasar",
+   "q": "Smell berikut yang TIDAK termasuk Bloaters adalah ...",
+   "opts": [
+    "Large Class",
+    "Long Parameter List",
+    "Switch Statements",
+    "Data Clumps"
+   ],
+   "ans": 2,
+   "e": "Switch Statements termasuk OO Abusers. Bloaters: Long Method, Large Class, Primitive Obsession, Long Parameter List, Data Clumps."
+  },
+  {
+   "id": "Q020",
+   "topik": "Dasar",
+   "q": "Smell berikut yang termasuk OO Abusers adalah ...",
+   "opts": [
+    "Refused Bequest",
+    "Speculative Generality",
+    "Inappropriate Intimacy",
+    "Parallel Inheritance Hierarchies"
+   ],
+   "ans": 0,
+   "e": "OO Abusers: Switch Statements, Temporary Field, Refused Bequest, Alternative Classes with Different Interfaces."
+  },
+  {
+   "id": "Q021",
+   "topik": "Dasar",
+   "q": "Pernyataan yang benar tentang hubungan code smell dan bug adalah ...",
+   "opts": [
+    "bug adalah smell tingkat lanjut yang muncul setelah kode melalui banyak refactoring",
+    "smell selalu berarti ada bug yang belum ditemukan oleh tim penguji perangkat lunak",
+    "smell adalah indikator desain berisiko yang bisa ada tanpa bug dan memperbesar peluang bug",
+    "smell hanya ada pada kode warisan yang ditulis sebelum ada standar penulisan kode"
+   ],
+   "ans": 2,
+   "e": "Smell bukan kegagalan fungsi. Ia membuat kode sulit diubah sehingga kesalahan lebih mudah masuk."
+  },
+  {
+   "id": "Q022",
+   "topik": "Dasar",
+   "q": "Perbedaan refactoring dan menulis ulang (rewrite) yang tepat adalah ...",
+   "opts": [
+    "refactoring dilakukan sekali menjelang rilis, rewrite dilakukan terus-menerus tiap iterasi",
+    "refactoring menambah fitur sambil merapikan, rewrite hanya merapikan tanpa menambah fitur",
+    "refactoring mengganti bahasa pemrograman, rewrite mengganti nama dan susunan file proyek",
+    "refactoring mengubah struktur dalam bertahap dengan perilaku tetap, rewrite membangun ulang dari awal"
+   ],
+   "ans": 3,
+   "e": "Refactoring berarti perilaku luar tidak berubah dan dikerjakan dalam langkah kecil yang terus diuji."
+  },
+  {
+   "id": "Q023",
+   "topik": "Dasar",
+   "q": "Tes mulai gagal setelah satu langkah refactoring. Tindakan paling tepat adalah ...",
+   "opts": [
+    "lanjutkan refactoring lebih dulu lalu perbaiki semua kegagalan tes di akhir sesi",
+    "ubah tes agar sesuai dengan keluaran kode yang baru setelah perubahan tadi",
+    "hapus tes yang gagal karena terlalu terikat pada implementasi yang lama itu",
+    "kembalikan langkah terakhir lalu ulangi dengan langkah yang lebih kecil"
+   ],
+   "ans": 3,
+   "e": "Tes yang gagal menandakan perilaku berubah. Mundur satu langkah lalu perkecil perubahannya."
+  },
+  {
+   "id": "Q024",
+   "topik": "Dasar",
+   "q": "Waktu yang paling cocok untuk refactoring menurut materi adalah ...",
+   "opts": [
+    "setelah fitur berjalan dan tes lulus, sebelum fitur berikutnya ditambahkan",
+    "sebelum menulis baris kode pertama, supaya desain sudah sempurna dari awal",
+    "ketika ada bug produksi yang memaksa tim membongkar modul yang berkaitan",
+    "hanya menjelang rilis, ketika seluruh fitur sudah selesai dan sudah digabung"
+   ],
+   "ans": 0,
+   "e": "Pola kerjanya: develop dulu sampai jalan, baru inspect dan bersihkan."
+  },
+  {
+   "id": "Q025",
+   "topik": "Dasar",
+   "q": "Batas jumlah parameter yang dipakai materi sebelum sebuah method dianggap Long Parameter List adalah ...",
+   "opts": [
+    "lebih dari 4",
+    "lebih dari 2",
+    "lebih dari 8",
+    "lebih dari 6"
+   ],
+   "ans": 0,
+   "e": "Patokan di materi: lebih dari empat parameter patut dicurigai."
+  },
+  {
+   "id": "Q026",
+   "topik": "Dasar",
+   "q": "Menurut catatan dosen, rantai pemanggilan (message chain) paling panjang yang masih dianggap wajar adalah ...",
+   "opts": [
+    "2",
+    "1",
+    "3",
+    "4"
+   ],
+   "ans": 0,
+   "e": "Lebih dari dua langkah dianggap Message Chains."
+  },
+  {
+   "id": "Q027",
+   "topik": "Dasar",
+   "q": "Kode `if (status == 3)` tersebar di lima class tanpa penjelasan. Dua masalah yang tampak adalah ...",
+   "opts": [
+    "dead code dan komentar yang kurang, perlu penghapusan serta penambahan catatan",
+    "magic number dan type code, perlu konstanta atau enum yang bernama",
+    "parameter berlebih dan field sementara, perlu objek parameter yang baru",
+    "message chain dan middle man, perlu delegasi yang disembunyikan dengan benar"
+   ],
+   "ans": 1,
+   "e": "Angka 3 tanpa nama tidak menjelaskan arti dan tersebar sehingga rawan salah."
+  },
+  {
+   "id": "Q028",
+   "topik": "Dasar",
+   "q": "Alasan utama refactoring dilakukan dalam langkah kecil adalah ...",
+   "opts": [
+    "sistem version control menolak perubahan yang melibatkan banyak file sekaligus",
+    "perubahan kecil menjamin bahwa kode hasilnya selalu dijalankan lebih cepat",
+    "compiler hanya sanggup memeriksa satu perubahan pada satu waktu tertentu",
+    "kesalahan mudah dilacak ke satu langkah dan langkah itu mudah dibatalkan"
+   ],
+   "ans": 3,
+   "e": "Langkah kecil membatasi ruang pencarian ketika tes gagal."
+  },
+  {
+   "id": "Q029",
+   "topik": "Bloaters",
+   "q": "Sebuah method 14 baris hanya memanggil lima method kecil berurutan untuk satu tujuan. Apakah itu Long Method?",
+   "opts": [
+    "ya, karena lima pemanggilan berurutan selalu berarti SRP dilanggar di method itu",
+    "ya, karena melebihi batas 10 baris yang bersifat mutlak untuk semua method",
+    "bukan, karena smell ini hanya dihitung pada method yang memiliki perulangan",
+    "bukan, karena panjang bukan ukuran utama dan method itu hanya mengorkestrasi satu tujuan"
+   ],
+   "ans": 3,
+   "e": "Yang dinilai adalah banyaknya hal berbeda yang dikerjakan, bukan sekadar jumlah baris."
+  },
+  {
+   "id": "Q030",
+   "topik": "Bloaters",
+   "q": "Satu method berisi komentar `// hitung subtotal`, `// hitung pajak`, `// cetak struk`. Perbaikan paling langsung adalah ...",
+   "opts": [
+    "Inline Method supaya seluruh langkah terlihat di satu tempat saja",
+    "Introduce Parameter Object untuk data subtotal dan pajak yang dipakai",
+    "Extract Method untuk tiap blok dengan nama yang menggantikan komentar itu",
+    "Replace Method with Method Object untuk seluruh isi method sekaligus"
+   ],
+   "ans": 2,
+   "e": "Komentar pembatas bagian adalah petunjuk letak potongan method baru."
+  },
+  {
+   "id": "Q031",
+   "topik": "Bloaters",
+   "q": "Extract Method terhalang karena banyak variabel lokal saling bergantung. Dua teknik yang membantu adalah ...",
+   "opts": [
+    "Replace Temp with Query dan Replace Method with Method Object",
+    "Hide Delegate dan Remove Middle Man pada class pemilik method itu",
+    "Pull Up Method dan Push Down Field pada hierarki class terkait",
+    "Encapsulate Field dan Self Encapsulate Field pada variabel lokalnya"
+   ],
+   "ans": 0,
+   "e": "Variabel sementara dijadikan query, atau seluruh method dijadikan class sehingga variabel menjadi field."
+  },
+  {
+   "id": "Q032",
+   "topik": "Bloaters",
+   "q": "price(...) menerima o.getItem(), o.getQty(), o.getCoupon() sebagai tiga parameter, dan pemanggil mengambilnya dari o. Teknik yang tepat adalah ...",
+   "opts": [
+    "Introduce Parameter Object, yaitu membuat class baru PriceRequest",
+    "Remove Parameter, yaitu menghapus ketiga parameter itu seluruhnya",
+    "Replace Parameter with Explicit Methods, yaitu method per jenis",
+    "Preserve Whole Object, yaitu price(o)"
+   ],
+   "ans": 3,
+   "e": "Objek pembawa datanya sudah ada, jadi kirim objek utuh. Parameter Object dipakai bila belum ada wadah."
+  },
+  {
+   "id": "Q033",
+   "topik": "Bloaters",
+   "q": "startDate dan endDate muncul bersama di enam method dan belum punya class pembungkus. Teknik yang tepat adalah ...",
+   "opts": [
+    "Extract Interface supaya kedua parameter dapat diganti dengan mudah",
+    "Preserve Whole Object terhadap salah satu dari kedua parameter itu saja",
+    "Replace Parameter with Method di kedua parameter pada seluruh method",
+    "Introduce Parameter Object (DateRange), lalu pindahkan perilaku terkait ke dalamnya"
+   ],
+   "ans": 3,
+   "e": "Data yang selalu bersama menjadi satu konsep: periode, lengkap dengan perilakunya."
+  },
+  {
+   "id": "Q034",
+   "topik": "Bloaters",
+   "q": "String phone divalidasi dengan regex sendiri-sendiri di sembilan tempat. Smell dan tekniknya adalah ...",
+   "opts": [
+    "Long Parameter List, dengan Introduce Parameter Object untuk argumennya",
+    "Duplicate Code saja, dengan satu kali Extract Method sudah cukup beres",
+    "Primitive Obsession, dengan Replace Data Value with Object (PhoneNumber)",
+    "Data Clumps, dengan Extract Class untuk kelompok field yang sering bersama"
+   ],
+   "ans": 2,
+   "e": "Aturan nilai tidak punya rumah. Objek PhoneNumber menjaga validasi di satu tempat."
+  },
+  {
+   "id": "Q035",
+   "topik": "Bloaters",
+   "q": "Tiga field host, port, dan protocol selalu muncul bersama di lima class. Smell yang paling tepat adalah ...",
+   "opts": [
+    "Feature Envy",
+    "Data Clumps",
+    "Long Parameter List",
+    "Primitive Obsession"
+   ],
+   "ans": 1,
+   "e": "Data Clumps: sekumpulan data yang selalu berpindah bersama. Uji: hapus satu item, bila sisanya tak bermakna maka itu satu konsep."
+  },
+  {
+   "id": "Q036",
+   "topik": "Bloaters",
+   "q": "Field status bertipe int dipakai hanya sebagai label, tanpa perilaku berbeda per nilai. Teknik yang paling pas adalah ...",
+   "opts": [
+    "Replace Conditional with Polymorphism",
+    "Replace Type Code with Class (enum)",
+    "Replace Type Code with State/Strategy",
+    "Replace Type Code with Subclasses"
+   ],
+   "ans": 1,
+   "e": "Subclass atau State dipakai bila tiap nilai punya perilaku berbeda. Untuk label biasa, enum sudah cukup."
+  },
+  {
+   "id": "Q037",
+   "topik": "Bloaters",
+   "q": "Class Student punya 40 field. Field alamat hanya dipakai method alamat, field pembayaran hanya method pembayaran. Teknik yang tepat adalah ...",
+   "opts": [
+    "Move Field seluruhnya ke Main supaya Student menjadi lebih kecil",
+    "Extract Subclass untuk tiap kelompok field yang dipakai bersamaan",
+    "Extract Class untuk tiap kelompok field dan method yang saling terkait",
+    "Extract Interface untuk tiap kelompok method yang berkaitan satu sama lain"
+   ],
+   "ans": 2,
+   "e": "Kelompok yang kohesif dikeluarkan menjadi class sendiri."
+  },
+  {
+   "id": "Q038",
+   "topik": "Bloaters",
+   "q": "Sebuah class punya 12 field yang hanya terisi pada sebagian instance, dan tiap kasus menambah method berbeda. Teknik yang paling tepat adalah ...",
+   "opts": [
+    "Extract Subclass",
+    "Inline Class",
+    "Extract Class",
+    "Collapse Hierarchy"
+   ],
+   "ans": 0,
+   "e": "Perilaku khusus sebagian instance dipindahkan ke subclass. Extract Class dipakai untuk bagian yang kohesif dan terpisah."
+  },
+  {
+   "id": "Q039",
+   "topik": "Bloaters",
+   "q": "Manakah yang BUKAN gejala Long Method?",
+   "opts": [
+    "method punya satu tujuan yang jelas dan nama yang deskriptif",
+    "ada komentar pembatas bagian di dalam body method tersebut",
+    "perulangan dan kondisi bersarang lebih dari tiga tingkat dalamnya",
+    "banyak variabel lokal yang hidup sepanjang isi method itu"
+   ],
+   "ans": 0,
+   "e": "Tujuan tunggal dengan nama yang jelas adalah ciri method yang sehat."
+  },
+  {
+   "id": "Q040",
+   "topik": "Bloaters",
+   "q": "```java\nif (date.before(SUMMER_START) || date.after(SUMMER_END))\n    charge = qty * winterRate + winterFee;\nelse\n    charge = qty * summerRate;\n```\nTeknik yang paling tepat adalah ...",
+   "opts": [
+    "Consolidate Conditional Expression: gabungkan kondisi menjadi satu ekspresi",
+    "Replace Conditional with Polymorphism: buat subclass untuk tiap musim beserta method charge sendiri",
+    "Replace Nested Conditional with Guard Clauses: balik kondisi di awal method",
+    "Decompose Conditional: ekstrak kondisi dan kedua cabang menjadi method bernama"
+   ],
+   "ans": 3,
+   "e": "Hasil: `charge = isSummer(date) ? summerCharge(qty) : winterCharge(qty);` dan tiap method punya nama yang jelas."
+  },
+  {
+   "id": "Q041",
+   "topik": "Bloaters",
+   "q": "Argumen method diisi pemanggil dari getter objek lain yang sebenarnya bisa diambil method itu sendiri. Teknik yang tepat adalah ...",
+   "opts": [
+    "Introduce Parameter Object, supaya semua argumen dibungkus dalam satu objek",
+    "Separate Query from Modifier, supaya pembacaan dan penulisan dipisahkan",
+    "Add Parameter, supaya pemanggil dapat mengatur nilainya lebih fleksibel",
+    "Replace Parameter with Method, supaya method mengambil nilainya sendiri"
+   ],
+   "ans": 3,
+   "e": "Parameter yang bisa dihitung sendiri oleh method hanya menambah panjang daftar parameter."
+  },
+  {
+   "id": "Q042",
+   "topik": "Bloaters",
+   "q": "Setelah membuat class dari data clump, langkah berikutnya yang benar adalah ...",
+   "opts": [
+    "hapus field asli lebih dulu, lalu buat class baru setelah semua tes menjadi gagal total",
+    "buat class turunan dari class pemakai agar field lama tetap bisa diakses",
+    "ganti parameter di pemanggil dengan objek baru, lalu pindahkan perilaku terkait ke dalamnya",
+    "ubah semua field menjadi public agar mudah dipindahkan ke tempat lain dari class asalnya sekarang"
+   ],
+   "ans": 2,
+   "e": "Class baru baru berguna bila ia juga menampung perilaku, bukan hanya data."
+  },
+  {
+   "id": "Q043",
+   "topik": "Bloaters",
+   "q": "Class A: 900 baris tetapi setahun hanya berubah karena satu alasan. Class B: 200 baris, berubah karena pajak, format, dan database. Penilaian yang tepat adalah ...",
+   "opts": [
+    "A mungkin hanya besar tetapi koheren, sedangkan B jelas Divergent Change",
+    "keduanya Large Class karena ukuran class tidak relevan terhadap alasan berubah",
+    "keduanya aman karena Divergent Change hanya dinilai dari banyaknya baris",
+    "A adalah Divergent Change dan B adalah Large Class karena jumlah barisnya"
+   ],
+   "ans": 0,
+   "e": "Large Class dilihat dari isi, Divergent Change dari alasan dan sejarah perubahan."
+  },
+  {
+   "id": "Q044",
+   "topik": "Bloaters",
+   "q": "Replace Method with Method Object dilakukan dengan cara ...",
+   "opts": [
+    "memindahkan method panjang ke class sendiri, variabel lokal menjadi field, lalu dipecah",
+    "memindahkan method ke superclass agar semua subclass dapat memakainya ulang",
+    "membungkus pemanggilan method dengan objek perantara yang meneruskan panggilan",
+    "mengubah method menjadi static supaya variabel lokalnya tidak diperlukan lagi"
+   ],
+   "ans": 0,
+   "e": "Setelah variabel menjadi field, method dapat dipecah bebas tanpa masalah parameter."
+  },
+  {
+   "id": "Q045",
+   "topik": "Bloaters",
+   "q": "Ekspresi `platform.toUpperCase().contains(\"MAC\") && browser.toUpperCase().contains(\"IE\") && resize > 0` sulit dibaca. Teknik yang pertama dicoba adalah ...",
+   "opts": [
+    "Substitute Algorithm, supaya kondisi diganti dengan algoritma yang lebih lain",
+    "Extract Variable, misalnya isMac, isIE, dan hasResize",
+    "Inline Temp, supaya ekspresi tidak ditampung dalam variabel sama sekali",
+    "Split Temporary Variable, supaya satu variabel dipakai untuk satu tujuan"
+   ],
+   "ans": 1,
+   "e": "Nama pada sub-ekspresi menjelaskan maksud kondisi tanpa komentar."
+  },
+  {
+   "id": "Q046",
+   "topik": "Bloaters",
+   "q": "Parameter Object hasil refactoring hanya berisi field dan getter, tanpa perilaku. Langkah lanjutan yang tepat adalah ...",
+   "opts": [
+    "turunkan class itu agar setiap pemakai memiliki versinya sendiri-sendiri",
+    "hapus class itu lalu kembali memakai parameter yang terpisah-pisah",
+    "pindahkan method yang mengolah data itu ke dalam class baru tersebut",
+    "tambahkan setter publik untuk tiap field supaya mudah diisi dari luar"
+   ],
+   "ans": 2,
+   "e": "Tanpa perilaku, class baru berubah menjadi Data Class."
+  },
+  {
+   "id": "Q047",
+   "topik": "Bloaters",
+   "q": "Pada `register(String n, String e, String p, int a, boolean m, String c)`, masalah terbesar bagi pemanggil adalah ...",
+   "opts": [
+    "compiler menolak method yang memiliki lebih dari lima parameter bertipe sama",
+    "parameter boolean selalu menyebabkan NullPointerException saat dipanggil",
+    "argumen bertipe sama mudah tertukar urutannya tanpa ada error kompilasi",
+    "setiap pemanggilan memakai memori stack lebih banyak dalam satu baris"
+   ],
+   "ans": 2,
+   "e": "Urutan yang tertukar tetap lolos kompilasi dan menghasilkan data yang salah."
+  },
+  {
+   "id": "Q048",
+   "topik": "Bloaters",
+   "q": "`if (age > 17)` dan `price * 0.1` tersebar di banyak tempat. Teknik yang tepat adalah ...",
+   "opts": [
+    "Replace Magic Number with Symbolic Constant, misalnya MIN_ADULT_AGE dan DISCOUNT_RATE",
+    "Extract Class, yaitu memindahkan angka ke class Umur dan class Harga yang baru dibuat bersama",
+    "Inline Temp, yaitu menghilangkan variabel yang menampung angka itu",
+    "Introduce Assertion, yaitu menjadikan angka sebagai syarat yang ditegakkan"
+   ],
+   "ans": 0,
+   "e": "Nama konstanta menjelaskan arti angka, dan perubahannya cukup di satu tempat."
+  },
+  {
+   "id": "Q049",
+   "topik": "Bloaters",
+   "q": "Rentang tanggal disimpan sebagai String \"2026-01-01..2026-01-31\" lalu di-split di banyak tempat. Smell dan tekniknya adalah ...",
+   "opts": [
+    "Primitive Obsession, ganti String dengan objek DateRange (start, end)",
+    "Data Clumps, dengan memindahkan start dan end ke class Main saja",
+    "Long Method, dengan mengekstrak split ke satu method baru saja",
+    "Message Chains, dengan menyembunyikan split di balik sebuah delegate"
+   ],
+   "ans": 0,
+   "e": "Konsep periode dipaksa hidup sebagai teks. Objek menjaga aturan dan perilakunya."
+  },
+  {
+   "id": "Q050",
+   "topik": "Bloaters",
+   "q": "Nama method hasil Extract Method sebaiknya menjelaskan tujuan, bukan cara kerja, karena ...",
+   "opts": [
+    "jumlah baris method pemanggil selalu turun sampai di bawah sepuluh baris",
+    "method dapat di-override dengan aman oleh subclass yang ditulis kemudian hari",
+    "pembaca memahami maksud tanpa membaca isinya, dan komentar tidak lagi diperlukan",
+    "compiler dapat mengoptimalkan pemanggilan method yang namanya menjelaskan tujuan"
+   ],
+   "ans": 2,
+   "e": "Nama adalah dokumentasi yang selalu ikut berubah bersama kodenya."
+  },
+  {
+   "id": "Q051",
+   "topik": "OO Abusers",
+   "q": "Tipe pengiriman SAMEDAY harus ditambahkan, dan ada tiga method berbeda yang masing-masing punya switch pada tipe pengiriman. Prinsip dan perbaikannya adalah ...",
+   "opts": [
+    "LSP dilanggar, perbaiki dengan mengganti tipe String menjadi enum pada tiap switch",
+    "SRP dilanggar, perbaiki dengan Extract Method agar setiap switch menjadi lebih pendek",
+    "DRY dilanggar, perbaiki dengan menyatukan ketiga switch menjadi satu switch di Main",
+    "OCP dilanggar, perbaiki dengan Replace Conditional with Polymorphism, satu class per tipe"
+   ],
+   "ans": 3,
+   "e": "Tipe baru memaksa mengedit banyak tempat. Dengan polymorphism, tipe baru cukup berupa class baru."
+  },
+  {
+   "id": "Q052",
+   "topik": "OO Abusers",
+   "q": "Satu method memakai switch pada enum DayOfWeek hanya untuk mengubah hari menjadi teks tampilan, tanpa perilaku lain yang tumbuh. Penilaian yang tepat adalah ...",
+   "opts": [
+    "smell berat, karena enum sebaiknya diganti String supaya lebih mudah diperluas oleh class lain",
+    "smell berat, karena setiap switch wajib diganti dengan polymorphism tanpa pengecualian",
+    "bukan smell hanya jika switch itu memiliki lebih dari sepuluh buah case di dalam satu method",
+    "bukan smell berat, karena hanya percabangan sederhana di satu tempat tanpa perilaku yang tumbuh"
+   ],
+   "ans": 3,
+   "e": "Switch menjadi smell ketika ia menggantikan polymorphism dan tersebar, bukan karena kata switch-nya."
+  },
+  {
+   "id": "Q053",
+   "topik": "OO Abusers",
+   "q": "run(String mode) hanya bercabang \"start\" atau \"stop\" dengan isi sederhana. Teknik yang paling tepat adalah ...",
+   "opts": [
+    "Replace Parameter with Explicit Methods, yaitu start() dan stop()",
+    "Parameterize Method, yaitu satu method dengan parameter berbentuk angka",
+    "Replace Type Code with Subclasses, yaitu class Start dan class Stop",
+    "Introduce Null Object, yaitu objek diam untuk mode yang kosong"
+   ],
+   "ans": 0,
+   "e": "Perbedaan hanya aksi sederhana, jadi dua method eksplisit lebih jelas daripada hierarki baru."
+  },
+  {
+   "id": "Q054",
+   "topik": "OO Abusers",
+   "q": "`if (customer == null) name = \"tamu\";` muncul di 15 tempat. Teknik yang paling tepat adalah ...",
+   "opts": [
+    "Hide Delegate agar pemanggil tidak pernah menyentuh objek customer",
+    "Replace Type Code with State untuk status customer yang dipakai",
+    "Replace Parameter with Explicit Methods untuk kasus customer yang null",
+    "Introduce Null Object, yaitu NullCustomer yang berperilaku netral"
+   ],
+   "ans": 3,
+   "e": "Objek kosong dengan perilaku default menghapus pengecekan null yang berulang."
+  },
+  {
+   "id": "Q055",
+   "topik": "OO Abusers",
+   "q": "Class Report punya field tempTotal dan tempFilter yang hanya diisi di dalam generate() lalu dipakai tiga method privat, dan sisanya null. Smell dan perbaikannya adalah ...",
+   "opts": [
+    "Temporary Field, jadikan variabel lokal atau parameter, atau pindahkan ke class tersendiri",
+    "Speculative Generality, hapus field yang belum sempat dipakai di mana pun",
+    "Lazy Class, gabungkan Report ke dalam class pemanggilnya yang ada",
+    "Data Class, tambahkan perilaku ke class itu lalu sembunyikan semua field dan setter-nya dari luar"
+   ],
+   "ans": 0,
+   "e": "Field hanya hidup pada satu alur. Alur itu seharusnya membawa datanya lewat variabel lokal atau objek sendiri."
+  },
+  {
+   "id": "Q056",
+   "topik": "OO Abusers",
+   "q": "Bagaimana cara membedakan Temporary Field dari Dead Code?",
+   "opts": [
+    "Temporary Field selalu bertipe primitif, sedangkan Dead Code selalu bertipe objek",
+    "Temporary Field tetap dipakai tetapi hanya pada kondisi tertentu, Dead Code tidak pernah dipakai",
+    "Temporary Field tidak punya getter, sedangkan Dead Code selalu punya getter",
+    "Temporary Field hanya ada di superclass, sedangkan Dead Code hanya ada di subclass"
+   ],
+   "ans": 1,
+   "e": "Tanda Temporary Field: banyak pengecekan field != null sebelum dipakai."
+  },
+  {
+   "id": "Q057",
+   "topik": "OO Abusers",
+   "q": "class Stack extends ArrayList hanya demi push() dan pop(), tetapi pemanggil bebas memanggil get(i) dan add(i, e). Teknik yang tepat adalah ...",
+   "opts": [
+    "Replace Inheritance with Delegation: Stack menyimpan list dan hanya membuka push() dan pop()",
+    "Pull Up Field: naikkan field penyimpan data ke dalam class ArrayList",
+    "Push Down Method: pindahkan get() dan add() ke subclass lain dari ArrayList",
+    "Extract Superclass: buat superclass AbstractStack lalu pindahkan push dan pop"
+   ],
+   "ans": 0,
+   "e": "Hubungan is-a tidak masuk akal. Delegasi membatasi akses hanya pada method yang memang diinginkan."
+  },
+  {
+   "id": "Q058",
+   "topik": "OO Abusers",
+   "q": "```java\nclass Bird { void fly() { /* terbang */ } }\nclass Penguin extends Bird {\n    @Override void fly() { throw new UnsupportedOperationException(); }\n}\n```\nSmell dan prinsip yang dilanggar adalah ...",
+   "opts": [
+    "Switch Statements, melanggar Open-Closed Principle pada class turunan",
+    "Lazy Class, melanggar prinsip YAGNI pada class turunan",
+    "Refused Bequest, melanggar Liskov Substitution Principle",
+    "Alternative Classes with Different Interfaces, melanggar prinsip DRY"
+   ],
+   "ans": 2,
+   "e": "Subclass menolak kontrak warisan sehingga tidak bisa menggantikan superclass."
+  },
+  {
+   "id": "Q059",
+   "topik": "OO Abusers",
+   "q": "FileLogger punya write(String) dan DbLogger punya save(Entry), keduanya mencatat pesan. Perbaikan yang tepat adalah ...",
+   "opts": [
+    "Move Method dari FileLogger ke DbLogger supaya hanya ada satu class",
+    "Collapse Hierarchy, satukan keduanya menjadi subclass dan superclass",
+    "Inline Class, gabungkan DbLogger ke dalam FileLogger lalu hapus class tersebut",
+    "Rename Method agar seragam, lalu Extract Interface Logger"
+   ],
+   "ans": 3,
+   "e": "Dengan nama dan kontrak yang sama, klien bisa menukar keduanya secara polimorfis."
+  },
+  {
+   "id": "Q060",
+   "topik": "OO Abusers",
+   "q": "Klien harus bercabang `if (x instanceof EmailSender) ... else sms.sendSms(...)` karena dua class memiliki method berbeda untuk hal yang sama. Kerugian langsungnya adalah ...",
+   "opts": [
+    "klien tidak dapat menukar kedua class secara polimorfis dan terpaksa bercabang",
+    "klien tidak dapat memanggil method milik salah satu class secara langsung",
+    "kedua class wajib berada dalam package yang berbeda satu dengan yang lain",
+    "kedua class tidak dapat dibuat objeknya pada waktu yang bersamaan di klien dalam satu program"
+   ],
+   "ans": 0,
+   "e": "Antarmuka yang berbeda menghalangi substitusi dan memaksa klien tahu jenis class."
+  },
+  {
+   "id": "Q061",
+   "topik": "OO Abusers",
+   "q": "Perilaku objek Order berubah sepanjang hidupnya (DRAFT, PAID, SHIPPED) dan tiap method punya switch pada status itu. Teknik yang paling tepat adalah ...",
+   "opts": [
+    "Replace Type Code with Subclasses",
+    "Replace Type Code with Class (enum)",
+    "Replace Parameter with Explicit Methods",
+    "Replace Type Code with State/Strategy"
+   ],
+   "ans": 3,
+   "e": "Subclass tidak bisa berganti jenis saat objek hidup. State atau Strategy memungkinkan perilaku berganti di runtime."
+  },
+  {
+   "id": "Q062",
+   "topik": "OO Abusers",
+   "q": "Jenis akun (Basic atau Premium) tidak pernah berubah sejak objek dibuat, dan tiap jenis punya perilaku berbeda. Teknik yang paling tepat adalah ...",
+   "opts": [
+    "Replace Type Code with Subclasses",
+    "Replace Type Code with State/Strategy",
+    "Replace Type Code with Class (enum)",
+    "Replace Parameter with Explicit Methods"
+   ],
+   "ans": 0,
+   "e": "Jenis yang tetap sepanjang hidup objek dan kaya perilaku cocok menjadi subclass."
+  },
+  {
+   "id": "Q063",
+   "topik": "OO Abusers",
+   "q": "Dua class berfungsi sama. Setelah nama method disamakan, sebagian besar kode dan field ternyata identik. Langkah lanjutannya adalah ...",
+   "opts": [
+    "Extract Interface, lalu menyalin kode yang sama ke tiap class tersebut",
+    "Extract Superclass, lalu Pull Up Method dan Pull Up Field",
+    "Inline Class, lalu memindahkan semua field ke dalam class Main",
+    "Collapse Hierarchy, lalu menghapus salah satu class tanpa menyisakan perilaku"
+   ],
+   "ans": 1,
+   "e": "Interface hanya berbagi kontrak. Kode dan data yang sama berbagi lewat superclass."
+  },
+  {
+   "id": "Q064",
+   "topik": "OO Abusers",
+   "q": "Kapan Introduce Null Object tepat dipakai pada smell Temporary Field?",
+   "opts": [
+    "bila field hanya diisi sekali di konstruktor dan dideklarasikan final",
+    "bila field hanya dibaca oleh satu method private di dalam class itu",
+    "bila field sering dicek null di banyak tempat sebelum dipakai",
+    "bila field bertipe primitif dan tidak pernah bernilai null dalam kode"
+   ],
+   "ans": 2,
+   "e": "Null Object bukan solusi utama Temporary Field. Ia membantu ketika yang menjengkelkan adalah cek null yang berulang."
+  },
+  {
+   "id": "Q065",
+   "topik": "OO Abusers",
+   "q": "Perbedaan Parameterize Method dan Replace Parameter with Explicit Methods yang tepat adalah ...",
+   "opts": [
+    "keduanya sama-sama memecah satu method menjadi beberapa method yang lebih kecil tanpa menggabungkan apa pun",
+    "berkebalikan: satu menggabungkan method serupa lewat parameter, satu memecah method bercabang parameter",
+    "keduanya hanya berbeda nama, hasil refactoring pada kode yang sama identik pada semua kasus",
+    "keduanya sama-sama menggabungkan method serupa menjadi satu method berparameter, tanpa memecah apa pun"
+   ],
+   "ans": 1,
+   "e": "raise5() dan raise10() menjadi raise(persen). Sebaliknya, run(\"start\") menjadi start()."
+  },
+  {
+   "id": "Q066",
+   "topik": "OO Abusers",
+   "q": "Method render() di superclass Shape berisi `if (this instanceof Circle) ... else if (this instanceof Square) ...`. Smell dan perbaikannya adalah ...",
+   "opts": [
+    "Feature Envy, pindahkan render() ke class Main supaya lebih terpusat dan mudah dicari",
+    "Speculative Generality, hapus subclass yang belum sempat terpakai di mana pun",
+    "Refused Bequest, hapus pewarisan lalu pakai delegasi ke class yang diperlukan",
+    "Switch Statements versi instanceof, pindahkan tiap cabang menjadi override di subclass"
+   ],
+   "ans": 3,
+   "e": "Superclass yang mengenali subclass-nya sendiri adalah tanda polymorphism yang belum dipakai."
+  },
+  {
+   "id": "Q067",
+   "topik": "OO Abusers",
+   "q": "Langkah awal yang benar pada Replace Conditional with Polymorphism adalah ...",
+   "opts": [
+    "ubah semua cabang menjadi satu method statis di class Main sebelum membuat subclass",
+    "hapus seluruh switch lebih dulu, lalu buat subclass setelah compiler memberi daftar error",
+    "ganti switch dengan rangkaian if, lalu pindahkan if itu ke dalam konstruktor",
+    "buat subclass, pindahkan tiap cabang ke override-nya, lalu kurangi cabang asal bertahap"
+   ],
+   "ans": 3,
+   "e": "Dilakukan bertahap: satu cabang dipindah, diuji, baru cabang berikutnya."
+  },
+  {
+   "id": "Q068",
+   "topik": "OO Abusers",
+   "q": "Pernyataan yang paling tepat tentang Refused Bequest ringan, ketika subclass memakai sebagian besar warisan dan hanya mengabaikan satu method kecil, adalah ...",
+   "opts": [
+    "tidak selalu perlu dikejar, karena hubungan is-a masih masuk akal dan dampaknya kecil",
+    "bukan smell karena subclass tidak boleh menolak apa pun yang diwarisinya",
+    "hanya bisa diperbaiki dengan menghapus superclass beserta semua subclass-nya",
+    "wajib diperbaiki lebih dulu daripada smell lain karena selalu melanggar LSP berat"
+   ],
+   "ans": 0,
+   "e": "Smell menjadi serius bila subclass menolak sebagian besar warisan atau merusak kontrak."
+  },
+  {
+   "id": "Q069",
+   "topik": "OO Abusers",
+   "q": "Switch dengan satu case khusus `null` yang tersebar di banyak tempat paling cocok diatasi dengan ...",
+   "opts": [
+    "Replace Parameter with Explicit Methods agar tiap case punya method sendiri",
+    "Introduce Null Object agar case null tidak perlu ditulis di banyak tempat",
+    "Replace Type Code with Subclasses agar case null menjadi satu subclass",
+    "Consolidate Conditional Expression agar semua case digabung jadi satu ekspresi"
+   ],
+   "ans": 1,
+   "e": "Hanya case null yang berulang. Objek kosong menyatukannya."
+  },
+  {
+   "id": "Q070",
+   "topik": "Change Preventers",
+   "q": "Tiap kali tarif PPN berubah, tim mengedit CartService, InvoicePrinter, dan ReportService. Smell dan perbaikannya adalah ...",
+   "opts": [
+    "Divergent Change, pecah CartService dengan Extract Class menjadi beberapa class",
+    "Feature Envy, pindahkan semua method ke class yang memanggilnya setiap saat",
+    "Shotgun Surgery, pindahkan aturan pajak ke satu class dengan Move Method dan Move Field",
+    "Parallel Inheritance Hierarchies, hubungkan kedua hierarki lewat sebuah referensi"
+   ],
+   "ans": 2,
+   "e": "Satu alasan berubah, banyak class terkena. Pusatkan aturan di satu tempat."
+  },
+  {
+   "id": "Q071",
+   "topik": "Change Preventers",
+   "q": "OrderManager harus diedit ketika diskon berubah, ketika format invoice berubah, dan ketika audit log berubah. Smell dan perbaikannya adalah ...",
+   "opts": [
+    "Large Class saja, cukup dengan Extract Method pada method terpanjang",
+    "Divergent Change, Extract Class untuk diskon, format invoice, dan audit log",
+    "Middle Man, Remove Middle Man pada OrderManager supaya lebih tipis",
+    "Shotgun Surgery, Move Method seluruhnya ke satu class pusat saja"
+   ],
+   "ans": 1,
+   "e": "Satu class, tiga alasan berubah. Setiap alasan mendapat class sendiri."
+  },
+  {
+   "id": "Q072",
+   "topik": "Change Preventers",
+   "q": "Pernyataan yang benar tentang arah masalah Divergent Change dan Shotgun Surgery adalah ...",
+   "opts": [
+    "Divergent Change: satu alasan banyak class. Shotgun Surgery: satu class banyak alasan",
+    "Divergent Change dan Shotgun Surgery: banyak alasan yang mengenai banyak class sekaligus",
+    "Divergent Change: satu class banyak alasan. Shotgun Surgery: satu alasan banyak class",
+    "Divergent Change dan Shotgun Surgery: satu alasan yang selalu hanya mengenai satu class"
+   ],
+   "ans": 2,
+   "e": "Keduanya berkebalikan, karena itu obatnya pun berlawanan arah."
+  },
+  {
+   "id": "Q073",
+   "topik": "Change Preventers",
+   "q": "Pasangan smell dan teknik yang urutannya benar adalah (Extract Class; Move Method dan Move Field) untuk ...",
+   "opts": [
+    "Shotgun Surgery; Divergent Change",
+    "Parallel Inheritance Hierarchies; Divergent Change",
+    "Shotgun Surgery; Parallel Inheritance Hierarchies",
+    "Divergent Change; Shotgun Surgery"
+   ],
+   "ans": 3,
+   "e": "Pecah untuk Divergent Change, satukan untuk Shotgun Surgery."
+  },
+  {
+   "id": "Q074",
+   "topik": "Change Preventers",
+   "q": "Menambah subclass Dosen pada hierarki Person memaksa menambah DosenReport pada hierarki Report. Smell dan perbaikannya adalah ...",
+   "opts": [
+    "Shotgun Surgery, gabungkan kedua hierarki dengan Inline Class pada Person lalu hapus Report",
+    "Refused Bequest, hapus pewarisan dan ganti dengan delegasi di tiap subclass",
+    "Parallel Inheritance Hierarchies, hubungkan lewat referensi lalu hapus hierarki berlebih",
+    "Divergent Change, ekstrak class untuk tiap subclass di hierarki Person dan hierarki Report"
+   ],
+   "ans": 2,
+   "e": "Hierarki yang tumbuh berpasangan dihubungkan lewat referensi, lalu perilaku dipindahkan sehingga satu hierarki cukup."
+  },
+  {
+   "id": "Q075",
+   "topik": "Change Preventers",
+   "q": "Setelah Move Method dan Move Field untuk menangani Shotgun Surgery, class asal hampir kosong. Tindakan yang tepat adalah ...",
+   "opts": [
+    "Extract Subclass, jadikan sisanya subclass dari class tujuan pemindahan",
+    "Inline Class, gabungkan sisanya ke class lain lalu hapus class asal",
+    "Introduce Null Object, ganti class asal dengan objek yang berperilaku netral",
+    "Collapse Hierarchy, satukan class asal dengan superclass yang tidak ada"
+   ],
+   "ans": 1,
+   "e": "Class yang tersisa tanpa tanggung jawab menjadi Lazy Class, jadi digabungkan."
+  },
+  {
+   "id": "Q076",
+   "topik": "Change Preventers",
+   "q": "Literal 2500 (biaya admin) tertulis di tiga service. Perbaikan yang tepat adalah ...",
+   "opts": [
+    "tambahkan komentar yang sama di tiga tempat supaya perubahannya tidak terlewat",
+    "pindahkan ketiga service ke Main supaya angka itu hanya tertulis satu kali",
+    "buat subclass dari tiap service lalu isi biaya admin di masing-masing subclass",
+    "pusatkan di satu tempat seperti FeePolicy, lalu ketiga service memakainya"
+   ],
+   "ans": 3,
+   "e": "Aturan sekali tulis: perubahan tarif cukup di satu tempat."
+  },
+  {
+   "id": "Q077",
+   "topik": "Change Preventers",
+   "q": "Bukti yang paling kuat untuk menyatakan Divergent Change pada jawaban ujian adalah ...",
+   "opts": [
+    "alasan berubah yang berbeda: kebijakan X mengubah method A dan kebijakan Y mengubah method B di class sama",
+    "jumlah field yang tidak dipakai oleh setengah dari seluruh method di class itu pada versi terbaru",
+    "jumlah baris class yang melebihi ratusan dibandingkan dengan class lain di proyek, terutama class inti sistem",
+    "banyaknya class lain yang memanggil method milik class tersebut di dalam proyek selama beberapa bulan terakhir"
+   ],
+   "ans": 0,
+   "e": "Divergent Change dibuktikan lewat alasan berubah, bukan sekadar ukuran."
+  },
+  {
+   "id": "Q078",
+   "topik": "Change Preventers",
+   "q": "Prinsip yang paling langsung dilanggar Shotgun Surgery adalah ...",
+   "opts": [
+    "LSP dan ISP",
+    "Law of Demeter dan DIP",
+    "KISS dan YAGNI",
+    "DRY dan High Cohesion"
+   ],
+   "ans": 3,
+   "e": "Logika sejenis tersebar, padahal seharusnya terpusat dalam satu class yang kohesif."
+  },
+  {
+   "id": "Q079",
+   "topik": "Change Preventers",
+   "q": "Perbedaan Shotgun Surgery dan Duplicate Code yang tepat adalah ...",
+   "opts": [
+    "Shotgun Surgery hanya terjadi pada interface, sedangkan Duplicate Code hanya terjadi pada enum di proyek",
+    "keduanya sama persis dan selalu muncul bersama dengan teknik perbaikan yang sama pula di semua kasus",
+    "Shotgun Surgery: kode yang sama disalin di banyak tempat. Duplicate Code: satu perubahan menyentuh banyak class",
+    "Shotgun Surgery: satu perubahan menyentuh banyak class walau kode berbeda. Duplicate Code: kode sama disalin"
+   ],
+   "ans": 3,
+   "e": "Shotgun Surgery dinilai dari penyebaran perubahan, Duplicate Code dari kemiripan kode."
+  },
+  {
+   "id": "Q080",
+   "topik": "Change Preventers",
+   "q": "Class Product berisi price, taxRate, discountRule, imagePath, dan thumbnailSize. Perubahan harga tidak menyentuh gambar, perubahan gambar tidak menyentuh harga. Smell dan perbaikannya adalah ...",
+   "opts": [
+    "Primitive Obsession, ganti semua field menjadi enum yang menyatukan nilai",
+    "Shotgun Surgery, kumpulkan seluruh field ke satu tempat di class Product",
+    "Data Clumps, bungkus semua field sebagai satu parameter object di tiap method",
+    "Divergent Change, pecah menjadi class Pricing dan class ProductImage"
+   ],
+   "ans": 3,
+   "e": "Dua kelompok field punya alasan berubah yang tidak saling terkait, jadi masing-masing menjadi class."
+  },
+  {
+   "id": "Q081",
+   "topik": "Change Preventers",
+   "q": "Setelah Extract Class pada Divergent Change, nasib class lama yang tepat adalah ...",
+   "opts": [
+    "tetap ada sebagai orkestrator yang memanggil class hasil ekstraksi",
+    "menjadi interface kosong tanpa method yang diimplementasikan class baru",
+    "dihapus karena seluruh isinya sudah berpindah ke class yang baru dibuat",
+    "menjadi superclass dari semua class hasil ekstraksi yang baru dibuat itu"
+   ],
+   "ans": 0,
+   "e": "Class lama menjadi pengatur alur, sedangkan detail tiap alasan berubah ada di class baru."
+  },
+  {
+   "id": "Q082",
+   "topik": "Change Preventers",
+   "q": "Mengapa kategori ini dinamai Change Preventers?",
+   "opts": [
+    "class di dalamnya tidak boleh diubah oleh anggota tim selain pembuatnya",
+    "perubahan bisnis kecil menuntut banyak edit, atau satu class berubah karena banyak alasan",
+    "perubahan di dalamnya selalu ditolak oleh compiler sampai semua tes lulus",
+    "kode di dalamnya tidak dapat diubah karena dilindungi oleh modifier final"
+   ],
+   "ans": 1,
+   "e": "Smell di kategori ini membuat perubahan mahal dan berisiko."
+  },
+  {
+   "id": "Q083",
+   "topik": "Couplers",
+   "q": "```java\ndouble total(Order o) {\n    double t = 0;\n    for (Item i : o.getItems()) t += i.getPrice() * i.getQty();\n    return t;\n}\n```\nBila method ini berada di class Report, smell dan perbaikannya adalah ...",
+   "opts": [
+    "Feature Envy, pindahkan ke Order sebagai Order.total()",
+    "Inappropriate Intimacy, enkapsulasi field Order dengan Encapsulate Field",
+    "Message Chains, sembunyikan getItems() dengan Hide Delegate pada Order",
+    "Middle Man, hapus Report dengan Remove Middle Man dari pemanggilnya"
+   ],
+   "ans": 0,
+   "e": "Method hanya memakai data Order dan Item, jadi perilaku itu milik Order."
+  },
+  {
+   "id": "Q084",
+   "topik": "Couplers",
+   "q": "Class Loan membaca dan menulis langsung field privat milik Member, dan Member juga mengubah field Loan. Smell-nya adalah ...",
+   "opts": [
+    "Message Chains",
+    "Middle Man",
+    "Inappropriate Intimacy",
+    "Feature Envy"
+   ],
+   "ans": 2,
+   "e": "Dua class saling mengorek detail satu sama lain. Feature Envy hanya satu arah dan hanya satu method."
+  },
+  {
+   "id": "Q085",
+   "topik": "Couplers",
+   "q": "`String c = loan.member.address().city();` adalah smell ... dan perbaikannya ...",
+   "opts": [
+    "Inappropriate Intimacy, Change Bidirectional Association to Unidirectional",
+    "Feature Envy, Move Method dari Loan ke class Address",
+    "Message Chains, Hide Delegate dengan menambah Member.city()",
+    "Middle Man, Remove Middle Man pada Member"
+   ],
+   "ans": 2,
+   "e": "Klien terikat pada seluruh jalur. Setelah Hide Delegate, klien cukup memanggil satu method."
+  },
+  {
+   "id": "Q086",
+   "topik": "Couplers",
+   "q": "LoanDesk hanya berisi save() dan find() yang masing-masing langsung memanggil LoanRepository.save() dan find(). Perbaikannya adalah ...",
+   "opts": [
+    "Extract Class, pecah LoanDesk menjadi dua class baru",
+    "Hide Delegate, tambahkan method delegasi lain di LoanDesk",
+    "Move Method, pindahkan save() dan find() ke class Main",
+    "Remove Middle Man, klien memanggil LoanRepository langsung"
+   ],
+   "ans": 3,
+   "e": "Perantara tanpa nilai tambah dihapus."
+  },
+  {
+   "id": "Q087",
+   "topik": "Couplers",
+   "q": "Setelah banyak Hide Delegate, Employee berisi 20 method yang hanya meneruskan ke Department. Tindakan yang tepat adalah ...",
+   "opts": [
+    "Extract Superclass untuk Employee dan Department agar keduanya setara",
+    "Remove Middle Man untuk delegasi murni, biarkan klien memanggil Department langsung",
+    "Hide Delegate lagi pada Department agar rantai pemanggilan makin pendek",
+    "Move Field seluruh data Department ke Employee supaya tidak ada delegasi"
+   ],
+   "ans": 1,
+   "e": "Hide Delegate dan Remove Middle Man dipakai bergantian untuk menjaga keseimbangan."
+  },
+  {
+   "id": "Q088",
+   "topik": "Couplers",
+   "q": "Kecenderungan Feature Envy justru dibenarkan ketika ...",
+   "opts": [
+    "method itu private dan hanya dipanggil dari satu tempat dalam class yang sama",
+    "class pemilik data memiliki lebih dari sepuluh field yang saling berkaitan",
+    "perilaku sengaja dipisahkan dari data agar mudah diganti, seperti pada Strategy atau Visitor",
+    "method hanya memakai satu getter dari objek lain dan selebihnya milik sendiri, sehingga pengaruhnya sangat kecil"
+   ],
+   "ans": 2,
+   "e": "Pemisahan yang disengaja untuk fleksibilitas bukan smell. Yang bermasalah adalah pemisahan tanpa alasan."
+  },
+  {
+   "id": "Q089",
+   "topik": "Couplers",
+   "q": "hitungGaji() 20 baris: separuhnya memakai data Employee, separuhnya memakai data Department. Langkah yang tepat adalah ...",
+   "opts": [
+    "Move Method seluruh hitungGaji() ke Department tanpa memecah isi method yang ada sekarang",
+    "Hide Delegate agar hitungGaji() tidak perlu menyentuh data Department",
+    "Extract Method untuk bagian yang iri, lalu Move Method ke class pemilik datanya",
+    "Inline Method agar kedua bagian berada di satu tempat yang sama"
+   ],
+   "ans": 2,
+   "e": "Hanya potongan yang iri yang dipindahkan. Sisanya tetap di tempat."
+  },
+  {
+   "id": "Q090",
+   "topik": "Couplers",
+   "q": "Ekspresi mana yang masih dalam batas rantai maksimal dua menurut catatan dosen?",
+   "opts": [
+    "order.getCustomer().getName()",
+    "user.getProfile().getContact().getEmail()",
+    "shop.getOwner().getAccount().getBalance()",
+    "order.getCustomer().getAddress().getCity()"
+   ],
+   "ans": 0,
+   "e": "Lebih dari dua langkah penelusuran dianggap Message Chains."
+  },
+  {
+   "id": "Q091",
+   "topik": "Couplers",
+   "q": "Setelah Hide Delegate, klien tidak lagi bergantung pada ...",
+   "opts": [
+    "struktur Department yang berada di balik Employee",
+    "Employee yang menyediakan method delegasi itu sendiri",
+    "package tempat class Employee dideklarasikan di dalam proyek",
+    "bahasa pemrograman yang dipakai untuk menulis kedua class"
+   ],
+   "ans": 0,
+   "e": "Itulah tujuan Hide Delegate: menyembunyikan jalur ke objek di dalamnya."
+  },
+  {
+   "id": "Q092",
+   "topik": "Couplers",
+   "q": "Hubungan dua arah Order dan Customer ternyata hanya dipakai satu arah. Teknik yang tepat adalah ...",
+   "opts": [
+    "Replace Delegation with Inheritance",
+    "Change Unidirectional Association to Bidirectional",
+    "Change Bidirectional Association to Unidirectional",
+    "Replace Parameter with Explicit Methods"
+   ],
+   "ans": 2,
+   "e": "Arah yang tak dipakai dihapus untuk mengurangi keterikatan."
+  },
+  {
+   "id": "Q093",
+   "topik": "Couplers",
+   "q": "Middle Man meneruskan hampir semua method ke satu class, dan hubungan is-a di antara keduanya masuk akal. Teknik yang tepat adalah ...",
+   "opts": [
+    "Push Down Method",
+    "Replace Delegation with Inheritance",
+    "Collapse Hierarchy",
+    "Replace Inheritance with Delegation"
+   ],
+   "ans": 1,
+   "e": "Bila hampir semua method sudah diteruskan, pewarisan lebih ringkas daripada delegasi manual."
+  },
+  {
+   "id": "Q094",
+   "topik": "Couplers",
+   "q": "Perbedaan Feature Envy dan Inappropriate Intimacy yang benar adalah ...",
+   "opts": [
+    "Feature Envy: dua class saling mengorek detail. Intimacy: satu method iri pada data class lain",
+    "Feature Envy: satu method iri pada data class lain. Intimacy: dua class saling mengorek detail",
+    "keduanya sama persis dan hanya dibedakan oleh jumlah parameter method yang bersangkutan",
+    "Feature Envy hanya terjadi antar-interface, sedangkan Intimacy hanya antar-enum"
+   ],
+   "ans": 1,
+   "e": "Feature Envy bersifat satu arah dan terpusat pada method. Intimacy dua arah dan melibatkan class."
+  },
+  {
+   "id": "Q095",
+   "topik": "Couplers",
+   "q": "Smell yang paling langsung melanggar Law of Demeter adalah ...",
+   "opts": [
+    "Middle Man",
+    "Message Chains",
+    "Temporary Field",
+    "Lazy Class"
+   ],
+   "ans": 1,
+   "e": "Rantai pemanggilan menelusuri objek yang bukan teman langsung."
+  },
+  {
+   "id": "Q096",
+   "topik": "Couplers",
+   "q": "Setelah menyamarkan rantai dengan Hide Delegate, mengapa class A lebih mudah diuji?",
+   "opts": [
+    "A tidak perlu menyiapkan seluruh struktur objek di baliknya, cukup satu objek perantara",
+    "A tidak lagi perlu dikompilasi bersama class lain yang ada di proyek itu",
+    "A tidak lagi memerlukan test karena perilakunya sudah ditentukan oleh compiler",
+    "A otomatis tidak lagi memiliki dependensi terhadap class mana pun saat diuji"
+   ],
+   "ans": 0,
+   "e": "Kopling rendah berarti sedikit objek yang perlu disiapkan saat pengujian."
+  },
+  {
+   "id": "Q097",
+   "topik": "Couplers",
+   "q": "Langkah yang benar pada Move Method sebelum menghapus method lama adalah ...",
+   "opts": [
+    "jadikan method lama private agar tidak dapat dipanggil lagi dari luar",
+    "salin method ke Main, lalu hapus method lama dari class asalnya sekaligus",
+    "jadikan method lama delegasi ke yang baru, uji, lalu ganti pemanggil dan hapus yang lama",
+    "hapus method lama lebih dulu supaya compiler menunjukkan semua pemanggilnya yang masih memakainya"
+   ],
+   "ans": 2,
+   "e": "Langkah kecil: tiap tahap tetap kompilasi dan lulus tes."
+  },
+  {
+   "id": "Q098",
+   "topik": "Couplers",
+   "q": "Encapsulate Field pada Inappropriate Intimacy menyelesaikan ...",
+   "opts": [
+    "seluruh masalah, karena setelah getter dan setter ada, tidak ada keintiman tersisa di antara keduanya",
+    "akses langsung ke field, sedangkan perilakunya masih perlu dipindahkan dengan Move Method",
+    "hanya penamaan field, tanpa mengubah ketergantungan antar-class yang ada sekarang",
+    "ketergantungan pewarisan yang tidak diperlukan antara kedua class yang bersangkutan"
+   ],
+   "ans": 1,
+   "e": "Getter dan setter saja belum cukup. Perilaku harus tinggal di pemilik datanya."
+  },
+  {
+   "id": "Q099",
+   "topik": "Couplers",
+   "q": "Cara paling cepat mendeteksi Feature Envy pada sebuah method adalah ...",
+   "opts": [
+    "membandingkan pemakaian data: lebih banyak memakai data class lain dibanding class sendiri",
+    "menghitung jumlah method private dan membandingkannya dengan method public",
+    "menghitung jumlah baris method dan membandingkannya dengan batas sepuluh baris yang berlaku di materi",
+    "menghitung jumlah parameter dan membandingkannya dengan batas empat parameter"
+   ],
+   "ans": 0,
+   "e": "Hitung getter class lain yang dipanggil dibanding field class sendiri yang dipakai."
+  },
+  {
+   "id": "Q100",
+   "topik": "Couplers",
+   "q": "Prinsip yang ditegakkan lewat penyelesaian smell kategori Couplers adalah ...",
+   "opts": [
+    "Open-Closed dan Liskov Substitution",
+    "YAGNI dan Interface Segregation",
+    "Low Coupling dan Law of Demeter",
+    "DRY dan Design by Contract"
+   ],
+   "ans": 2,
+   "e": "Couplers adalah keterikatan berlebih antar-class."
+  },
+  {
+   "id": "Q101",
+   "topik": "Dispensables",
+   "q": "```java\n// cek apakah umur di atas 17\nif (u.a > 17) { ... }\n```\nPerbaikan yang paling tepat adalah ...",
+   "opts": [
+    "Comments: beri nama jelas lewat isAdult() dan konstanta MIN_ADULT_AGE sehingga komentar tak perlu",
+    "Speculative Generality: hapus pengecekan umur karena belum ada aturan yang memakainya",
+    "Dead Code: hapus if karena kondisi itu hampir selalu bernilai benar saat runtime",
+    "Comments: tambahkan javadoc lengkap di atas if agar maksud kondisi terdokumentasi"
+   ],
+   "ans": 0,
+   "e": "Komentar yang menerjemahkan kode adalah tanda nama yang buruk. Perbaiki namanya, bukan menambah teks."
+  },
+  {
+   "id": "Q102",
+   "topik": "Dispensables",
+   "q": "Jenis komentar yang masih bernilai menurut materi adalah ...",
+   "opts": [
+    "komentar yang menyimpan versi lama kode yang sengaja dinonaktifkan sementara waktu",
+    "komentar yang mengulang nama method dengan susunan kalimat yang sedikit berbeda",
+    "komentar yang menerjemahkan tiap baris kode ke dalam kalimat bahasa sehari-hari",
+    "komentar yang menjelaskan alasan di balik keputusan yang tidak tampak dari kode itu sendiri"
+   ],
+   "ans": 3,
+   "e": "Kode menjelaskan apa dan bagaimana. Komentar yang baik menjelaskan mengapa."
+  },
+  {
+   "id": "Q103",
+   "topik": "Dispensables",
+   "q": "Komentar `// saldo harus >= 0 sebelum method ini dipanggil` ada di atas method debit(). Teknik yang tepat adalah ...",
+   "opts": [
+    "Extract Method, pindahkan seluruh isi debit() ke method baru bernama checkBalance(), lalu panggil dari debit()",
+    "Rename Method, ganti nama debit() menjadi debitIfBalanceNotNegative() saja",
+    "Substitute Algorithm, ganti rumus pengurangan saldo dengan algoritma lain",
+    "Introduce Assertion, ubah syarat di komentar menjadi pengecekan yang benar-benar ditegakkan"
+   ],
+   "ans": 3,
+   "e": "Syarat yang hanya hidup di komentar bisa dilanggar tanpa ada yang tahu."
+  },
+  {
+   "id": "Q104",
+   "topik": "Dispensables",
+   "q": "Dua subclass memiliki method dengan urutan langkah sama (buka, proses, tutup), dan hanya langkah proses yang berbeda. Teknik yang tepat adalah ...",
+   "opts": [
+    "Collapse Hierarchy",
+    "Pull Up Field",
+    "Extract Interface",
+    "Form Template Method"
+   ],
+   "ans": 3,
+   "e": "Kerangka dinaikkan ke superclass, langkah yang berbeda menjadi method yang di-override."
+  },
+  {
+   "id": "Q105",
+   "topik": "Dispensables",
+   "q": "Dua subclass dari satu superclass sama-sama punya field name dan method getName() yang identik. Teknik yang tepat adalah ...",
+   "opts": [
+    "Push Down Field dan Push Down Method",
+    "Extract Subclass dan Extract Interface",
+    "Pull Up Field dan Pull Up Method",
+    "Collapse Hierarchy dan Inline Class"
+   ],
+   "ans": 2,
+   "e": "Anggota yang sama di semua anak naik ke induk."
+  },
+  {
+   "id": "Q106",
+   "topik": "Dispensables",
+   "q": "Dua class yang tidak berhubungan memuat blok kode duplikat yang sama persis. Tindakan yang tepat adalah ...",
+   "opts": [
+    "jadikan salah satu class sebagai subclass dari yang lain agar kodenya diwarisi",
+    "Extract Method atau Extract Class, lalu panggil dari kedua class itu",
+    "salin kode itu ke Main lalu hapus dari kedua class yang memuatnya sekarang",
+    "gabungkan kedua class menjadi satu class besar yang memuat semua method"
+   ],
+   "ans": 1,
+   "e": "Tidak ada hubungan is-a, jadi pewarisan bukan jawabannya. Kumpulkan kode di tempat yang bisa dipanggil keduanya."
+  },
+  {
+   "id": "Q107",
+   "topik": "Dispensables",
+   "q": "Method 30 baris berisi dua loop bersarang yang hasilnya sama dengan satu pemanggilan method library. Teknik yang tepat adalah ...",
+   "opts": [
+    "Substitute Algorithm",
+    "Inline Method",
+    "Replace Method with Method Object",
+    "Extract Method"
+   ],
+   "ans": 0,
+   "e": "Seluruh isi method diganti dengan cara lain yang lebih sederhana dan hasilnya sama."
+  },
+  {
+   "id": "Q108",
+   "topik": "Dispensables",
+   "q": "```java\nclass RupiahFormatter {\n    String format(int amount) { return \"Rp\" + amount; }\n}\n```\nClass ini hanya dipakai di satu tempat. Smell dan perbaikannya adalah ...",
+   "opts": [
+    "Lazy Class, Inline Class ke pemakainya",
+    "Primitive Obsession, Replace Data Value with Object",
+    "Middle Man, Remove Middle Man lalu Hide Delegate",
+    "Data Class, Encapsulate Field dan Remove Setting Method"
+   ],
+   "ans": 0,
+   "e": "Class tidak punya cukup tanggung jawab untuk layak berdiri sendiri."
+  },
+  {
+   "id": "Q109",
+   "topik": "Dispensables",
+   "q": "Class kecil yang masih dapat dibenarkan adalah ...",
+   "opts": [
+    "class yang hanya memiliki field dan getter tanpa ada perilaku di dalamnya",
+    "pembungkus tipis yang menyembunyikan library pihak ketiga di balik antarmuka milik sendiri",
+    "class dengan satu method yang sengaja dibuat untuk dipanggil hanya dari Main",
+    "class turunan yang tidak menambah satu pun method baru dari class induknya"
+   ],
+   "ans": 1,
+   "e": "Pembungkus yang melindungi dari perubahan library punya tujuan jelas, jadi bukan Lazy Class."
+  },
+  {
+   "id": "Q110",
+   "topik": "Dispensables",
+   "q": "Superclass Account hanya punya satu subclass SavingAccount yang hampir tidak berbeda dari induknya. Teknik yang tepat adalah ...",
+   "opts": [
+    "Push Down Method",
+    "Collapse Hierarchy",
+    "Extract Superclass",
+    "Replace Inheritance with Delegation"
+   ],
+   "ans": 1,
+   "e": "Hierarki yang tidak lagi membedakan apa-apa digabungkan menjadi satu class."
+  },
+  {
+   "id": "Q111",
+   "topik": "Dispensables",
+   "q": "Class Item hanya berisi tiga field beserta getter dan setter, sedangkan perhitungan nilai dan stok menipis ada di class lain. Smell dan perbaikannya adalah ...",
+   "opts": [
+    "Temporary Field, jadikan ketiga field sebagai variabel lokal di pemanggil",
+    "Data Class, pindahkan perilaku yang memakai data itu ke Item dengan Move Method",
+    "Primitive Obsession, ganti ketiga field dengan tipe enum yang seragam",
+    "Lazy Class, gabungkan Item ke class pemanggilnya dengan Inline Class"
+   ],
+   "ans": 1,
+   "e": "Data tanpa perilaku mengundang logika yang tersebar di class lain."
+  },
+  {
+   "id": "Q112",
+   "topik": "Dispensables",
+   "q": "Data Class tidak perlu diperbaiki ketika ...",
+   "opts": [
+    "ia dipakai oleh banyak class sehingga setiap perubahan berisiko besar",
+    "field-nya lebih dari sepuluh sehingga sulit digabungkan dengan class lain",
+    "ia ditulis lebih dulu dibanding class lain yang memakai datanya sekarang",
+    "ia memang DTO atau record pengangkut data antarlapisan tanpa aturan bisnis"
+   ],
+   "ans": 3,
+   "e": "Class pembawa data murni di batas sistem bukan smell."
+  },
+  {
+   "id": "Q113",
+   "topik": "Dispensables",
+   "q": "Urutan langkah yang tepat untuk Data Class adalah ...",
+   "opts": [
+    "Encapsulate Field dulu, lalu menghapus semua getter supaya field benar-benar tersembunyi",
+    "Remove Setting Method dulu, lalu menjadikan class abstract agar tidak bisa dibuat objeknya",
+    "Encapsulate Field, Remove Setting Method bila perlu, lalu Move Method dari pemakai",
+    "Move Method dari pemakai dulu, lalu menjadikan semua field public agar mudah diakses"
+   ],
+   "ans": 2,
+   "e": "Sembunyikan data, batasi perubahan, lalu bawa perilaku yang memakainya ke dalam class."
+  },
+  {
+   "id": "Q114",
+   "topik": "Dispensables",
+   "q": "Method legacyReport() tidak pernah dipanggil dan field lastRun tidak pernah dibaca. Perbaikan yang tepat adalah ...",
+   "opts": [
+    "jadikan keduanya private supaya tidak terlihat dari luar class tempat definisinya",
+    "beri komentar pada keduanya supaya masih bisa dipulihkan bila nanti dibutuhkan",
+    "hapus keduanya karena riwayatnya sudah tersimpan di version control",
+    "pindahkan keduanya ke class Main agar tidak mengganggu class aslinya sekarang"
+   ],
+   "ans": 2,
+   "e": "Kode mati menambah beban baca tanpa manfaat, dan sejarahnya tidak hilang dari repositori."
+  },
+  {
+   "id": "Q115",
+   "topik": "Dispensables",
+   "q": "Blok kode lama dibiarkan di dalam komentar \"jaga-jaga\". Penilaian yang tepat adalah ...",
+   "opts": [
+    "Lazy Class yang tersamar, pindahkan komentar itu menjadi class tersendiri",
+    "Dead Code dalam bentuk komentar, hapus saja karena version control menyimpannya",
+    "Speculative Generality yang wajar, biarkan sampai fitur terkait benar-benar ada",
+    "Comments yang bermanfaat, ubah menjadi javadoc agar terdokumentasi dengan rapi"
+   ],
+   "ans": 1,
+   "e": "Kode yang dinonaktifkan membingungkan pembaca dan tidak pernah diperbarui."
+  },
+  {
+   "id": "Q116",
+   "topik": "Dispensables",
+   "q": "Kelas abstrak Exporter punya satu subclass TextExporter, hook beforeExport() yang tak pernah dipanggil, dan parameter currency yang tak dipakai. Smell yang paling tepat adalah ...",
+   "opts": [
+    "Speculative Generality",
+    "Lazy Class",
+    "Parallel Inheritance Hierarchies",
+    "Refused Bequest"
+   ],
+   "ans": 0,
+   "e": "Abstraksi dan parameter disiapkan untuk kebutuhan yang belum ada. Obatnya Collapse Hierarchy dan Remove Parameter."
+  },
+  {
+   "id": "Q117",
+   "topik": "Dispensables",
+   "q": "Perbedaan Lazy Class dan Speculative Generality yang tepat adalah ...",
+   "opts": [
+    "keduanya sama dan selalu diperbaiki dengan satu teknik yang sama persis dalam semua kasus",
+    "Lazy Class hanya terjadi pada interface, sedangkan Speculative Generality hanya pada enum",
+    "Lazy Class: class terlalu kecil untuk layak ada. Speculative Generality: abstraksi untuk masa depan yang belum ada",
+    "Lazy Class: abstraksi disiapkan untuk masa depan. Speculative Generality: class terlalu kecil untuk layak ada"
+   ],
+   "ans": 2,
+   "e": "Keduanya sering muncul bersama dan sama-sama diobati dengan menyederhanakan struktur."
+  },
+  {
+   "id": "Q118",
+   "topik": "Dispensables",
+   "q": "Perbedaan Dead Code dan Speculative Generality yang tepat adalah ...",
+   "opts": [
+    "Dead Code: kode yang tidak lagi dijalankan. Speculative Generality: kode yang dibuat sebelum ada kebutuhan",
+    "Dead Code: kode yang dibuat sebelum ada kebutuhan. Speculative Generality: kode yang tidak lagi dijalankan",
+    "tidak ada perbedaan karena keduanya berarti kode yang tidak ada dalam sistem produksi",
+    "Dead Code hanya ada pada method, sedangkan Speculative Generality hanya ada pada field"
+   ],
+   "ans": 0,
+   "e": "Dead Code mengacu pada kode yang tersisa dari masa lalu, Speculative Generality pada kode yang dibangun untuk masa depan."
+  },
+  {
+   "id": "Q119",
+   "topik": "Dispensables",
+   "q": "Dua method di class yang sama berisi blok 8 baris identik. Tindakan yang tepat adalah ...",
+   "opts": [
+    "Substitute Algorithm agar kedua method dapat memakai library yang sama",
+    "Pull Up Method ke superclass lalu hapus blok dari kedua method yang ada",
+    "Form Template Method agar kerangka dinaikkan ke dalam superclass baru",
+    "Extract Method lalu panggil dari kedua method"
+   ],
+   "ans": 3,
+   "e": "Satu class saja tidak butuh hierarki. Cukup satu method bersama."
+  },
+  {
+   "id": "Q120",
+   "topik": "Dispensables",
+   "q": "Komentar mana yang paling mencurigakan sebagai tanda kode kurang jelas?",
+   "opts": [
+    "// workaround bug library versi 2.3, hapus bila sudah memakai versi terbaru",
+    "// format NIK: 16 digit, dua digit pertama menandakan kode provinsi pemilik",
+    "// gunakan BigDecimal, double menghasilkan selisih pembulatan pada nilai uang",
+    "// ambil setiap elemen dari list lalu tambahkan nilainya ke variabel total"
+   ],
+   "ans": 3,
+   "e": "Komentar yang hanya mengulang apa yang dilakukan kode adalah gejala. Tiga lainnya menjelaskan alasan atau konteks."
+  },
+  {
+   "id": "Q121",
+   "topik": "Dispensables",
+   "q": "Menghapus Dispensables umumnya aman dan menguntungkan karena ...",
+   "opts": [
+    "jumlah class yang berkurang menjamin tidak ada lagi smell dari kategori lain",
+    "compiler hanya menerima program yang tidak mengandung kode yang tidak terpakai",
+    "kode menjadi lebih sedikit dan lebih jelas tanpa kehilangan perilaku, asalkan tes tetap lulus",
+    "kode otomatis berjalan lebih cepat karena jumlah barisnya berkurang secara nyata"
+   ],
+   "ans": 2,
+   "e": "Yang dibuang adalah beban tanpa fungsi. Perilaku luar tidak berubah."
+  },
+  {
+   "id": "Q122",
+   "topik": "Dispensables",
+   "q": "Langkah yang benar pada Inline Class adalah ...",
+   "opts": [
+    "salin class itu ke Main, lalu hapus class aslinya dari package tempat ia berada",
+    "jadikan class itu abstract, lalu minta class lain mewarisinya agar fiturnya terbawa",
+    "pindahkan semua fitur ke class lain, ubah pemanggil, lalu hapus class yang kosong",
+    "hapus class lebih dulu, lalu perbaiki semua error kompilasi yang muncul sesudahnya"
+   ],
+   "ans": 2,
+   "e": "Fitur pindah dulu, penghapusan paling akhir."
+  },
+  {
+   "id": "Q123",
+   "topik": "Katalog",
+   "q": "Inline Method dilakukan ketika ...",
+   "opts": [
+    "method bersifat abstract dan diimplementasikan oleh lebih dari satu subclass di proyek yang sama",
+    "method memiliki banyak parameter yang sebagian besar tidak lagi dipakai di dalamnya",
+    "method dipanggil dari banyak tempat dan isinya panjang serta sudah rumit sekali",
+    "isi method sama jelasnya dengan namanya, atau method hanya meneruskan ke method lain"
+   ],
+   "ans": 3,
+   "e": "Method terlalu sepele hanya menambah satu lapis yang tidak perlu."
+  },
+  {
+   "id": "Q124",
+   "topik": "Katalog",
+   "q": "Ekspresi perhitungan yang sama dibutuhkan di beberapa method, dan kini ditampung dalam variabel lokal di salah satunya. Teknik yang tepat adalah ...",
+   "opts": [
+    "Inline Temp, tulis ulang ekspresi itu langsung di setiap tempat pemakaiannya",
+    "Extract Variable, beri nama pada ekspresi itu di setiap method yang memakainya",
+    "Split Temporary Variable, pakai satu variabel berbeda di setiap method itu",
+    "Replace Temp with Query, jadikan ekspresi itu sebagai method yang bisa dipanggil semua method"
+   ],
+   "ans": 3,
+   "e": "Variabel lokal hanya terlihat di satu method. Method query bisa dipakai bersama."
+  },
+  {
+   "id": "Q125",
+   "topik": "Katalog",
+   "q": "```java\nif (age < 18) return 0;\nif (isStudent) return 0;\nif (isDisabled) return 0;\nreturn base * rate;\n```\nTeknik yang paling tepat adalah ...",
+   "opts": [
+    "Decompose Conditional, pecah tiap kondisi menjadi method yang berbeda sendiri-sendiri",
+    "Introduce Null Object, buat objek netral untuk menggantikan pengecekan kondisi itu",
+    "Consolidate Conditional Expression, lalu Extract Method misalnya isExempt()",
+    "Replace Conditional with Polymorphism, buat subclass untuk tiap kondisi pengecualian"
+   ],
+   "ans": 2,
+   "e": "Tiga kondisi menghasilkan hasil yang sama sehingga digabung dan diberi satu nama."
+  },
+  {
+   "id": "Q126",
+   "topik": "Katalog",
+   "q": "```java\nif (user != null) {\n    if (user.isActive()) {\n        if (user.hasRole(ADMIN)) {\n            grantAccess();\n        }\n    }\n}\n```\nTeknik yang paling tepat adalah ...",
+   "opts": [
+    "Introduce Parameter Object, bungkus user dan role dalam satu objek bersama",
+    "Decompose Conditional, ekstrak setiap kondisi dan cabangnya menjadi method bernama sendiri-sendiri",
+    "Replace Nested Conditional with Guard Clauses, tolak kasus khusus di awal lalu keluar lebih dulu",
+    "Replace Conditional with Polymorphism, buat subclass untuk tiap status pengguna"
+   ],
+   "ans": 2,
+   "e": "Guard clause menghilangkan tingkat indentasi dan membuat jalur utama mudah diikuti."
+  },
+  {
+   "id": "Q127",
+   "topik": "Katalog",
+   "q": "Method getTotalAndReset() mengembalikan total sekaligus mengosongkan keranjang. Teknik yang tepat adalah ...",
+   "opts": [
+    "Extract Variable: simpan total ke variabel lokal sebelum keranjang dikosongkan",
+    "Rename Method: ubah namanya menjadi getTotalThenClear() agar efek sampingnya jelas bagi pemanggil",
+    "Separate Query from Modifier: getTotal() tanpa efek samping dan reset() yang mengubah state",
+    "Introduce Parameter Object: bungkus total dan status keranjang dalam satu objek"
+   ],
+   "ans": 2,
+   "e": "Query tanpa efek samping aman dipanggil berkali-kali."
+  },
+  {
+   "id": "Q128",
+   "topik": "Katalog",
+   "q": "Sebuah method di superclass hanya dipakai oleh satu subclass. Teknik yang tepat adalah ...",
+   "opts": [
+    "Collapse Hierarchy",
+    "Pull Up Method",
+    "Push Down Method",
+    "Extract Superclass"
+   ],
+   "ans": 2,
+   "e": "Method yang tidak relevan bagi sebagian besar anak dipindah ke anak yang memakainya."
+  },
+  {
+   "id": "Q129",
+   "topik": "Katalog",
+   "q": "`getItems()` mengembalikan List asli sehingga pemanggil dapat memanggil add() dan remove() langsung. Teknik yang tepat adalah ...",
+   "opts": [
+    "Hide Delegate: sembunyikan list di balik class perantara yang meneruskan semua panggilan",
+    "Encapsulate Field: jadikan field list private lalu biarkan getter tetap mengembalikan list asli",
+    "Self Encapsulate Field: akses list lewat getter dan setter di dalam class itu sendiri",
+    "Encapsulate Collection: kembalikan tampilan read-only dan sediakan addItem() dan removeItem()"
+   ],
+   "ans": 3,
+   "e": "Pemanggil tidak boleh mengubah isi koleksi tanpa sepengetahuan pemiliknya."
+  },
+  {
+   "id": "Q130",
+   "topik": "Katalog",
+   "q": "Pasangan smell dan teknik yang SALAH adalah ...",
+   "opts": [
+    "Lazy Class dengan Extract Class",
+    "Data Clumps dengan Introduce Parameter Object",
+    "Primitive Obsession dengan Replace Data Value with Object",
+    "Middle Man dengan Remove Middle Man"
+   ],
+   "ans": 0,
+   "e": "Lazy Class diobati dengan Inline Class atau Collapse Hierarchy, kebalikan dari Extract Class."
+  },
+  {
+   "id": "Q131",
+   "topik": "Katalog",
+   "q": "Pasangan smell dan teknik yang BENAR adalah ...",
+   "opts": [
+    "Duplicate Code dengan Collapse Hierarchy",
+    "Long Parameter List dengan Hide Delegate",
+    "Temporary Field dengan Extract Class",
+    "Shotgun Surgery dengan Extract Class"
+   ],
+   "ans": 2,
+   "e": "Field yang hanya dipakai pada satu alur dapat dipindahkan ke class sendiri."
+  },
+  {
+   "id": "Q132",
+   "topik": "Katalog",
+   "q": "Dalam Extract Method, variabel lokal yang nilainya diubah di dalam blok yang diekstrak dan dipakai setelahnya sebaiknya ...",
+   "opts": [
+    "dijadikan field public supaya dapat diakses oleh method yang baru",
+    "dikembalikan sebagai nilai kembalian method baru",
+    "dihapus lalu dihitung ulang dari awal setelah pemanggilan method baru",
+    "dijadikan parameter bertanda final supaya nilainya tidak bisa berubah"
+   ],
+   "ans": 1,
+   "e": "Nilai hasil blok kembali ke pemanggil lewat return."
+  },
+  {
+   "id": "Q133",
+   "topik": "Katalog",
+   "q": "Variabel temp `double t = a * b; ... t = c * d;` dipakai untuk dua tujuan berbeda. Teknik yang tepat adalah ...",
+   "opts": [
+    "Inline Temp",
+    "Replace Temp with Query",
+    "Split Temporary Variable",
+    "Extract Variable"
+   ],
+   "ans": 2,
+   "e": "Satu variabel satu tujuan: pisahkan menjadi dua variabel dengan nama masing-masing."
+  },
+  {
+   "id": "Q134",
+   "topik": "Katalog",
+   "q": "Replace Constructor with Factory Method berguna ketika ...",
+   "opts": [
+    "ingin membuat konstruktor lebih panjang dengan jumlah parameter yang lebih banyak",
+    "ingin menghapus konstruktor agar objek tidak dapat dibuat dari mana pun",
+    "ingin memberi nama pada cara pembuatan objek, misalnya Order.createExpress()",
+    "ingin memindahkan konstruktor ke dalam interface yang diimplementasikan"
+   ],
+   "ans": 2,
+   "e": "Method statis bernama menjelaskan jenis objek yang dihasilkan."
+  },
+  {
+   "id": "Q135",
+   "topik": "Katalog",
+   "q": "Class Student 400 baris berisi kumpulan field dan method alamat yang tidak dipakai bagian lain. Teknik yang tepat adalah ...",
+   "opts": [
+    "Push Down Method untuk semua method alamat ke subclass dari Student",
+    "Inline Class untuk Student agar semua isinya tersebar di pemanggilnya",
+    "Extract Interface untuk Address, lalu Student mengimplementasikan interface itu",
+    "Extract Class untuk Address, lalu Student menyimpan referensi ke Address"
+   ],
+   "ans": 3,
+   "e": "Kelompok yang kohesif dan terpisah dikeluarkan menjadi class."
+  },
+  {
+   "id": "Q136",
+   "topik": "Katalog",
+   "q": "Move Field dilakukan ketika ...",
+   "opts": [
+    "sebuah field lebih banyak dipakai oleh class lain daripada oleh class pemiliknya",
+    "sebuah field dideklarasikan final dan hanya diisi sekali di konstruktor",
+    "sebuah field tidak pernah dibaca di method mana pun dalam class itu",
+    "sebuah field bertipe primitif dan tidak memiliki getter ataupun setter sama sekali di class"
+   ],
+   "ans": 0,
+   "e": "Data seharusnya tinggal dekat perilaku yang memakainya. Field yang tak pernah dibaca adalah Dead Code."
+  },
+  {
+   "id": "Q137",
+   "topik": "OOP dan Diagram",
+   "q": "Field balance dibuat private dan deposit() menolak amount <= 0. Manfaat utama enkapsulasi di sini adalah ...",
+   "opts": [
+    "deposit() otomatis berjalan lebih cepat dibanding akses langsung ke field saldo",
+    "aturan validasi dijaga di satu tempat sehingga saldo tidak bisa dirusak dari luar class",
+    "class itu dapat diwarisi tanpa batas oleh class mana pun dalam proyek tersebut",
+    "field saldo dapat diakses dari semua package tanpa memerlukan getter apa pun"
+   ],
+   "ans": 1,
+   "e": "Enkapsulasi menjaga invarian: nilai tidak mungkin berada dalam keadaan tidak sah."
+  },
+  {
+   "id": "Q138",
+   "topik": "OOP dan Diagram",
+   "q": "```java\nfor (Shape s : shapes) total += s.area();\n```\nPernyataan yang benar tentang pemanggilan area() adalah ...",
+   "opts": [
+    "seluruh isi shapes dipaksa oleh compiler untuk berjenis sama persis satu sama lain",
+    "versi area() yang dijalankan ditentukan saat kompilasi oleh tipe variabel Shape",
+    "area() harus ditandai final agar hasil penjumlahan total selalu konsisten",
+    "versi area() yang dijalankan ditentukan saat runtime oleh tipe objek sebenarnya"
+   ],
+   "ans": 3,
+   "e": "Itulah polimorfisme: satu pemanggilan, perilaku mengikuti objek."
+  },
+  {
+   "id": "Q139",
+   "topik": "OOP dan Diagram",
+   "q": "Perbedaan abstract class dan interface yang paling tepat adalah ...",
+   "opts": [
+    "abstract class tidak boleh memuat method berimplementasi, interface wajib memuat satu method",
+    "abstract class dapat diwarisi banyak sekaligus, interface hanya dapat diimplementasi oleh satu class",
+    "abstract class dapat memuat field dan constructor dan diwarisi satu, interface diimplementasi banyak",
+    "abstract class selalu lebih cepat dijalankan dibanding interface karena dikompilasi lebih awal"
+   ],
+   "ans": 2,
+   "e": "Abstract class cocok bila ada kode atau data bersama. Interface cocok untuk kontrak murni."
+  },
+  {
+   "id": "Q140",
+   "topik": "OOP dan Diagram",
+   "q": "Alasan `class Car extends Engine` keliru secara desain adalah ...",
+   "opts": [
+    "mesin tidak boleh memiliki method apa pun yang dapat dipanggil oleh class lain",
+    "mobil bukan sejenis mesin, hubungannya has-a sehingga seharusnya komposisi",
+    "class Car terlalu besar sehingga harus selalu dipecah ke dalam beberapa class lain",
+    "Java tidak mengizinkan sebuah class mewarisi class yang berasal dari package berbeda"
+   ],
+   "ans": 1,
+   "e": "Is-a dipakai untuk pewarisan, has-a untuk komposisi."
+  },
+  {
+   "id": "Q141",
+   "topik": "OOP dan Diagram",
+   "q": "Pada Mermaid, `Animal <|-- Dog` dibaca ...",
+   "opts": [
+    "Dog bergantung sementara pada Animal",
+    "Animal memiliki Dog sebagai bagian",
+    "Dog adalah subclass dari Animal",
+    "Animal adalah subclass dari Dog"
+   ],
+   "ans": 2,
+   "e": "Segitiga menunjuk ke superclass."
+  },
+  {
+   "id": "Q142",
+   "topik": "OOP dan Diagram",
+   "q": "Pada Mermaid, `Payable <|.. Cash` dibaca ...",
+   "opts": [
+    "Cash bergantung sementara pada Payable",
+    "Payable memiliki Cash sebagai bagian",
+    "Cash mewarisi class Payable secara langsung",
+    "Cash mengimplementasikan interface Payable"
+   ],
+   "ans": 3,
+   "e": "Garis putus-putus dengan segitiga kosong adalah realization."
+  },
+  {
+   "id": "Q143",
+   "topik": "OOP dan Diagram",
+   "q": "OrderLine tidak mungkin ada tanpa Order, dan menghapus Order menghapus semua OrderLine-nya. Relasi yang tepat adalah ...",
+   "opts": [
+    "Order <|-- OrderLine",
+    "Order o-- OrderLine",
+    "Order ..> OrderLine",
+    "Order *-- OrderLine"
+   ],
+   "ans": 3,
+   "e": "Komposisi: bagian tidak hidup tanpa keseluruhan."
+  },
+  {
+   "id": "Q144",
+   "topik": "OOP dan Diagram",
+   "q": "Sebuah Tim dibubarkan, tetapi para Pemain tetap ada dan dapat bergabung ke tim lain. Relasi yang tepat adalah ...",
+   "opts": [
+    "Tim <|-- Pemain",
+    "Tim o-- Pemain",
+    "Tim *-- Pemain",
+    "Tim ..> Pemain"
+   ],
+   "ans": 1,
+   "e": "Agregasi: bagian dapat berdiri sendiri tanpa keseluruhan."
+  },
+  {
+   "id": "Q145",
+   "topik": "OOP dan Diagram",
+   "q": "Method Kasir.cetak(Struk s) memakai Struk hanya sebagai parameter, dan Kasir tidak menyimpannya. Relasi yang tepat adalah ...",
+   "opts": [
+    "Kasir ..> Struk",
+    "Kasir *-- Struk",
+    "Kasir --> Struk",
+    "Kasir o-- Struk"
+   ],
+   "ans": 0,
+   "e": "Dependency: pemakaian sementara. Asosiasi berarti Kasir menyimpan referensi sebagai field."
+  },
+  {
+   "id": "Q146",
+   "topik": "OOP dan Diagram",
+   "q": "Class Order punya field `Customer customer`. Relasi yang paling tepat di diagram adalah ...",
+   "opts": [
+    "Order <|-- Customer",
+    "Order <|.. Customer",
+    "Order ..> Customer",
+    "Order --> Customer"
+   ],
+   "ans": 3,
+   "e": "Asosiasi berarah: Order menyimpan referensi ke Customer."
+  },
+  {
+   "id": "Q147",
+   "topik": "OOP dan Diagram",
+   "q": "`Customer \"1\" --> \"0..*\" Order` dibaca ...",
+   "opts": [
+    "satu Customer mewarisi nol atau banyak Order",
+    "satu Customer terhubung dengan nol atau banyak Order",
+    "satu Customer terhubung dengan tepat satu Order",
+    "banyak Customer terhubung dengan tepat satu Order"
+   ],
+   "ans": 1,
+   "e": "`0..*` berarti nol atau lebih."
+  },
+  {
+   "id": "Q148",
+   "topik": "OOP dan Diagram",
+   "q": "Dalam Mermaid, simbol visibilitas `+`, `-`, `#`, `~` berturut-turut berarti ...",
+   "opts": [
+    "public, private, protected, package",
+    "protected, private, public, package",
+    "private, public, package, protected",
+    "public, protected, private, package"
+   ],
+   "ans": 0,
+   "e": "Hafalkan urutan: plus public, minus private, pagar protected, tilde package."
+  },
+  {
+   "id": "Q149",
+   "topik": "OOP dan Diagram",
+   "q": "Method abstrak pada Mermaid ditandai dengan ...",
+   "opts": [
+    "tanda $ di akhir, misalnya +hitung()$",
+    "tanda * di akhir, misalnya +hitung()*",
+    "tanda # di akhir, misalnya +hitung()#",
+    "tanda ~ di akhir, misalnya +hitung()~"
+   ],
+   "ans": 1,
+   "e": "`*` untuk abstrak, `$` untuk static."
+  },
+  {
+   "id": "Q150",
+   "topik": "OOP dan Diagram",
+   "q": "Anotasi yang tepat untuk mendefinisikan enum pada Mermaid classDiagram adalah ...",
+   "opts": [
+    "<<enum-type>>",
+    "<<enumeration>>",
+    "<<values>>",
+    "<<constant>>"
+   ],
+   "ans": 1,
+   "e": "Anotasi yang dikenal: <<interface>>, <<abstract>>, <<enumeration>>."
+  },
+  {
+   "id": "Q151",
+   "topik": "OOP dan Diagram",
+   "q": "```\nclassDiagram\n  Shape <|-- Circle\n  Shape <|-- Square\n  Canvas o-- Shape\n```\nPernyataan yang benar tentang diagram di atas adalah ...",
+   "opts": [
+    "Canvas mengagregasi Shape, dan Circle serta Square adalah subclass dari Shape",
+    "Shape mengagregasi Canvas, dan Circle serta Square adalah subclass dari Canvas",
+    "Canvas bergantung sementara pada Shape, dan Shape mewarisi Circle dan Square",
+    "Canvas mewarisi Shape, dan Circle serta Square dimiliki oleh Canvas"
+   ],
+   "ans": 0,
+   "e": "`<|--` pewarisan, `o--` agregasi."
+  },
+  {
+   "id": "Q152",
+   "topik": "OOP dan Diagram",
+   "q": "```java\ninterface Payable { void pay(); }\nclass Cash implements Payable { ... }\nclass Cashier { private Payable method; }\n```\nDiagram yang sesuai adalah ...",
+   "opts": [
+    "Payable <|-- Cash dan Cashier ..> Payable",
+    "Cash <|.. Payable dan Cashier --> Payable",
+    "Payable <|.. Cash dan Cashier *-- Payable",
+    "Payable <|.. Cash dan Cashier --> Payable"
+   ],
+   "ans": 3,
+   "e": "Cash merealisasikan interface, dan Cashier menyimpan referensi sehingga asosiasi."
+  },
+  {
+   "id": "Q153",
+   "topik": "OOP dan Diagram",
+   "q": "```java\nclass Car { private final Engine engine = new Engine(); }\n```\nRelasi yang paling tepat adalah ...",
+   "opts": [
+    "Car o-- Engine, karena Engine bisa dipakai bersama oleh banyak objek Car lain",
+    "Car <|-- Engine, karena Car dan Engine memiliki beberapa field yang sama",
+    "Car *-- Engine, karena Car membuat dan memiliki siklus hidup Engine itu",
+    "Car ..> Engine, karena Car hanya memakai Engine pada saat tertentu saja"
+   ],
+   "ans": 2,
+   "e": "Objek dibuat dan dimiliki penuh oleh pemiliknya, sehingga komposisi."
+  },
+  {
+   "id": "Q154",
+   "topik": "OOP dan Diagram",
+   "q": "Pernyataan yang menggambarkan abstraksi (bukan enkapsulasi) adalah ...",
+   "opts": [
+    "subclass memakai ulang method yang sudah ditulis di dalam superclass-nya",
+    "field balance dibuat private dengan akses hanya lewat method yang menjaga aturan",
+    "satu method dipanggil pada objek berbeda lalu menghasilkan perilaku berbeda",
+    "klien hanya mengenal interface Payable tanpa tahu bagaimana pembayaran dilakukan"
+   ],
+   "ans": 3,
+   "e": "Abstraksi menampilkan apa yang dilakukan dan menyembunyikan bagaimana caranya."
+  },
+  {
+   "id": "Q155",
+   "topik": "OOP dan Diagram",
+   "q": "Pewarisan tepat dipilih dibanding komposisi ketika ...",
+   "opts": [
+    "dua class memiliki beberapa field bernama sama dan ingin berbagi isinya",
+    "subclass benar-benar jenis dari superclass dan dapat menggantikannya di mana pun (is-a dan LSP)",
+    "subclass hanya perlu memakai sebagian method superclass demi menghemat penulisan",
+    "class perlu disembunyikan dari package lain yang ada dalam proyek yang sama"
+   ],
+   "ans": 1,
+   "e": "Pewarisan karena kemudahan menyalin kode melahirkan Refused Bequest."
+  },
+  {
+   "id": "Q156",
+   "topik": "OOP dan Diagram",
+   "q": "`Student \"*\" -- \"*\" Course` dibaca ...",
+   "opts": [
+    "pewarisan banyak ke banyak: Student dan Course saling menurunkan satu sama lain",
+    "asosiasi banyak ke banyak: satu mahasiswa banyak mata kuliah dan sebaliknya",
+    "asosiasi satu ke banyak: satu mahasiswa hanya memiliki satu mata kuliah",
+    "dependensi sementara: Student memakai Course hanya sebagai parameter method"
+   ],
+   "ans": 1,
+   "e": "Garis tanpa panah dengan kardinalitas banyak di kedua sisi."
+  },
+  {
+   "id": "Q157",
+   "topik": "OOP dan Diagram",
+   "q": "Perbedaan panah `-->` dan `..>` yang benar adalah ...",
+   "opts": [
+    "`-->`: A menyimpan referensi B sebagai field. `..>`: A memakai B sementara, misalnya sebagai parameter",
+    "`-->` dan `..>` hanya berbeda gaya garis, artinya sama pada semua kondisi",
+    "`-->`: A memakai B sementara, misalnya parameter. `..>`: A menyimpan referensi B sebagai field",
+    "`-->` untuk pewarisan antar-class, sedangkan `..>` untuk implementasi interface"
+   ],
+   "ans": 0,
+   "e": "Garis penuh berarti keterikatan yang lebih kuat daripada garis putus-putus."
+  },
+  {
+   "id": "Q158",
+   "topik": "OOP dan Diagram",
+   "q": "Urutan keterikatan relasi dari yang paling lemah ke yang paling kuat adalah ...",
+   "opts": [
+    "dependensi, asosiasi, agregasi, komposisi",
+    "agregasi, komposisi, dependensi, asosiasi",
+    "asosiasi, dependensi, komposisi, agregasi",
+    "komposisi, agregasi, asosiasi, dependensi"
+   ],
+   "ans": 0,
+   "e": "Semakin ke kanan, semakin terikat siklus hidup kedua objek."
+  },
+  {
+   "id": "Q159",
+   "topik": "OOP dan Diagram",
+   "q": "Mengapa `new Shape()` ditolak compiler bila Shape adalah abstract class?",
+   "opts": [
+    "class abstract hanya dapat dipakai oleh class yang berada dalam package yang sama",
+    "class abstract belum lengkap, sehingga hanya dapat diinstansiasi lewat subclass konkret",
+    "class abstract selalu bersifat final sehingga seluruh membernya tidak dapat diubah",
+    "class abstract tidak memiliki konstruktor sehingga tidak mungkin dibuatkan objek"
+   ],
+   "ans": 1,
+   "e": "Abstract class boleh punya konstruktor, tetapi tidak boleh dibuat objeknya langsung."
+  },
+  {
+   "id": "Q160",
+   "topik": "OOP dan Diagram",
+   "q": "Overriding dan overloading dibedakan dengan benar oleh pernyataan ...",
+   "opts": [
+    "overriding mengganti method warisan dengan signature sama, overloading memakai nama sama dengan parameter berbeda",
+    "overriding dan overloading sama persis, hanya berbeda tempat penulisannya dalam class",
+    "overriding hanya mengubah tipe kembalian method, overloading hanya mengubah nama method",
+    "overriding membuat method bernama sama dengan parameter berbeda, overloading mengganti method warisan"
+   ],
+   "ans": 0,
+   "e": "Overriding terkait polimorfisme runtime. Overloading ditentukan saat kompilasi dari daftar parameter."
+  },
+  {
+   "id": "Q161",
+   "topik": "Analisis Kode",
+   "q": "```java\ndouble pay(Order o) {\n    double t = 0;\n    for (Item i : o.getItems()) t += i.getPrice() * i.getQty();\n    if (o.getCustomer().getMember().isGold()) t *= 0.9;\n    return t;\n}\n```\nDua smell yang tampak jelas adalah ...",
+   "opts": [
+    "Data Clumps dan Message Chains",
+    "Feature Envy dan Message Chains",
+    "Feature Envy dan Middle Man",
+    "Inappropriate Intimacy dan Lazy Class"
+   ],
+   "ans": 1,
+   "e": "Perhitungan total milik Order, dan o.getCustomer().getMember().isGold() adalah rantai tiga langkah."
+  },
+  {
+   "id": "Q162",
+   "topik": "Analisis Kode",
+   "q": "```java\nclass Ticket {\n    String type; // \"VIP\", \"REG\", \"STU\"\n    double price() { switch (type) { case \"VIP\": return 100; case \"REG\": return 50; default: return 25; } }\n    String label() { switch (type) { case \"VIP\": return \"V\"; case \"REG\": return \"R\"; default: return \"S\"; } }\n}\n```\nDua smell yang tampak adalah ...",
+   "opts": [
+    "Switch Statements dan Primitive Obsession",
+    "Temporary Field dan Primitive Obsession",
+    "Switch Statements dan Speculative Generality",
+    "Data Clumps dan Switch Statements"
+   ],
+   "ans": 0,
+   "e": "Type code berbentuk String dan dua switch pada type code yang sama."
+  },
+  {
+   "id": "Q163",
+   "topik": "Analisis Kode",
+   "q": "```java\ndouble sedan(int d) { return d * 150000 + 50000; }\ndouble suv(int d)   { return d * 250000 + 50000; }\n```\nDua perbaikan yang paling tepat adalah ...",
+   "opts": [
+    "Extract Superclass dan Pull Up Method untuk menyatukan kedua method sebagai satu hierarki",
+    "Introduce Parameter Object dan Hide Delegate untuk menyembunyikan angka di dalamnya",
+    "Parameterize Method dan Replace Magic Number with Symbolic Constant untuk biaya tetap",
+    "Replace Type Code with Subclasses dan Inline Method untuk menyederhanakan kedua method"
+   ],
+   "ans": 2,
+   "e": "Dua method hanya beda tarif harian, dan angka 50000 berulang tanpa nama."
+  },
+  {
+   "id": "Q164",
+   "topik": "Analisis Kode",
+   "q": "`String zip = customer.getAccount().getBank().getBranch().getAddress().getZip();` Perbaikan terbaiknya adalah ...",
+   "opts": [
+    "Inline Method pada semua getter supaya tiap langkah menjadi akses field langsung",
+    "Hide Delegate bertahap sehingga klien cukup memanggil satu method pada customer",
+    "Replace Temp with Query pada hasil akhir zip agar disimpan dalam method",
+    "Extract Variable untuk tiap langkah agar rantai tampak lebih pendek dibaca"
+   ],
+   "ans": 1,
+   "e": "Memecah rantai menjadi beberapa variabel hanya kosmetik, klien tetap tahu seluruh struktur."
+  },
+  {
+   "id": "Q165",
+   "topik": "Analisis Kode",
+   "q": "```java\nvoid book(String name, String phone, String email, Date from, Date to, int room)\nvoid cancel(String name, String phone, String email, Date from, Date to)\n```\nKombinasi perbaikan yang paling efektif adalah ...",
+   "opts": [
+    "Introduce Parameter Object untuk Guest(name, phone, email) dan DateRange(from, to)",
+    "Replace Parameter with Method untuk name dan phone di kedua method itu",
+    "Remove Parameter untuk email dan room karena berulang di kedua method",
+    "Preserve Whole Object untuk Date from dan Date to saja pada kedua method yang memiliki parameter berulang"
+   ],
+   "ans": 0,
+   "e": "Dua kelompok data yang selalu bersama menjadi dua objek, lengkap dengan perilakunya."
+  },
+  {
+   "id": "Q166",
+   "topik": "Analisis Kode",
+   "q": "```java\nclass Calculator {\n    private double a, b, result;\n    double add(double x, double y) { a = x; b = y; result = a + b; return result; }\n}\n```\nSmell dan perbaikannya adalah ...",
+   "opts": [
+    "Dead Code, hapus field result karena hasilnya sudah dikembalikan langsung",
+    "Data Class, tambahkan lebih banyak perilaku ke dalam class Calculator ini",
+    "Temporary Field, jadikan a, b, dan result sebagai variabel lokal",
+    "Large Class, pecah Calculator dengan Extract Class menjadi beberapa class"
+   ],
+   "ans": 2,
+   "e": "Field hanya hidup di satu method dan tidak menggambarkan keadaan objek."
+  },
+  {
+   "id": "Q167",
+   "topik": "Analisis Kode",
+   "q": "```java\n// Diskon: gold 10%, silver 5%\ndouble d = type == 1 ? 0.1 : type == 2 ? 0.05 : 0;\n```\nPerbaikan yang menghilangkan kebutuhan komentar sekaligus adalah ...",
+   "opts": [
+    "Introduce Assertion agar type selalu bernilai antara 1 dan 2 saat berjalan",
+    "Inline Temp agar variabel d tidak lagi diperlukan di dalam method ini",
+    "tambahkan javadoc agar angka 1 dan 2 terdokumentasi dengan lebih rapi",
+    "Replace Type Code with Class (enum) dan ekstrak method discountFor(tier)"
+   ],
+   "ans": 3,
+   "e": "Angka tipe dan angka diskon sama-sama tanpa nama. Enum dan method bernama menggantikan komentar."
+  },
+  {
+   "id": "Q168",
+   "topik": "Analisis Kode",
+   "q": "```java\nclass Employee {\n    double calculatePay() { ... }   // dipakai bagian keuangan\n    String reportHours() { ... }    // dipakai bagian SDM\n    void save() { ... }             // dipakai tim database\n}\n```\nPenilaian yang tepat adalah ...",
+   "opts": [
+    "Feature Envy: ketiga method iri pada data class lain, pindahkan ke class tersebut",
+    "Shotgun Surgery: satu perubahan menyentuh tiga class, kumpulkan menjadi satu class",
+    "Divergent Change: tiga pihak berbeda menjadi alasan berubah, pecah per tanggung jawab",
+    "Lazy Class: Employee tidak melakukan cukup banyak, gabungkan dengan class lain"
+   ],
+   "ans": 2,
+   "e": "Satu class melayani tiga alasan berubah, itulah pelanggaran SRP."
+  },
+  {
+   "id": "Q169",
+   "topik": "Analisis Kode",
+   "q": "Menambah peran AUDITOR memaksa mengedit 9 class berbeda yang masing-masing memeriksa hak akses dengan caranya sendiri, dan kodenya tidak mirip satu sama lain. Smell yang paling tepat adalah ...",
+   "opts": [
+    "Inappropriate Intimacy, enkapsulasi semua field hak akses di sembilan class itu",
+    "Duplicate Code, naikkan kode pemeriksaan hak akses ke satu superclass bersama",
+    "Divergent Change, pecah sembilan class itu dengan Extract Class satu per satu",
+    "Shotgun Surgery, pusatkan aturan hak akses ke satu class Permission"
+   ],
+   "ans": 3,
+   "e": "Satu alasan berubah, banyak class terkena, walau kodenya tidak identik."
+  },
+  {
+   "id": "Q170",
+   "topik": "Analisis Kode",
+   "q": "```java\nclass Phone {\n    private Number n;\n    String getAreaCode() { return n.getAreaCode(); }\n    String getNumber()   { return n.getNumber(); }\n}\n```\nPenilaian yang tepat adalah ...",
+   "opts": [
+    "Data Class karena Phone hanya berisi getter, tambahkan setter untuk tiap field",
+    "Middle Man bila Phone tidak menambah perilaku, hapus dengan Remove Middle Man",
+    "Feature Envy karena Phone memakai data Number, pindahkan Phone ke dalam Number",
+    "Message Chains karena ada dua class berurutan, sembunyikan dengan Hide Delegate"
+   ],
+   "ans": 1,
+   "e": "Setiap method hanya meneruskan panggilan. Perantara tanpa nilai tambah dihapus."
+  },
+  {
+   "id": "Q171",
+   "topik": "Analisis Kode",
+   "q": "Student menyimpan List<Course>, Course menyimpan List<Student>, dan keduanya mengubah isi list milik pihak lain secara langsung. Smell dan perbaikannya adalah ...",
+   "opts": [
+    "Feature Envy, pindahkan semua method ke class Main supaya hanya satu tempat yang mengurus semuanya",
+    "Inappropriate Intimacy, jadikan satu arah atau biarkan tiap class mengurus daftarnya sendiri",
+    "Data Clumps, bungkus kedua list menjadi satu parameter object untuk keduanya di tiap method",
+    "Parallel Inheritance Hierarchies, hubungkan Student dan Course lewat referensi tunggal"
+   ],
+   "ans": 1,
+   "e": "Dua class saling mengorek dan mengubah detail masing-masing."
+  },
+  {
+   "id": "Q172",
+   "topik": "Analisis Kode",
+   "q": "Circle punya method area(), Square punya getSurface(), dan klien memanggil keduanya lewat if instanceof untuk mendapat luas. Perbaikan yang tepat adalah ...",
+   "opts": [
+    "Move Method dari Circle ke Square supaya hanya ada satu class yang menghitung luas dalam program",
+    "Replace Parameter with Method agar klien tidak perlu lagi menyebutkan jenis bangun",
+    "Rename Method agar seragam, lalu Extract Interface sehingga klien tidak perlu instanceof",
+    "Collapse Hierarchy agar Circle dan Square menjadi satu class dengan field jenis"
+   ],
+   "ans": 2,
+   "e": "Dua class dengan antarmuka berbeda untuk fungsi yang sama menghalangi polimorfisme."
+  },
+  {
+   "id": "Q173",
+   "topik": "Analisis Kode",
+   "q": "```java\nclass Report {\n    private List<Row> rows;\n    List<Row> getRows() { return rows; }\n}\n// pemanggil: report.getRows().clear();\n```\nMasalah dan perbaikannya adalah ...",
+   "opts": [
+    "Message Chains karena ada dua pemanggilan beruntun, perbaiki dengan Hide Delegate",
+    "enkapsulasi bocor karena koleksi asli terbuka, perbaiki dengan Encapsulate Collection",
+    "Dead Code karena getRows() tidak pernah dipanggil, perbaiki dengan menghapus method itu",
+    "Lazy Class karena Report hanya menyimpan list, perbaiki dengan Inline Class"
+   ],
+   "ans": 1,
+   "e": "Pemanggil bisa mengosongkan data milik Report tanpa Report tahu."
+  },
+  {
+   "id": "Q174",
+   "topik": "Analisis Kode",
+   "q": "```java\nclass Item { String name; int qty; double price; }\nclass Cart  { double total(Item i) { return i.price * i.qty; } }\nclass Stock { boolean low(Item i)  { return i.qty < 5; } }\n```\nSmell yang paling dominan adalah ...",
+   "opts": [
+    "Lazy Class pada Cart dan Stock, karena masing-masing hanya punya satu method",
+    "Primitive Obsession pada Item, karena semua fieldnya bertipe dasar Java",
+    "Temporary Field pada Item, karena field qty hanya dipakai oleh method tertentu",
+    "Data Class pada Item, dengan perilaku yang tersebar di Cart dan Stock"
+   ],
+   "ans": 3,
+   "e": "Field public tanpa perilaku, sementara logika yang memakainya ada di class lain."
+  },
+  {
+   "id": "Q175",
+   "topik": "Analisis Kode",
+   "q": "```java\nvoid process(Order o) {\n    // validasi\n    if (o.items.isEmpty()) throw new IllegalStateException();\n    // hitung\n    double t = 0; for (Item i : o.items) t += i.price;\n    // simpan\n    db.save(o, t);\n    // kirim email\n    mail.send(o.email, \"Terima kasih\");\n}\n```\nTeknik pertama yang paling tepat adalah ...",
+   "opts": [
+    "Extract Method untuk validasi, hitung, simpan, dan kirim email, tanpa komentar pembatas",
+    "Introduce Parameter Object untuk o dan t agar method memiliki satu parameter",
+    "Extract Class untuk Order, karena method ini memakai terlalu banyak field milik class Order itu",
+    "Replace Conditional with Polymorphism untuk menangani pengecekan items kosong"
+   ],
+   "ans": 0,
+   "e": "Komentar pembatas bagian adalah petunjuk letak method baru. Pecahkan dulu sebelum memikirkan class."
+  },
+  {
+   "id": "Q176",
+   "topik": "Analisis Kode",
+   "q": "```java\nclass Bird { void fly() { } void eat() { } }\nclass Penguin extends Bird {\n    @Override void fly() { /* tidak melakukan apa-apa */ }\n}\n```\nPerbaikan yang paling sesuai prinsip adalah ...",
+   "opts": [
+    "pindahkan fly() ke class Main dan panggil hanya untuk burung yang bisa terbang",
+    "pisahkan kemampuan terbang ke interface Flyable, Penguin tidak mengimplementasikannya",
+    "biarkan fly() kosong di Penguin dan tambahkan komentar yang menjelaskan alasannya di atas method",
+    "lempar exception dari fly() di Penguin supaya pemanggil tahu itu tidak didukung"
+   ],
+   "ans": 1,
+   "e": "Pewarisan yang menolak kontrak diperbaiki dengan memisahkan kontrak menjadi interface yang tepat."
+  },
+  {
+   "id": "Q177",
+   "topik": "Analisis Kode",
+   "q": "```java\nclass ReportGenerator {\n    private String format;   // diisi hanya saat export() dipanggil\n    private Locale locale;   // diisi hanya saat export() dipanggil\n    void export(String f, Locale l) { format = f; locale = l; build(); }\n    private void build() { ... format ... locale ... }\n}\n```\nPerbaikan yang tepat adalah ...",
+   "opts": [
+    "ubah ReportGenerator menjadi abstract class dan isi kedua field di subclass",
+    "jadikan format dan locale sebagai field public agar mudah diubah dari luar class",
+    "jadikan format dan locale parameter build(), sehingga tidak perlu field sementara",
+    "tambahkan setter untuk format dan locale lalu panggil sebelum export() dijalankan"
+   ],
+   "ans": 2,
+   "e": "Field yang hanya hidup pada satu alur sebaiknya menjadi parameter atau variabel lokal."
+  }
+ ]
+}
