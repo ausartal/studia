@@ -17,14 +17,14 @@ export function Layout() {
   }, [navigate]);
 
   return (
-    <>
+    <div className="flex min-h-dvh flex-col">
       <a href="#isi" className="skip-link">Lompat ke isi</a>
       <Header />
-      <main id="isi" tabIndex={-1} className="outline-none">
+      <main id="isi" tabIndex={-1} className="flex-1 outline-none">
         <Outlet />
       </main>
       <Footer />
       <PromoDialog />
-    </>
+    </div>
   );
 }
