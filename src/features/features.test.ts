@@ -79,13 +79,13 @@ describe("ujian", () => {
 describe("hash lama", () => {
   const slugs = ["dasar", "bloaters"];
   it("memetakan rute lama ke rute baru", () => {
-    expect(mapLegacyHash("#/materi/2", slugs)).toBe("/clean-code/materi/bloaters");
-    expect(mapLegacyHash("#/smell", slugs)).toBe("/clean-code/kamus");
-    expect(mapLegacyHash("#/tebak", slugs)).toBe("/clean-code/kuis");
-    expect(mapLegacyHash("#/kasus/K3", slugs)).toBe("/clean-code/kasus/k3");
-    expect(mapLegacyHash("#/latihan/refactor", slugs)).toBe("/clean-code/latihan/refactor");
-    expect(mapLegacyHash("#/diagram", slugs)).toBe("/clean-code/alat/diagram");
-    expect(mapLegacyHash("#/", slugs)).toBe("/clean-code");
+    expect(mapLegacyHash("#/materi/2", slugs)).toBe("/cleancode/materi/bloaters");
+    expect(mapLegacyHash("#/smell", slugs)).toBe("/cleancode/kamus");
+    expect(mapLegacyHash("#/tebak", slugs)).toBe("/cleancode/kuis");
+    expect(mapLegacyHash("#/kasus/K3", slugs)).toBe("/cleancode/kasus/k3");
+    expect(mapLegacyHash("#/latihan/refactor", slugs)).toBe("/cleancode/latihan/refactor");
+    expect(mapLegacyHash("#/diagram", slugs)).toBe("/cleancode/alat/diagram");
+    expect(mapLegacyHash("#/", slugs)).toBe("/cleancode");
   });
   it("mengabaikan hash biasa dan rute tidak dikenal", () => {
     expect(mapLegacyHash("#bab-2", slugs)).toBeNull();

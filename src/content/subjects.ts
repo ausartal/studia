@@ -16,7 +16,10 @@ export interface KamusLabels {
 }
 
 export interface SubjectDef {
+  /** Kunci internal: nama folder content/ dan kunci progres. */
   slug: string;
+  /** Segmen URL kanonis, mis. "cleancode" untuk studia.scripta.web.id/cleancode. */
+  path: string;
   title: string;
   /** Singkatan 2-3 huruf untuk monogram kartu dan sidebar. */
   mark: string;
@@ -35,6 +38,7 @@ export interface Subject extends SubjectDef {
 const DEFS: SubjectDef[] = [
   {
     slug: "clean-code",
+    path: "cleancode",
     title: "Clean Code",
     mark: "CC",
     tagline: "Kenali code smell, refactor, lalu buktikan perilakunya tidak berubah.",
@@ -47,6 +51,7 @@ const DEFS: SubjectDef[] = [
   },
   {
     slug: "sqa",
+    path: "SQA",
     title: "SQA",
     mark: "QA",
     tagline: "Software Quality Assurance: empat dimensi pengujian, dari manual sampai beta testing.",
@@ -58,8 +63,15 @@ const DEFS: SubjectDef[] = [
 
 export const subjects: Subject[] = DEFS.map((def) => ({ ...def, stats: catalogOf(def.slug).stats }));
 
-export function findSubject(slug: string): Subject | undefined {
-  return subjects.find((s) => s.slug === slug);
+/** Cari mata kuliah dari segmen URL: path kanonis (tanpa peduli huruf besar) atau slug lama. */
+export function findSubject(segment: string): Subject | undefined {
+  const key = segment.toLowerCase();
+  return subjects.find((s) => s.path.toLowerCase() === key || s.slug === key);
+}
+
+/** URL dasar sebuah mata kuliah, mis. "/cleancode". Jatuh ke slug bila tidak dikenal. */
+export function subjectUrl(slugOrPath: string): string {
+  return `/${findSubject(slugOrPath)?.path ?? slugOrPath}`;
 }
 
 export interface LibraryTotals {

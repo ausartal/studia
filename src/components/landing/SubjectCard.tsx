@@ -32,7 +32,7 @@ export function SubjectCard({ subject, index }: { subject: Subject; index: numbe
 
         <div className="mt-auto pt-5">
           {ready ? (
-            <Link to={`/${subject.slug}`} className="btn btn-teal" aria-label={`Buka ${subject.title}`}>Buka</Link>
+            <Link to={`/${subject.path}`} className="btn btn-teal" aria-label={`Buka ${subject.title}`}>Buka</Link>
           ) : (
             <button type="button" className="btn btn-outline" disabled aria-label={`${subject.title}, segera hadir`}>Buka</button>
           )}

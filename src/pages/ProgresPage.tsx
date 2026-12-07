@@ -29,7 +29,7 @@ export function ProgresPage() {
                   {ready ? <><p className="mb-2 mt-1 font-mono text-[12px] text-muted">{t.done} dari {t.total} bagian selesai</p><Meter done={t.done} total={t.total} /></> : <p className="mt-1 text-[14px] text-muted">Belum ada materi.</p>}
                 </div>
               </div>
-              {ready && <Link to={`/${s.slug}`} className="btn btn-teal mt-4">Lanjut belajar</Link>}
+              {ready && <Link to={`/${s.path}`} className="btn btn-teal mt-4">Lanjut belajar</Link>}
             </li>
           );
         })}
