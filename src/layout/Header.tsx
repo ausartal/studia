@@ -25,7 +25,7 @@ export function Header() {
 
   return (
     <header>
-      <div className="border-b-2 border-ink bg-sheet">
+      <div className="border-b border-ink bg-sheet">
         <div className="wrap flex flex-wrap items-center gap-x-3 gap-y-3 py-3">
           <Link to="/" className="group mr-auto flex items-center gap-3" aria-label="Studia, ke beranda">
             <img src="/studia-light.png" alt="" width={44} height={44} className="size-11 transition-transform group-hover:-rotate-6" />
