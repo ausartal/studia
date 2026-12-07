@@ -1,6 +1,6 @@
 import type { Feature } from "./subjects.ts";
 
-const PRACTICE: readonly Feature[] = ["pg", "isian", "coding", "refactor", "diagram"];
+const PRACTICE: readonly Feature[] = ["pg", "isian", "esai", "coding", "refactor", "diagram"];
 
 const LABELS: Partial<Record<Feature, string>> = {
   materi: "Materi",

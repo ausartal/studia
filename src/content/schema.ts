@@ -16,6 +16,7 @@ export const pgSchema = z
     opts: z.array(text).min(2).max(6),
     ans: z.coerce.number().int(),
     e: text,
+    level: z.coerce.number().int().min(1).max(3).optional(),
   })
   .refine((q) => q.ans >= 0 && q.ans < q.opts.length, { path: ["ans"], message: "ans di luar jangkauan opts" });
 
@@ -26,6 +27,17 @@ export const isianSchema = z.object({
   q: text,
   a: text,
   e: text,
+});
+
+export const esaiSchema = z.object({
+  id: text,
+  topik: text,
+  jenis: text,
+  level: z.coerce.number().int().min(1).max(3),
+  waktu: minutes,
+  soal: text,
+  kunci: text,
+  rubrik: z.array(z.object({ teks: text, poin: z.number().int().positive() })).min(1),
 });
 
 export const codingSchema = z.object({
@@ -112,6 +124,7 @@ export const ujianSchema = z
 export const bankSchema = z.object({
   pg: z.array(pgSchema).optional(),
   isian: z.array(isianSchema).optional(),
+  esai: z.array(esaiSchema).optional(),
   coding: z.array(codingSchema).optional(),
   refactor: z.array(refactorSchema).optional(),
   diagram: z.array(diagramSchema).optional(),
@@ -120,6 +133,7 @@ export const bankSchema = z.object({
 export type JavaFile = z.infer<typeof javaFileSchema>;
 export type Pg = z.infer<typeof pgSchema>;
 export type Isian = z.infer<typeof isianSchema>;
+export type Esai = z.infer<typeof esaiSchema>;
 export type Coding = z.infer<typeof codingSchema>;
 export type Refactor = z.infer<typeof refactorSchema>;
 export type Diagram = z.infer<typeof diagramSchema>;
@@ -133,6 +147,7 @@ export type Ujian = z.infer<typeof ujianSchema>;
 export interface ContentMap {
   pg: Pg[];
   isian: Isian[];
+  esai: Esai[];
   coding: Coding[];
   refactor: Refactor[];
   diagram: Diagram[];
