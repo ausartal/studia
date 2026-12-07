@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-export const EXERCISE_KINDS = ["pg", "isian", "coding", "refactor", "diagram"] as const;
+export const EXERCISE_KINDS = ["pg", "isian", "esai", "coding", "refactor", "diagram"] as const;
 export type ExerciseKind = (typeof EXERCISE_KINDS)[number];
 
 export interface SubjectStats {

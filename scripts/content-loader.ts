@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { ZodType } from "zod";
 import {
-  bankSchema, codingSchema, diagramSchema, isianSchema, kamusSchema, kasusSchema, pgSchema, refactorSchema,
+  bankSchema, codingSchema, diagramSchema, esaiSchema, isianSchema, kamusSchema, kasusSchema, pgSchema, refactorSchema,
   rencanaSchema, ujianSchema,
   type ContentMap, type Kasus, type Materi, type Rencana, type Ujian,
 } from "../src/content/schema.ts";
@@ -23,7 +23,7 @@ export interface LoadedSubject {
 }
 
 const SCHEMAS: Record<(typeof EXERCISE_KINDS)[number], ZodType> = {
-  pg: pgSchema, isian: isianSchema, coding: codingSchema, refactor: refactorSchema, diagram: diagramSchema,
+  pg: pgSchema, isian: isianSchema, esai: esaiSchema, coding: codingSchema, refactor: refactorSchema, diagram: diagramSchema,
 };
 const LATIHAN_ROUTES = new Set(EXERCISE_KINDS as readonly string[]);
 
