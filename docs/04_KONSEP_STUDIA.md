@@ -46,7 +46,7 @@ Sesuai permintaan: landing page biasa yang tugasnya menunjukkan apa isi perpusta
 
 Urutan bagian (mengikuti ritme Skemify):
 
-1. **Hero**: judul "Belajar sampai bisa." (tebak: stabilo kuning di kata "bisa"), satu paragraf, tombol utama "Lihat perpustakaan" (anchor ke bagian bawah) dan tombol sekunder "Mulai Clean Code". Baris kecil: "Tanpa akun dan tanpa unggah ke server. Progres tersimpan di perangkatmu." Kanan: ilustrasi maskot Studia (kertas dengan wajah, gambar tangan) memegang pensil.
+1. **Hero**: judul "Ringkas materinya, tajam ujinya." (baris kedua dilingkari oranye), satu paragraf, tombol utama "Lihat perpustakaan" (anchor ke bagian bawah) dan tombol sekunder "Mulai Clean Code". Baris kecil: "Tanpa akun dan tanpa unggah ke server. Progres tersimpan di perangkatmu." Kanan: ilustrasi rencana belajar sehari (buku catatan bergaris).
 2. **Strip navy**: tiga angka kuning besar, dihitung dari konten: jumlah mata kuliah, total soal, total bab.
 3. **Perpustakaan**: grid kartu mata kuliah. Setiap kartu: nomor bulat kuning di sudut, nama (display), tagline, chip fitur (Materi, Kasus, 5 jenis latihan, Ujian), angka kecil mono ("9 bab · 5 kasus · 264 soal"), dan tombol "Buka". Kartu SQA memakai status "Segera hadir" (garis putus, tombol nonaktif). Bila nanti ada 3 sampai 6 mata kuliah, grid tetap muat. Siapkan kolom pencarian dan filter hanya bila lebih dari 6.
 4. **Cara kerja**: tiga kartu bernomor (1 Baca, 2 Latih, 3 Uji). Teks singkat, tanpa ikon generik.
