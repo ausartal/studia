@@ -12,73 +12,70 @@ const NAV = [
   { to: "/progres", label: "Rapor", end: false },
 ] as const;
 
-const cell = "flex items-center border-ink md:border-l-2";
-
 export function Header() {
   const { subject: slug } = useParams();
   const file = useProgressFile();
   const [dataOpen, setDataOpen] = useState(false);
   const current = slug ? findSubject(slug) : undefined;
-  const open = current && current.status === "ready" ? current : undefined;
-  const scope = open ? [open] : subjects.filter((s) => s.status === "ready");
+  const scope = current ? [current] : subjects.filter((s) => s.status === "ready");
   const tallies = scope.map((s) => subjectTally(file.subjects[s.slug] ?? emptySubject(), catalogOf(s.slug)));
   const percent = pct(tallies.reduce((a, t) => a + t.done, 0), tallies.reduce((a, t) => a + t.total, 0));
+  const open = current && current.status === "ready" ? current : undefined;
   const label = open ? open.title : "Semua mata kuliah";
 
   return (
-    <header className="no-print">
+    <header>
       <div className="border-b-2 border-ink bg-sheet">
-        <div className="wrap flex flex-wrap items-stretch md:flex-nowrap">
-          <Link to="/" className="group mr-auto flex items-center gap-3 py-3 pr-5" aria-label="Studia, ke beranda">
+        <div className="wrap flex flex-wrap items-center gap-x-3 gap-y-3 py-3">
+          <Link to="/" className="group mr-auto flex items-center gap-3" aria-label="Studia, ke beranda">
             <img src="/studia-light.png" alt="" width={44} height={44} className="size-11 transition-transform group-hover:-rotate-6" />
-            <span className="font-display text-[27px] font-extrabold leading-none tracking-tight">Studia</span>
+            <span className="leading-none">
+              <span className="block font-display text-[26px] font-extrabold tracking-tight">Studia</span>
+              <span className="mt-1 hidden text-[11.5px] text-muted sm:block">Ringkas materinya, tajam ujinya.</span>
+            </span>
           </Link>
 
-          <div className={`${cell} order-last w-full border-t-2 md:order-none md:w-auto md:border-t-0`}>
-            <nav aria-label="Utama" className="flex w-full self-stretch md:w-auto">
-              {NAV.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.end}
-                  className={({ isActive }) =>
-                    `flex flex-1 items-center justify-center border-b-4 px-5 text-[14px] font-bold transition-colors md:flex-none ${
-                      isActive ? "border-tang bg-teal-soft" : "border-transparent hover:bg-paper"
-                    }`
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              ))}
-            </nav>
-          </div>
+          <nav aria-label="Utama" className="order-last flex w-full items-stretch gap-1 rounded-lg border-2 border-ink bg-paper p-1 md:order-none md:w-auto">
+            {NAV.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                className={({ isActive }) =>
+                  `flex flex-1 items-center justify-center rounded-md px-4 py-1.5 text-[13px] font-bold transition-colors md:flex-none ${
+                    isActive ? "bg-teal-deep text-white" : "hover:bg-teal-soft"
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
 
-          <div className={`${cell} hidden gap-3 px-5 md:flex`} role="group" aria-label={`Progres ${label}: ${percent} persen`}>
-            <div className="leading-none">
-              <p className="text-[11.5px] text-muted">Progres</p>
-              <p className="mt-1 max-w-[9rem] truncate text-[13px] font-bold">{label}</p>
+          <div className="hidden items-center gap-3 rounded-lg border-2 border-ink bg-paper px-3 py-1.5 md:flex" role="group" aria-label={`Progres ${label}: ${percent} persen`}>
+            <div>
+              <p className="font-mono text-[10.5px] uppercase leading-none tracking-widest text-muted">Progres</p>
+              <p className="mt-1 max-w-[9rem] truncate text-[12.5px] font-bold leading-none">{label}</p>
             </div>
-            <div className="h-3 w-24 overflow-hidden rounded-full border-2 border-ink bg-white">
+            <div className="h-2.5 w-20 overflow-hidden rounded-full border-2 border-ink bg-white">
               <div className="h-full bg-tang" style={{ width: `${percent}%` }} />
             </div>
-            <span className="min-w-[2.75rem] text-right font-mono text-[14px] font-bold">{percent}%</span>
+            <span className="min-w-[2.75rem] text-right font-mono text-[13px] font-bold">{percent}%</span>
           </div>
 
-          <div className={`${cell} py-3 pl-5`}>
-            <button type="button" className="btn btn-primary" onClick={() => setDataOpen(true)}>Data</button>
-          </div>
+          <button type="button" className="btn btn-primary" onClick={() => setDataOpen(true)}>Data</button>
         </div>
       </div>
-
+      <div className="binding" aria-hidden="true" />
       {open && (
-        <div className="border-b-2 border-ink bg-teal-deep text-white">
+        <div className="border-b-2 border-ink bg-teal-soft">
           <div className="wrap flex items-center justify-between gap-4 py-2 text-[13.5px]">
             <p className="flex min-w-0 items-center gap-2">
-              <Link to="/" className="shrink-0 text-white/80 underline-offset-2 hover:text-white hover:underline">Perpustakaan</Link>
-              <span aria-hidden="true" className="text-white/50">/</span>
+              <Link to="/" className="shrink-0 text-muted underline-offset-2 hover:text-ink hover:underline">Perpustakaan</Link>
+              <span aria-hidden="true" className="text-muted">/</span>
               <span className="truncate font-bold">{open.title}</span>
             </p>
-            <p className="hidden shrink-0 text-white/85 sm:block">{open.stats.materi} bab, {open.stats.soal} soal</p>
+            <p className="hidden shrink-0 text-muted sm:block">{open.stats.materi} bab, {open.stats.soal} soal</p>
           </div>
         </div>
       )}
