@@ -22,14 +22,20 @@ export function SubjectLayout() {
   const ctx: SubjectContext = { subject };
 
   return (
-    <div className="wrap grid gap-6 py-8 lg:grid-cols-[230px_1fr]">
-      <nav aria-label={`Bagian ${subject.title}`} className="no-print lg:sticky lg:top-4 lg:self-start">
-        <p className="eyebrow mb-3">{subject.title}</p>
-        <div className="flex gap-1 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
+    <div className="wrap grid gap-6 py-8 lg:grid-cols-[250px_1fr]">
+      <nav
+        aria-label={`Bagian ${subject.title}`}
+        className="no-print overflow-hidden rounded-xl border-2 border-ink bg-sheet shadow-[5px_5px_0_var(--color-teal)] lg:sticky lg:top-4 lg:self-start"
+      >
+        <div className="flex items-center gap-3 border-b-2 border-ink bg-teal-soft px-4 py-3">
+          <span className="mark !size-10 !rounded-lg !text-[15px] !shadow-none" aria-hidden="true">{subject.mark}</span>
+          <p className="font-display text-[19px] font-bold leading-tight">{subject.title}</p>
+        </div>
+        <div className="flex gap-1 overflow-x-auto p-2 lg:flex-col lg:overflow-visible">
           <NavLink to={`/${slug}`} end className={linkCls}>Beranda</NavLink>
           {groups.map((g) => (
-            <div key={g.group} className="contents lg:block lg:pt-3">
-              <p className="hidden px-3 pb-1 font-mono text-[11px] uppercase tracking-widest text-muted lg:block">{g.group}</p>
+            <div key={g.group} className="contents lg:mt-2 lg:block lg:border-t-2 lg:border-dashed lg:border-line lg:pt-2">
+              <p className="hidden px-3 pb-1 pt-1 text-[12.5px] font-bold text-muted lg:block">{g.group}</p>
               {g.items.map((it) => {
                 const c = navCount(it.feature, progress, entry);
                 return (
